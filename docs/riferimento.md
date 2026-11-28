@@ -3,7 +3,7 @@
 > ⚙️ **Non modificare questo file a mano.** Lo rigenera il workflow *Documentazione* a ogni push, leggendo i file veri del progetto.
 > Se qualcosa qui è sbagliato, è sbagliato il file da cui viene: correggi quello.
 
-Ultimo aggiornamento: 2026-11-28 12:22 UTC
+Ultimo aggiornamento: 2026-11-28 19:55 UTC
 
 ## Workflow di GitHub Actions
 
@@ -35,6 +35,7 @@ Si impostano in GitHub → Settings → Secrets and variables → Actions. Detta
 | --- | --- |
 | `modelloTesti` | `"claude-sonnet-5-5"` |
 | `modelloImmagini` | `"gemini-3.1-flash-image"` |
+| `modelloVisione` | `"gemini-3.6-flash"` |
 | `fotoRiferimento` | `["automazione/riferimento/kentucky-2.jpg","automazione/riferimento/kentucky-1.jpg","public/assets/gallery/2.jpg","public/assets/gallery/1.jpg"]` |
 | `ogniQuanteSettimaneImprobabile` | `4` |
 | `temiDaEvitareUltimi` | `12` |
@@ -49,7 +50,7 @@ Si impostano in GitHub → Settings → Secrets and variables → Actions. Detta
 | `oreMaxDaBari` | `4` |
 | `sito` | `"https://www.mistralia.co"` |
 | `prezzoDa` | `77` |
-| `prezzi` | `{"claude-sonnet-5-5":[2,10],"claude-opus-5-5":[4,20],"claude-fable-5-2":[8,40],"ricercaWeb":0.01,"immagine":0.07}` |
+| `prezzi` | `{"claude-sonnet-5-5":[2,10],"claude-opus-5-5":[4,20],"claude-fable-5-2":[8,40],"ricercaWeb":0.01,"immagine":0.07,"visione":0.002}` |
 
 ## Prezzi in vigore (`src/data/prezzi.json` e `coperture.json`)
 
@@ -96,6 +97,14 @@ Si impostano in GitHub → Settings → Secrets and variables → Actions. Detta
 │       └── telegram.yml
 ├── automazione/
 │   ├── bozze/ …
+│   ├── grafica/
+│   │   ├── Antonio.ttf
+│   │   └── Nunito.ttf
+│   ├── immagini-originali/
+│   │   ├── lecce-black-friday-camper-primavera-pupi.jpg
+│   │   ├── matera-natale-sassi-presepe-vivente-camper.jpg
+│   │   ├── napoli-san-gregorio-armeno-presepi-camper.jpg
+│   │   └── ndocciata-agnone-camper-dicembre-2026.jpg
 │   ├── riferimento/
 │   │   ├── kentucky-1.jpg
 │   │   └── kentucky-2.jpg
@@ -103,7 +112,9 @@ Si impostano in GitHub → Settings → Secrets and variables → Actions. Detta
 │   ├── documentazione.mjs
 │   ├── foto-galleria.mjs
 │   ├── genera.mjs
+│   ├── grafica.mjs
 │   ├── lib.mjs
+│   ├── prezzi.mjs
 │   ├── prompt.md
 │   ├── radar.md
 │   ├── radar.mjs
@@ -176,6 +187,7 @@ Si impostano in GitHub → Settings → Secrets and variables → Actions. Detta
 │   │   └── global.css
 │   └── content.config.ts
 ├── .gitignore
+├── aggiorna-dati-una-volta.mjs
 ├── astro.config.mjs
 ├── CLAUDE.md
 ├── package.json
