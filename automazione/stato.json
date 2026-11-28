@@ -1,12 +1,12 @@
 {
-  "offset": 926428079,
+  "offset": 926428080,
   "bozza": {
-    "id": "2026-11-28-natale-diffuso-caserta-camper-reggia-2026",
-    "codice": "c3e80b96c6",
-    "messageId": 112,
-    "testoId": 113,
-    "domandaId": 114,
-    "creata": "2026-11-28T15:58:21.527Z",
+    "id": "2026-11-28-locorotondo-luci-natale-pinocchio-2026",
+    "codice": "568ae3e920",
+    "messageId": 118,
+    "testoId": 119,
+    "domandaId": 120,
+    "creata": "2026-11-28T20:04:02.223Z",
     "promemoria": false
   },
   "storico": [
@@ -125,6 +125,12 @@
       "tema": "Natale Diffuso ed Eventi a Caserta (6 dicembre 2026 - 6 gennaio 2027): luminarie, concerti e spettacoli, con la Domenica al Museo alla Reggia il 6 dicembre",
       "luogo": "Caserta (Campania)",
       "data": "2026-11-28"
+    },
+    {
+      "id": "2026-11-28-locorotondo-luci-natale-pinocchio-2026",
+      "tema": "Luci di Natale a Locorotondo, «Le avventure di Pinocchio»: il borgo bianco della Valle d'Itria illuminato fino al 6 gennaio 2027, con Casa di Geppetto, Santa Lucia e presepe vivente. Proposto come weekend lungo del ponte dell'Immacolata. Nei weekend e festivi parcheggio con navetta obbligatorio da prenotare.",
+      "luogo": "Locorotondo (Bari, Puglia), Valle d'Itria, a circa 1 ora di guida da Bari",
+      "data": "2026-11-28"
     }
   ],
   "pubblicati": [
@@ -161,7 +167,7 @@
   ],
   "spesa": {
     "mese": "2026-11",
-    "dollari": 9.335776000000003
+    "dollari": 10.230010000000004
   },
   "settimanale": "2026-11-23",
   "traduzioniFallite": {},
