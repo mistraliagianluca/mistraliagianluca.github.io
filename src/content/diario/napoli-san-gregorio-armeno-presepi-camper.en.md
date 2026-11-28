@@ -3,7 +3,7 @@ titolo: "Naples by camper: the nativity crafts of San Gregorio Armeno"
 data: 2026-11-23
 lingua: en
 chiave: "napoli-san-gregorio-armeno-presepi-camper"
-immagine: "/assets/diario/napoli-san-gregorio-armeno-presepi-camper.jpg"
+immagine: "/assets/diario/napoli-san-gregorio-armeno-presepi-camper-en.jpg"
 estratto: "Terracotta shepherds, cork workshops and a Naples Christmas that runs into January. About 3 hours from Bari, depending on traffic: a camper trip idea."
 immagineAI: true
 scadenza: 2027-01-10

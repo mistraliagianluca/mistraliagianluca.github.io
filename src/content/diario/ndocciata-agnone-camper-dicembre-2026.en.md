@@ -3,7 +3,7 @@ titolo: "Agnone's 'Ndocciata by campervan: the fire festival of 12 December"
 data: 2026-11-21
 lingua: en
 chiave: "ndocciata-agnone-camper-dicembre-2026"
-immagine: "/assets/diario/ndocciata-agnone-camper-dicembre-2026.jpg"
+immagine: "/assets/diario/ndocciata-agnone-camper-dicembre-2026-en.jpg"
 estratto: "On Saturday 12 December, Agnone lights up for the Grand 'Ndocciata. It's about 3.5-4 hours from Bari. Here's how to do it in 4-5 days with the Kentucky, with free camper stops and mountain villages."
 immagineAI: true
 scadenza: 2026-12-12

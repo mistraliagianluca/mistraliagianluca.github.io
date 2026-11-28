@@ -75,10 +75,13 @@ La bozza arriva come **foto con didascalia**. Se il testo è troppo lungo per la
 
 ```
 📝 Bozza · 📅 Evento                  ← ⚠️ al posto di 📝 se la verifica non è passata; tipo: 🏷 Offerta, 📅 Evento, 🧭 Idea di viaggio
-«Titolo dell'articolo»
+«Article title»                       ← titolo in inglese
+«Titolo dell'articolo»                ← titolo in italiano
 🗓 weekend lungo (3–4 giorni)         ← durata consigliata del viaggio
+🏷 Bollino: da €78 al giorno          ← prezzo scritto nel bollino dell'immagine (con −N% se c'è un'offerta)
 
-Testo del post per Instagram/Facebook…
+🇬🇧 Post text in English…             ← il pubblico è soprattutto straniero: l'inglese viene prima
+🇮🇹 Testo del post in italiano…
 
 #hashtag #hashtag …
 
@@ -108,7 +111,7 @@ Prima di pubblicare controllate:
 
 - [ ] Il **luogo** esiste ed è raggiungibile come scritto (tempo da Bari, traghetto se c'è).
 - [ ] I punti elencati nel messaggio 💬 (date, traghetto, ecc.): il verificatore li ha già cercati, ma con un tap sulle fonti controlli in 30 secondi.
-- [ ] L'**immagine** sembra il Kentucky e non ha scritte strane.
+- [ ] L'**immagine** sembra il Kentucky, la scena è realistica (il camper a terra, mai su alberi, tetti o in acqua) e il **bollino** del prezzo ha prezzo e date giuste e non copre il camper. La foto della bozza è in **inglese**: è quella per i social. Se logo o bollino stanno male, rispondi al 💬 con *"rifai l'immagine"*.
 - [ ] Il **tono** è quello di Mistralia: fresco, niente promesse esagerate.
 
 **Se la bozza inizia con ⚠️**, il verificatore non è riuscito a confermare qualcosa e sotto trovi l'elenco dei problemi. **Non pubblicarla**: premi 🔄 Rigenera oppure rispondi con una correzione.
@@ -150,7 +153,9 @@ Dopo ✅ Pubblica il bot manda due messaggi da copiare:
 - **📋 Testo per Instagram e Facebook**: italiano, poi inglese, poi hashtag
 - **📋 Testo per TikTok**: corto, con hashtag
 
-Entrambi finiscono con la nota *"📸 Ambientazione creata con l'AI, il camper è quello vero."* (nel testo per Instagram e Facebook anche in inglese): lasciala, perché è corretto dirlo e protegge da contestazioni. Sul sito la stessa nota compare sotto l'immagine dell'articolo.
+Il **pubblico è soprattutto straniero**: i testi hanno prima l'inglese e poi l'italiano (TikTok solo inglese), e l'immagine da usare è quella della bozza, con il **bollino in inglese**. Il bot manda anche la stessa immagine con il bollino in italiano: è quella dell'articolo italiano sul sito, da usare solo per un post rivolto agli italiani.
+
+Entrambi i testi finiscono con la nota *"📸 AI-generated setting, real campervan."* (in quello per Instagram e Facebook anche in italiano): lasciala, perché è corretto dirlo e protegge da contestazioni. Sul sito la stessa nota compare sotto l'immagine dell'articolo.
 
 **Instagram e Facebook:**
 1. Sulla bozza, tieni premuta l'immagine → **Salva** nella galleria del telefono.

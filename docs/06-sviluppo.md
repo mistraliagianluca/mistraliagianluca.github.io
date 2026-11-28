@@ -109,6 +109,8 @@ PROVA=1 TELEGRAM_CHAT_ID=1 node automazione/telegram.mjs
 
 Con `PROVA=1`, se è giorno e ora del sondaggio o del radar, il bot li avvia anche da solo al primo giro: è normale.
 
+Per le immagini con logo e bollino (`grafica.mjs`) serve **Google Chrome** installato, anche in PROVA; se non c'è, la bozza esce con la foto senza grafica. In PROVA Gemini non viene chiamato, quindi la posizione è scelta senza AI. Per un Chrome in un percorso diverso: `CHROME_BIN=/percorso/chrome`.
+
 Per leggere i prompt che arriverebbero a Claude aggiungi `PROVA_PROMPT=/tmp/prompt.txt` al comando: ogni prompt viene accodato a quel file.
 
 ⚠️ I test **modificano davvero** `automazione/stato.json`, `automazione/bozze/`, con Pubblica `src/content/diario/` e con la conferma dell'offerta `src/data/promo.md`. Alla fine rimetti tutto com'era **prima** di fare commit:

@@ -3,7 +3,7 @@ titolo: "Mistralia Black Friday: 15% off the Kentucky for spring"
 data: 2026-11-22
 lingua: en
 chiave: "lecce-black-friday-camper-primavera-pupi"
-immagine: "/assets/diario/lecce-black-friday-camper-primavera-pupi.jpg"
+immagine: "/assets/diario/lecce-black-friday-camper-primavera-pupi-en.jpg"
 estratto: "15% off Kentucky rentals starting between 1 March and 31 May 2027. Book on our website from 24 November to 1 December. You choose the destination."
 immagineAI: true
 scadenza: 2026-11-29

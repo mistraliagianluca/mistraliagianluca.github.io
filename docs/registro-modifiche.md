@@ -13,6 +13,47 @@
 
 ---
 
+## 2026-11-28 · Logo come nella foto di apertura, sempre in basso a destra; bollino al 18%; immagini dei 4 articoli rifatte
+- Cosa:
+  - `grafica.mjs`: il logo non ha più il vetro: è il logo completo con un **alone chiaro sfumato** e un'ombra morbida, come nella foto di apertura del sito, **sempre in basso a destra** (in basso a sinistra solo se coprirebbe il muso o troppo camper); bollino a stella di **misura fissa al 18%** della larghezza, senza più rimpicciolirsi: se non c'è spazio libero può coprire un po' il camper, mai il muso;
+  - `lib.mjs` (`trovaSoggetti`): Gemini indica anche il **muso** del camper (cabina, parabrezza, mascherina);
+  - script una tantum `aggiorna-immagini-articoli.mjs` (non resta nel repository): rifà le immagini di Lecce (con l'offerta del Black Friday), Matera, Napoli e Agnone in italiano e in inglese, aggiorna l'immagine degli articoli inglesi e salva le foto originali in `automazione/immagini-originali/`;
+  - galleria e foto di apertura restano senza grafica.
+- Perché: scelte di Gianluca sulle anteprime del 28/11.
+- Costi: nessuno in più.
+- Da fare per chi usa il sistema: lanciare una volta `node aggiorna-immagini-articoli.mjs` sul Mac (serve Google Chrome) prima del commit.
+
+## 2026-11-28 · Bollino a stella di misura fissa, vetro del logo più trasparente
+- Cosa (`grafica.mjs`, `lib.mjs`, `prompt.md`):
+  - il bollino diventa una **stella da fumetto** con le punte nei colori dell'arcobaleno del logo; **misura fissa** (cerchio 26% della larghezza della foto); si rimpicciolisce solo se l'unico posto libero toccherebbe il camper;
+  - il **vetro** dietro al logo è molto più trasparente;
+  - Gemini e il prompt chiedono il camper largo al massimo metà della foto, fuori centro, con un'ampia zona tranquilla libera;
+  - se la pagina di disegno ha un errore, la grafica fallisce subito invece di aspettare 60 secondi.
+- Perché: scelte di Gianluca sulle anteprime del 28/11 (misura come nella foto di Matera, opzioni B + C).
+- Costi: nessuno in più.
+- Da fare per chi usa il sistema: niente.
+
+## 2026-11-28 · Bollino del prezzo al posto del banner, logo senza sfondo, posizione scelta con Gemini
+- Cosa:
+  - `grafica.mjs` riscritto: il banner rettangolare diventa un **bollino** tondo e inclinato con gli anelli del logo (*FROM €78 A DAY* / *DA €78 AL GIORNO*; con offerta nastro *−N%*, prezzo pieno barrato e pillola con le date); il **logo** non ha più il riquadro beige: logo completo con i suoi colori su un pannello di vetro smerigliato (foto sotto sfocata e velata di bianco), richiesto da Gianluca;
+  - **posizione:** nuova `trovaSoggetti` in `lib.mjs` chiede a Gemini (`modelloVisione`, oggi `gemini-3.6-flash`, Variable `GEMINI_VISION_MODEL`) dove sono il camper e i punti importanti; logo nell'angolo più libero e bollino nello spazio libero più tranquillo, mai sopra il camper; senza risposta di Gemini, scelta in base ai dettagli della foto e avviso nella bozza;
+  - prompt di scrittura e istruzioni a Gemini: lasciare spazio tranquillo attorno al camper invece di angoli fissi.
+- Perché: il banner copriva il fronte del camper e il riquadro beige del logo non piaceva (Gianluca, 28/11).
+- Costi: circa $0,002 in più a immagine per la chiamata a Gemini che trova il camper (meno di 2 centesimi al mese).
+- Da fare per chi usa il sistema: niente. Alla prossima bozza controllate posizione e dimensione del bollino.
+
+## 2026-11-28 · Immagini con logo e banner, post per un pubblico straniero, Gemini più realistico
+- Cosa:
+  - nuovo `automazione/grafica.mjs`: sopra la foto di Gemini il bot mette il logo e un banner nei colori del logo con "Da €X al giorno" (o "Offerta speciale −N%" con prezzo pieno barrato e date di partenza), in **inglese e italiano**. Disegnato con Chrome senza finestra comandato via protocollo DevTools, font del sito in `automazione/grafica/` (Antonio e Nunito, OFL). Se non riesce, foto senza banner e avviso nella bozza;
+  - nuovo `automazione/prezzi.mjs`: prezzo minimo al giorno nel periodo del viaggio (nuovo campo `periodo_viaggio` del prompt) o nelle partenze dell'offerta, già scontato, con gli stessi dati del calcolatore; Claude scrive `{PREZZO}` nei testi al posto delle cifre;
+  - **pubblico soprattutto straniero**: prompt con il testo inglese come principale, hashtag e TikTok in inglese; bozza, testi social e immagine dei social in inglese per prima; dopo Pubblica il bot manda anche l'immagine con banner italiano; nuova regola 12 in `CLAUDE.md`;
+  - articoli: immagine italiana `<chiave>.jpg` e inglese `<chiave>-en.jpg`; `traduzioni.mjs` usa la `-en` per la versione inglese e ora conserva anche il tipo di articolo nell'inglese;
+  - immagini "improbabili": luoghi insoliti ma fisicamente possibili (Colosseo, Luna sì; alberi, tetti, acqua no), regole ripetute a Gemini in `lib.mjs`, con spazio libero per logo e banner;
+  - messaggio 💬: il controllo dell'immagine comprende realismo e banner.
+- Perché: richiesta di Gianluca del 28/11 (immagini più accattivanti con prezzo, camper sull'albero di Natale, pubblico prevalentemente straniero).
+- Costi: nessuno in più (la grafica gira gratis su GitHub; stesso numero di chiamate a Claude e Gemini).
+- Da fare per chi usa il sistema: niente. La prossima bozza arriva già con logo e banner; controllate che il banner si legga bene e ditemi se va spostato o ingrandito.
+
 ## 2026-11-23 · Bot interattivo (radar eventi, sondaggio del lunedì, messaggio 💬), pannello riorganizzato, Diario con tipi e 6 articoli
 - Cosa:
   - **Radar eventi** (`automazione/radar.mjs`, `radar.md`): martedì e venerdì dalle 11 (`config.json` → `radar`) il bot cerca 2–3 eventi tra 2 e 8 settimane (concerti, arte, festival, teatro, sagre, sport, fiere) e li propone uno per messaggio con ✍️ *Prepara la bozza*, 🏷 *Post + offerta*, ⏭ *No*; una risposta allo spunto prepara la bozza con quelle indicazioni. *Post + offerta* propone sconto e date, chiede se il camper è libero, accetta ritocchi in risposta e solo con ✅ scrive `src/data/promo.md` (il workflow *Bot Telegram* ora salva anche quel file e ripubblica il sito). Comando `/radar`;

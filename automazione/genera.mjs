@@ -4,16 +4,12 @@
 import fs from 'node:fs';
 import crypto from 'node:crypto';
 import path from 'node:path';
+import { componiImmagine } from './grafica.mjs';
+import { prezzoNelPeriodo } from './prezzi.mjs';
+import { trovaSoggetti } from './lib.mjs';
 import { AUTO, config, leggiStato, salvaStato, oggiISO, settimanaISO, slug, temiUsati, chiediClaude, creaImmagine, telegram, chatId, spesaDelGiro, spesaDelMese, meseCorrente, controllaBudget, dataIt } from './lib.mjs';
 
 const BOZZE = path.join(AUTO, 'bozze');
-// "Da €X al giorno": il prezzo più basso di src/data/prezzi.json, così segue i prezzi cambiati dal pannello /admin
-const prezzoDa = () => {
-  try {
-    const p = JSON.parse(fs.readFileSync(path.join(AUTO, '..', 'src/data/prezzi.json'), 'utf8'));
-    return Math.min(...Object.values(p.prezzoGiorno).map(Number));
-  } catch { return config.prezzoDa; }
-};
 const kmInclusi = () => {
   try { return Number(JSON.parse(fs.readFileSync(path.join(AUTO, '..', 'src/data/prezzi.json'), 'utf8')).kmInclusiGiorno) || 0; } catch { return 0; }
 };
@@ -70,7 +66,6 @@ async function preparaBozza({ nota, precedente, scartata, tema, indicazioni, off
 
   const prompt = (notaPrompt) => fs.readFileSync(path.join(AUTO, 'prompt.md'), 'utf8')
     .replaceAll('{{OGGI}}', oggi())
-    .replaceAll('{{PREZZO_DA}}', String(prezzoDa()))
     .replaceAll('{{KM}}', kmInclusi() ? `${kmInclusi()} km al giorno inclusi, ` : '')
     .replaceAll('{{ORE_MAX}}', String(config.oreMaxDaBari ?? 4))
     .replaceAll('{{LINK}}', link)
@@ -81,7 +76,7 @@ async function preparaBozza({ nota, precedente, scartata, tema, indicazioni, off
   const sc = scartata?.contenuto;
   const SCARTATA = sc ? `\n## Proposta scartata dal team\nIl team ha premuto "Rigenera" su questa proposta: «${sc.titolo_it}» (tema: ${sc.tema}; luogo: ${sc.luogo}).\nProponi qualcosa di **completamente diverso**: un altro evento, in un altro luogo. Non riproporre lo stesso evento, la stessa sagra o lo stesso paese, nemmeno con parole diverse.\n` : '';
   const TEMA = tema ? `\n## Tema scelto dal team\nIl post deve parlare di: «${tema.titolo}»${tema.luogo ? ` a ${tema.luogo}` : ''}${tema.date ? ` (${tema.date})` : ''}.${tema.dettagli ? `\nDettagli: ${tema.dettagli}` : ''}${tema.fonte ? `\nFonte trovata: ${tema.fonte} (verifica comunque date e fatti).` : ''}\nNon cambiare tema: ignora la regola sui temi già usati se riguarda questo stesso tema. Se scopri che l'evento non si tiene con quelle date, parla del luogo e della stagione senza date.\n` : '';
-  const OFFERTA = offerta ? `\n## Offerta attiva sul sito\nSul sito è appena partita la promo «${offerta.titolo_it}»: −${offerta.sconto}% sui noleggi che iniziano dal ${dataIt(offerta.noleggi_dal)} al ${dataIt(offerta.noleggi_al)}, prenotando entro ${/^(8|11) /.test(dataIt(offerta.mostra_al)) ? "l'" : 'il '}${dataIt(offerta.mostra_al)}. Citala una volta nel post, nell'articolo e nel testo TikTok, in modo chiaro e senza finta urgenza. Metti "categoria": "offerta".\n` : '';
+  const OFFERTA = offerta ? `\n## Offerta attiva sul sito\nSul sito è appena partita la promo «${offerta.titolo_it}»: −${offerta.sconto}% sui noleggi che iniziano dal ${dataIt(offerta.noleggi_dal)} al ${dataIt(offerta.noleggi_al)}, prenotando entro ${/^(8|11) /.test(dataIt(offerta.mostra_al)) ? "l'" : 'il '}${dataIt(offerta.mostra_al)}. Citala una volta nel post, nell'articolo e nel testo TikTok, in modo chiaro e senza finta urgenza; per il prezzo scontato usa {PREZZO}. Metti "categoria": "offerta".\n` : '';
   const INDICAZIONI = indicazioni ? `\n## Indicazioni del team\n${indicazioni}\n` : '';
   const SENZA_EVENTI = '\n## Attenzione\nQuesta settimana **non citare eventi né date**: scegli un luogo, un borgo o un itinerario e parla della stagione. Ogni fatto deve essere vero e verificabile.\n';
 
@@ -110,20 +105,41 @@ async function preparaBozza({ nota, precedente, scartata, tema, indicazioni, off
   // Un articolo "offerta" esce dalla vetrina quando finisce la promo
   if (offerta) c.scadenza = offerta.mostra_al;
 
+  // Prezzo "da €X al giorno" per il periodo del viaggio (o dell'offerta, già scontato): finisce nel banner
+  // dell'immagine e al posto del segnaposto {PREZZO} che Claude scrive nei testi
+  const prezzi = { ...prezzoNelPeriodo(c.periodo_viaggio, offerta), offerta };
+  for (const k of ['post_it', 'post_en', 'articolo_it', 'articolo_en', 'estratto_it', 'estratto_en', 'tiktok']) {
+    if (typeof c[k] === 'string') c[k] = c[k].replaceAll('{PREZZO}', `€${prezzi.prezzo}`);
+  }
+  c.prezzo = prezzi.prezzo;
+
   const id = `${oggiISO()}-${slug(c.chiave || c.titolo_it)}`;
   const dir = path.join(BOZZE, id);
   fs.mkdirSync(dir, { recursive: true });
 
-  const immagine = path.join(dir, 'immagine.jpg');
-  if (precedente && !cambiatoTema && c.rifai_immagine === false && fs.existsSync(precedente.immagine)) {
-    fs.copyFileSync(precedente.immagine, immagine);
+  // Foto di Gemini senza scritte (base.jpg), poi la stessa con logo e banner in italiano e in inglese (grafica.mjs).
+  // Se la grafica non riesce si usa la foto senza banner, e la bozza lo dice.
+  const base = path.join(dir, 'base.jpg');
+  const basePrec = precedente && (precedente.base ?? precedente.immagine);
+  if (precedente && !cambiatoTema && c.rifai_immagine === false && basePrec && fs.existsSync(basePrec)) {
+    fs.copyFileSync(basePrec, base);
   } else {
-    await creaImmagine(c.prompt_immagine, immagine);
+    await creaImmagine(c.prompt_immagine, base);
   }
+  // Dove sono camper e punti importanti (Gemini), per mettere logo e bollino negli spazi liberi
+  const zone = await trovaSoggetti(base);
+  const immagini = {};
+  let conBanner = true;
+  for (const l of ['it', 'en']) {
+    immagini[l] = path.join(dir, `immagine-${l}.jpg`);
+    if (!(await componiImmagine(base, immagini[l], prezzi, l, zone))) { fs.copyFileSync(base, immagini[l]); conBanner = false; }
+  }
+  // Sui social il pubblico è soprattutto straniero: l'immagine della bozza (e dei post) è quella in inglese
+  const immagine = immagini.en;
 
   // Telegram accetta al massimo 64 byte nei dati dei pulsanti: usiamo un codice corto al posto dell'id
   const codice = crypto.createHash('sha1').update(id).digest('hex').slice(0, 10);
-  const bozza = { id, codice, tipo, creata: new Date().toISOString(), contenuto: c, immagine, ...(tema ? { tema } : {}), ...(offerta ? { offerta } : {}) };
+  const bozza = { id, codice, tipo, creata: new Date().toISOString(), contenuto: c, base, immagini, immagine, ...(tema ? { tema } : {}), ...(offerta ? { offerta } : {}) };
   fs.writeFileSync(path.join(dir, 'bozza.json'), JSON.stringify(bozza, null, 2));
 
   // Anteprima su Telegram. La didascalia di una foto ha un limite di 1024 caratteri:
@@ -136,8 +152,9 @@ async function preparaBozza({ nota, precedente, scartata, tema, indicazioni, off
   const costo = spesaDelGiro() - partenza;
   const delMese = spesaDelMese(stato) + costo;
   const riga$ = `💰 Costo di questa bozza: circa $${costo.toFixed(2)} · nel mese: $${delMese.toFixed(2)} su $${config.budgetMensileDollari ?? 15}`;
-  const testo = [c.post_it, '', c.hashtag.map((h) => '#' + h).join(' '), '', esitoVerifica, ...fonti, '', riga$].join('\n');
-  const testa = `${c.verifica.esito === 'ok' ? '📝' : '⚠️'} Bozza${tipo === 'improbabile' ? ' (immagine improbabile)' : ''} · ${ETICHETTE[c.categoria]}\n«${c.titolo_it}»${c.durata ? `\n🗓 ${c.durata}` : ''}`;
+  // Il post va prima in inglese (pubblico soprattutto straniero), poi in italiano
+  const testo = [`🇬🇧 ${c.post_en}`, '', `🇮🇹 ${c.post_it}`, '', c.hashtag.map((h) => '#' + h).join(' '), '', esitoVerifica, ...fonti, '', riga$].join('\n');
+  const testa = `${c.verifica.esito === 'ok' ? '📝' : '⚠️'} Bozza${tipo === 'improbabile' ? ' (immagine improbabile)' : ''} · ${ETICHETTE[c.categoria]}\n«${c.titolo_en}»\n«${c.titolo_it}»${c.durata ? `\n🗓 ${c.durata}` : ''}\n🏷 Bollino: da €${prezzi.prezzo} al giorno${offerta ? ` (−${offerta.sconto}%)` : ''}${conBanner ? (zone?.camper ? '' : ' · posizione scelta senza AI') : ' · ⚠️ grafica non riuscita: immagine senza logo'}`;
   const coda = 'Per correggere: rispondi al messaggio 💬 qui sotto.';
   const intera = [testa, '', testo, '', coda].join('\n');
   const staInFoto = intera.length <= 1024 && c.verifica.esito === 'ok';
@@ -153,7 +170,7 @@ async function preparaBozza({ nota, precedente, scartata, tema, indicazioni, off
   }
 
   // Messaggio di dialogo: il team risponde qui (invece che alla bozza) e trova cosa controllare prima di pubblicare
-  const controlli = [...(c.verifica.da_controllare || []).slice(0, 3), "che nell'immagine il camper sia il Kentucky e non ci siano scritte strane"];
+  const controlli = [...(c.verifica.da_controllare || []).slice(0, 3), "l'immagine: il camper è il Kentucky, la scena è realistica (niente camper su alberi, tetti o in acqua), il bollino ha prezzo e date giusti e non copre il camper"];
   const domanda = await telegram('sendMessage', {
     chat_id: chatId(),
     text: [

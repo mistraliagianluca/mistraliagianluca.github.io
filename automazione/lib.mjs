@@ -167,7 +167,17 @@ export async function creaImmagine(istruzione, destinazione) {
   const model = env('GEMINI_IMAGE_MODEL', config.modelloImmagini);
   const parts = [
     ...riferimenti.map((p) => ({ inline_data: { mime_type: 'image/jpeg', data: fs.readFileSync(p).toString('base64') } })),
-    { text: `These photos show our rental campervan "Kentucky". ${istruzione} Keep the campervan exactly as in the photos. Landscape 3:2 image, photographic quality, no added text, no logos, no watermarks.` },
+    { text: [
+      'These photos show our rental campervan "Kentucky".',
+      istruzione,
+      'Keep the campervan exactly as in the photos: same shape, colours and the KENTUCKY lettering.',
+      // Realismo: il luogo può essere insolito, la fisica no (niente camper sugli alberi o in acqua)
+      'The scene must be physically plausible, even if the location is unusual: the campervan stands on solid ground on its four wheels, at real-world scale, with correct perspective, contact shadows and lighting that matches the scene.',
+      'Never place it on top of trees, roofs, rocks or other objects, never in water or in the air, never miniature or giant, never bent, merged or distorted.',
+      // Spazio per logo (in alto a sinistra) e banner (in basso a sinistra) aggiunti dopo dal bot
+      'Composition: the whole campervan clearly visible but occupying no more than about half of the frame width, placed off-centre; leave a large calm area (about a third of the image: sky, road, meadow) free on one side or above it, for a logo and a price badge added later.',
+      'Landscape 3:2 image, vivid but natural colours, photographic quality, no text, no signs, no logos, no watermarks.',
+    ].join(' ') },
   ];
   const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
     method: 'POST',
@@ -182,6 +192,39 @@ export async function creaImmagine(istruzione, destinazione) {
   fs.writeFileSync(destinazione, Buffer.from(d.data, 'base64'));
   aggiungiSpesa(config.prezzi?.immagine ?? 0.07);
   return destinazione;
+}
+
+/**
+ * Dove sono il camper e i punti importanti del paesaggio in una foto, per mettere logo e bollino
+ * senza coprirli (grafica.mjs). Gemini restituisce riquadri [ymin, xmin, ymax, xmax] in millesimi.
+ * Costa circa un decimo di centesimo. Se non riesce restituisce null: la grafica usa solo le zone tranquille della foto.
+ */
+export async function trovaSoggetti(file) {
+  if (PROVA) return null;
+  try {
+    const model = env('GEMINI_VISION_MODEL', config.modelloVisione || 'gemini-3.6-flash');
+    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+      method: 'POST',
+      headers: { 'x-goog-api-key': env('GEMINI_API_KEY'), 'content-type': 'application/json' },
+      body: JSON.stringify({
+        contents: [{ parts: [
+          { inline_data: { mime_type: 'image/jpeg', data: fs.readFileSync(file).toString('base64') } },
+          { text: 'Find in this photo: (1) the campervan, the whole vehicle including wheels and roof; (2) the front of the campervan (cab, windscreen and grille), if visible; (3) up to 4 other important elements of the scene that should stay visible (a monument, a landmark, the sunset sun, the sea horizon, people). Return JSON: {"camper": [ymin, xmin, ymax, xmax], "fronte": [ymin, xmin, ymax, xmax] or null, "importanti": [[ymin, xmin, ymax, xmax], ...]} with coordinates normalized to 0-1000.' },
+        ] }],
+        generationConfig: { responseMimeType: 'application/json', temperature: 0 },
+      }),
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(`${res.status} ${JSON.stringify(data.error ?? data).slice(0, 200)}`);
+    const testo = data.candidates?.[0]?.content?.parts?.map((p) => p.text || '').join('') || '';
+    const z = JSON.parse(testo);
+    const ok = (b) => Array.isArray(b) && b.length === 4 && b.every((n) => Number.isFinite(n) && n >= 0 && n <= 1000) && b[2] > b[0] && b[3] > b[1];
+    aggiungiSpesa(config.prezzi?.visione ?? 0.002);
+    return { camper: ok(z.camper) ? z.camper : null, fronte: ok(z.fronte) ? z.fronte : null, importanti: (z.importanti || []).filter(ok).slice(0, 4) };
+  } catch (e) {
+    console.log(`Gemini (posizione del camper): non riuscito (${String(e.message).slice(0, 200)}), uso solo le zone tranquille della foto`);
+    return null;
+  }
 }
 
 // ---------- Telegram ----------
@@ -228,7 +271,8 @@ function finto() {
     articolo_it: '## Perché andarci\n\nTesto di prova.\n\n## Dove sostare\n\nArea sosta fuori dal centro.\n\nPrenota il Kentucky e parti.',
     articolo_en: '## Why go\n\nSample text.\n\n## Where to park\n\nCampervan area outside the centre.\n\nBook the Kentucky and go.',
     post_it: 'Il tramonto più bello della costa è a mezz\'ora da Bari. Il Kentucky ti aspetta con il pieno fatto. Prenota dal link in bio.',
-    post_en: 'The best sunset on the coast is half an hour from Bari. Book the Kentucky from the link in bio.',
+    post_en: 'The best sunset on the coast is half an hour from Bari. The Kentucky from {PREZZO} a day: book from the link in bio.',
+    periodo_viaggio: { dal: '2026-12-05', al: '2026-12-09' },
     tiktok: 'Tramonto a Polignano, a mezz\'ora da Bari 🚐',
     hashtag: ['puglia', 'camper', 'polignanoamare', 'vanlife', 'mistralia'],
     fonti: [],

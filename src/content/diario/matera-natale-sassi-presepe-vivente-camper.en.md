@@ -3,7 +3,7 @@ titolo: "Christmas in Matera by motorhome: Sassi, nativity and markets"
 data: 2026-11-21
 lingua: en
 chiave: "matera-natale-sassi-presepe-vivente-camper"
-immagine: "/assets/diario/matera-natale-sassi-presepe-vivente-camper.jpg"
+immagine: "/assets/diario/matera-natale-sassi-presepe-vivente-camper-en.jpg"
 estratto: "A living nativity, Christmas markets and a stop in Gravina: December in Matera makes a perfect long weekend by motorhome, just over an hour from Bari."
 immagineAI: true
 scadenza: 2026-12-21

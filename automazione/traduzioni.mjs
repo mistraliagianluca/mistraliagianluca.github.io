@@ -16,6 +16,16 @@ import crypto from 'node:crypto';
 import { ROOT, AUTO, chiediClaude, scrivi } from './lib.mjs';
 
 const DIR = path.join(ROOT, 'src/content/diario');
+
+/**
+ * Immagine della versione inglese: le immagini dei post hanno il banner nella lingua dell'articolo
+ * (<chiave>.jpg in italiano, <chiave>-en.jpg in inglese, vedi grafica.mjs). Se la versione -en non c'è, la stessa dell'italiano.
+ */
+export function immagineEn(src) {
+  if (!src) return src;
+  const en = String(src).replace(/(\.\w+)$/, '-en$1');
+  return fs.existsSync(path.join(ROOT, 'public', en)) ? en : src;
+}
 const CONDIVISI = ['data', 'scadenza', 'nascosto', 'immagine', 'immagineAI', 'categoria'];
 const oggiRoma = () => new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Rome' }); // AAAA-MM-GG
 
@@ -165,7 +175,7 @@ export async function allineaTraduzioni(stato) {
 
     // Campi condivisi copiati dall'italiano
     for (const k of CONDIVISI) {
-      const a = it.fm[k] ?? null, b = fmEn[k] ?? null;
+      const a = (k === 'immagine' ? immagineEn(it.fm[k]) : it.fm[k]) ?? null, b = fmEn[k] ?? null;
       const norm = (v) => (k === 'data' || k === 'scadenza' ? (v ? data(v) : null) : v);
       if (norm(a) !== norm(b)) { fmEn[k] = a; tocca = true; }
     }
@@ -179,6 +189,7 @@ export async function allineaTraduzioni(stato) {
         immagine: fmEn.immagine ?? it.fm.immagine,
         estratto: fmEn.estratto ?? it.fm.estratto,
         immagineAI: fmEn.immagineAI ?? it.fm.immagineAI,
+        categoria: fmEn.categoria ?? null,
         scadenza: fmEn.scadenza ?? null,
         nascosto: fmEn.nascosto ?? null,
         origine: imp,

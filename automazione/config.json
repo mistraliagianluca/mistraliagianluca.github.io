@@ -2,6 +2,8 @@
   "_leggimi": "Impostazioni del post settimanale. I modelli si possono cambiare anche senza toccare questo file, con le variabili del repository ANTHROPIC_MODEL e GEMINI_IMAGE_MODEL.",
   "modelloTesti": "claude-sonnet-5-5",
   "modelloImmagini": "gemini-3.1-flash-image",
+  "_modelloVisione": "Modello Gemini che trova il camper nella foto per posizionare logo e bollino del prezzo (si può sovrascrivere con la Variable GEMINI_VISION_MODEL)",
+  "modelloVisione": "gemini-3.6-flash",
   "fotoRiferimento": [
     "automazione/riferimento/kentucky-2.jpg",
     "automazione/riferimento/kentucky-1.jpg",
@@ -58,6 +60,7 @@
       40
     ],
     "ricercaWeb": 0.01,
-    "immagine": 0.07
+    "immagine": 0.07,
+    "visione": 0.002
   }
 }

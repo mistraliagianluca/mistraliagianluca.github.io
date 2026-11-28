@@ -43,9 +43,10 @@ function scriviArticolo(b) {
   const dir = path.join(ROOT, 'src/content/diario');
   fs.mkdirSync(dir, { recursive: true });
   if (fs.existsSync(path.join(dir, `${chiave}.it.md`))) chiave = `${chiave}-${oggiISO()}`;
-  const img = `/assets/diario/${chiave}.jpg`;
+  // Immagine con il banner nella lingua dell'articolo: <chiave>.jpg (italiano) e <chiave>-en.jpg (inglese)
+  const img = { it: `/assets/diario/${chiave}.jpg`, en: `/assets/diario/${chiave}-en.jpg` };
   fs.mkdirSync(path.join(ROOT, 'public/assets/diario'), { recursive: true });
-  fs.copyFileSync(b.immagine, path.join(ROOT, 'public', img));
+  for (const l of ['it', 'en']) fs.copyFileSync(b.immagini?.[l] ?? b.immagine, path.join(ROOT, 'public', img[l]));
   for (const l of ['it', 'en']) {
     const fm = [
       '---',
@@ -53,7 +54,7 @@ function scriviArticolo(b) {
       `data: ${oggiISO()}`,
       `lingua: ${l}`,
       `chiave: ${yaml(chiave)}`,
-      `immagine: ${yaml(img)}`,
+      `immagine: ${yaml(img[l])}`,
       `estratto: ${yaml(c[`estratto_${l}`])}`,
       'immagineAI: true',
       ...(CATEGORIE.includes(c.categoria) ? [`categoria: ${c.categoria}`] : []),
@@ -80,15 +81,19 @@ async function pubblica(stato, id, chi) {
   const url = `${config.sito}/diario/${chiave}/`;
   await telegram('editMessageCaption', {
     chat_id: chatId(), message_id: stato.bozza.messageId,
-    caption: `✅ Pubblicato da ${chi}: «${c.titolo_it}»\nSul sito tra circa 2 minuti: ${url}`,
+    caption: `✅ Pubblicato da ${chi}: «${c.titolo_en}»\nSul sito tra circa 2 minuti:\n🇬🇧 ${config.sito}/en/journal/${chiave}/\n🇮🇹 ${url}`,
     reply_markup: { inline_keyboard: [] },
   }).catch(() => {});
   const tag = c.hashtag.map((h) => '#' + h).join(' ');
   // Nota fissa sull'immagine: solo l'ambientazione è creata con l'AI, il camper è quello vero
   const notaAI = "📸 Ambientazione creata con l'AI, il camper è quello vero.";
   const notaAIen = '📸 AI-generated setting, real campervan.';
-  await scrivi(`📋 Testo per Instagram e Facebook (copia e incolla):\n\n${c.post_it}\n\n🇬🇧 ${c.post_en}\n\n${notaAI}\n${notaAIen}\n\n${tag}`);
-  await scrivi(`📋 Testo per TikTok:\n\n${c.tiktok}\n${notaAI}\n\n${tag}\n\nL'immagine è quella della bozza qui sopra: tienila premuta per salvarla.`);
+  // Sui social il pubblico è soprattutto straniero: prima l'inglese, poi l'italiano; immagine con il banner in inglese
+  await scrivi(`📋 Testo per Instagram e Facebook (copia e incolla):\n\n${c.post_en}\n\n🇮🇹 ${c.post_it}\n\n${notaAIen}\n${notaAI}\n\n${tag}`);
+  await scrivi(`📋 Testo per TikTok:\n\n${c.tiktok}\n${notaAIen}\n\n${tag}\n\nL'immagine da usare è quella della bozza qui sopra (banner in inglese): tienila premuta per salvarla.`);
+  if (b.immagini?.it) {
+    await telegram('sendPhoto', { chat_id: chatId(), caption: '🇮🇹 La stessa immagine con il banner in italiano: è quella dell\'articolo italiano sul sito. Usala solo per un post rivolto agli italiani.' }, b.immagini.it).catch(() => {});
+  }
   stato.pubblicati = [...(stato.pubblicati || []), { id, chiave, data: oggiISO(), da: chi }];
   stato.bozza = null;
 }

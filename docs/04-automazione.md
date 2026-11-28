@@ -9,6 +9,8 @@ Tutto il codice sta in `automazione/`, è scritto in JavaScript per Node 22 e **
 | `genera.mjs` | Prepara una bozza: scrittura, verifica dei fatti, immagine, invio su Telegram con il messaggio 💬 *Che ne pensate?* |
 | `telegram.mjs` | Il bot: legge il gruppo ed esegue Pubblica, Rigenera, correzioni, voti e comandi; poi i lavori a orario |
 | `sondaggio.mjs` + `sondaggio.md` | **Sondaggio del lunedì**: 3 proposte di tema, voto nel gruppo, bozza sul tema vincente |
+| `grafica.mjs` + `grafica/` | Mette sopra la foto di Gemini il **logo** e il **bollino col prezzo** (in italiano e in inglese) negli spazi liberi, con Chrome senza finestra. In `grafica/` i font del sito (Antonio, Nunito, licenza OFL) |
+| `prezzi.mjs` | Calcola il prezzo "da €X al giorno" per il periodo del viaggio, con l'eventuale sconto |
 | `radar.mjs` + `radar.md` | **Radar eventi**: cerca eventi tra 2 e 8 settimane, li propone con i pulsanti, attiva l'offerta sul sito dopo la conferma |
 | `lib.mjs` | Funzioni comuni: chiamate a Claude, Gemini e Telegram, stato, spesa, modalità di prova |
 | `prompt.md` | **Istruzioni a Claude per scrivere** il post: fatti sul camper, mete, durata, tono, formato |
@@ -33,7 +35,7 @@ flowchart TD
     T -->|"Sì: la bozza resta<br>non verificata"| IMG
     T -->|"No, era «correggi»"| W2["Claude riscrive<br>applicando la correzione"] --> V
     T -->|"No, era «scarta»"| W3["Claude cambia tema<br>(all'ultimo tentativo:<br>niente eventi né date)"] --> V
-    IMG["Gemini crea l'immagine<br>dalle foto del Kentucky"] --> TG["Bozza su Telegram<br>📝 se verificata, ⚠️ se no<br>+ messaggio 💬 Che ne pensate?"]
+    IMG["Gemini crea la foto<br>dalle foto del Kentucky"] --> GZ["Gemini trova camper<br>e punti importanti"] --> GR["Il bot aggiunge logo e bollino<br>negli spazi liberi: EN e IT"] --> TG["Bozza su Telegram<br>📝 se verificata, ⚠️ se no<br>+ messaggio 💬 Che ne pensate?"]
     TG --> ST["Salva bozza, stato e spesa<br>nel repository"]
 ```
 
@@ -54,6 +56,9 @@ flowchart TD
 
 ### Le regole che Claude segue (`prompt.md`)
 
+- **Pubblico:** soprattutto **stranieri** che arrivano a Bari. Il testo **inglese è il principale** (scritto per primo, non tradotto), poi l'italiano; Claude spiega quello che uno straniero non sa (cos'è una sagra, quanto si guida da Bari, ritiro vicino all'aeroporto); hashtag soprattutto in inglese; testo TikTok in inglese.
+- **Prezzo:** Claude non scrive cifre ma il segnaposto `{PREZZO}`; il bot ci mette il prezzo calcolato per il periodo del viaggio (vedi [Immagine: logo e bollino](#immagine-logo-e-bollino)).
+
 - **Mete:** raggiungibili in circa 4 ore di guida da Bari (Puglia, Basilicata, Campania, Calabria, Molise, Abruzzo) o con un **traghetto diretto da Bari** (Grecia, Albania, Montenegro, Croazia). Deve alternare le regioni e indicare il tempo di viaggio. Il limite di ore è `oreMaxDaBari` in `config.json`.
 - **Traghetti:** solo se ha verificato che nel periodo c'è una linea da Bari che **imbarca camper**. Cita la compagnia e la durata della traversata, senza prezzi.
 - **Durata del viaggio:** entro 2 ore → weekend lungo; 3–4 ore → 4–7 giorni; traghetto ed estero → 7–10 giorni, d'estate due settimane. Da giugno a settembre privilegia viaggi lunghi in periodi poco affollati (giugno, inizio luglio, settembre); nel resto dell'anno weekend lunghi e ponti. Niente gite di un giorno.
@@ -64,7 +69,7 @@ flowchart TD
 - **Scadenza:** se il post parla di un evento con date, Claude scrive anche il campo `scadenza` (ultimo giorno dell'evento). Con Pubblica finisce nell'articolo: dal giorno dopo l'articolo esce dalla home e la pagina dice "evento concluso" ([Il sito → Articoli scaduti](03-sito.md#articoli-scaduti-archiviati-ed-eliminati)).
 - **Temi già usati:** riceve gli ultimi 12 temi, con il luogo, e non deve ripeterli. Fa eccezione il **tema scelto dal team** (sondaggio, radar): lì il tema è imposto e Claude non lo cambia; se l'evento non si conferma, parla del luogo senza date.
 - **Nota sull'immagine:** il camper è sempre quello vero e solo l'ambientazione è creata con l'AI. La nota la aggiunge il bot ai testi per i social (*"📸 Ambientazione creata con l'AI, il camper è quello vero."*), e il sito la mostra sotto l'immagine dell'articolo (`ai_image` in `src/i18n/`).
-- **Immagine:** "reale" (il Kentucky nel luogo) oppure, una settimana su 4, "improbabile" (il Kentucky in un posto impossibile e simpatico).
+- **Immagine:** "reale" (il Kentucky nel luogo) oppure, una settimana su 4, "improbabile": un posto **insolito ma fisicamente possibile**, dove un veicolo vero potrebbe arrivare (l'arena del Colosseo, una piazza famosa vuota, la Luna, una pista). **Mai** scene impossibili: sopra alberi (anche di Natale), tetti, trulli o rocce, in acqua, in aria, rimpicciolito o gigante. Il camper sta a terra, sulle ruote, in scala reale; attorno al camper resta spazio tranquillo per logo e bollino. Le stesse regole sono ripetute a Gemini in `lib.mjs` (`creaImmagine`).
 - **Tono:** fresco, frasi corte, massimo 3 emoji, niente finta urgenza e niente recensioni inventate.
 
 Per cambiare tono o regole si modifica `prompt.md`: è testo normale. Se cambiano le condizioni di noleggio, aggiorna la sezione *Chi siamo* del prompt.
@@ -81,6 +86,32 @@ Una **seconda chiamata a Claude**, separata dalla prima, rilegge la bozza e cerc
 | Tentativi esauriti | La bozza arriva con ⚠️ e l'elenco dei problemi: **non va pubblicata** |
 
 Il numero di tentativi è `tentativiVerifica` in `config.json`, oggi 2. Il rischio di un errore non è zero, ma per proporre un evento falso dovrebbero sbagliare due chiamate indipendenti con ricerche separate.
+
+## Immagine: logo e bollino
+
+Gemini crea solo la **foto**, senza scritte (`base.jpg` nella cartella della bozza): le scritte fatte dall'AI escono spesso storte e con prezzi sbagliati. Logo e prezzo li disegna poi il bot (`grafica.mjs`), sempre identici, con i colori e i font del logo.
+
+**Cosa disegna:**
+- **Logo:** quello completo (tondo con le strisce, **MISTRALIA** e *mistralia.co*) con i suoi colori, **sempre nell'angolo in basso a destra**, come nella foto di apertura del sito: dietro ha un **alone chiaro** che sfuma verso l'esterno senza bordi (più forte sotto la scritta e sugli sfondi scuri), più un bagliore stretto attorno alle lettere e un'ombra morbida. Così MISTRALIA si legge su qualsiasi sfondo.
+- **Bollino del prezzo:** una **stella da fumetto** leggermente inclinata: tre stelle a 16 punte una dentro l'altra con i colori dell'arcobaleno del logo (arancio, giallo, verde acqua) e al centro il cerchio verde con il prezzo. **Misura fissa, sempre uguale:** il cerchio è largo il 18% della foto (circa il 20% con le punte). Testi: *FROM €78 A DAY* in inglese, *DA €78 AL GIORNO* in italiano. Con un'offerta: nastro arancio *−15%*, prezzo pieno barrato accanto a FROM e, sotto, la pillola *Departures 10–14 Dec* / *Partenze 10–14 dic*.
+- Due versioni: **inglese** (`immagine-en.jpg`, quella della bozza e dei social) e **italiana** (`immagine-it.jpg`). Con Pubblica vanno nel sito come `<chiave>-en.jpg` (articolo inglese) e `<chiave>.jpg` (articolo italiano).
+
+**Dove li mette:**
+1. Dopo aver creato la foto, il bot chiede a Gemini dove sono **il camper**, il suo **muso** (cabina, parabrezza, mascherina) e fino a 4 **punti importanti** del paesaggio (monumento, tramonto, orizzonte…). È `trovaSoggetti` in `lib.mjs`, modello `modelloVisione` in `config.json` (oggi `gemini-3.6-flash`; si sovrascrive con la Variable `GEMINI_VISION_MODEL`). Costa circa un decimo di centesimo a foto.
+2. Il **logo** va in basso a destra. Può coprire un po' il camper; va in basso a sinistra solo se a destra coprirebbe il muso o se più di un quarto del logo finirebbe sul camper (e a sinistra va meglio).
+3. Il **bollino**, sempre della stessa misura, va nello spazio più tranquillo, in quest'ordine: libero da camper, logo e punti importanti; se non c'è, può coprire un pezzo di paesaggio ma non il camper; se nemmeno così c'è posto, dove copre meno camper e **mai il muso**. Non si rimpicciolisce mai.
+4. Se Gemini non risponde, il bot sceglie solo in base ai dettagli della foto ed evita il centro, dove di solito c'è il camper; nella bozza compare *"posizione scelta senza AI"*.
+
+**Il prezzo** (`prezzi.mjs`) è il minimo al giorno che un cliente può spendere nel periodo del viaggio, con gli stessi dati del calcolatore (`src/data/prezzi.json`):
+- con un'offerta: il prezzo più basso tra i giorni di partenza scontati, **già scontato** (es. €78 −15% = €66);
+- senza offerta: il prezzo più basso nei giorni di `periodo_viaggio` scritti da Claude (es. evento a dicembre = bassa stagione);
+- senza periodo: il più basso dei prossimi 12 mesi.
+
+**Articoli pubblicati prima del 28/11/2026:** le loro immagini (Lecce, Matera, Napoli, Agnone) sono state rifatte una volta con lo script `aggiorna-immagini-articoli.mjs` (non resta nel repository); le foto originali senza grafica sono in `automazione/immagini-originali/`.
+
+Lo stesso prezzo sostituisce `{PREZZO}` nei testi, così bollino e post dicono la stessa cosa. La bozza su Telegram lo riporta nella riga *🏷 Bollino: da €X al giorno*.
+
+**Come funziona:** `grafica.mjs` apre una pagina con un `<canvas>` in Google Chrome senza finestra (già presente sui server di GitHub Actions) e lo comanda con il protocollo DevTools di Node 22: nessuna libreria da installare. Se Chrome non c'è o qualcosa va storto, la bozza parte con la foto senza logo e bollino e lo dice (*⚠️ grafica non riuscita*). Sul Mac si usa Google Chrome; un altro percorso si indica con la variabile `CHROME_BIN`. Per le prove, con `debug: true` nelle zone il bot disegna in rosso il riquadro del camper e in blu i punti importanti.
 
 ## Il sondaggio del lunedì
 
