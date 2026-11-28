@@ -1,14 +1,6 @@
 {
-  "offset": 926428080,
-  "bozza": {
-    "id": "2026-11-28-locorotondo-luci-natale-pinocchio-2026",
-    "codice": "568ae3e920",
-    "messageId": 118,
-    "testoId": 119,
-    "domandaId": 120,
-    "creata": "2026-11-28T20:04:02.223Z",
-    "promemoria": false
-  },
+  "offset": 926428081,
+  "bozza": null,
   "storico": [
     {
       "id": "2026-11-21-selva-di-fasano-camper-apulia-for-christmas-2026",
@@ -162,6 +154,12 @@
       "id": "2026-11-24-festa-propaggini-putignano-carnevale-2027",
       "chiave": "festa-propaggini-putignano-carnevale-2027",
       "data": "2026-11-24",
+      "da": "Gianluca"
+    },
+    {
+      "id": "2026-11-28-locorotondo-luci-natale-pinocchio-2026",
+      "chiave": "locorotondo-luci-natale-pinocchio-2026",
+      "data": "2026-11-28",
       "da": "Gianluca"
     }
   ],
