@@ -187,5 +187,7 @@
   "pec_label": "PEC",
   "price_range_unit": "notte",
   "calc_pick_hint": "Scegli le date nel calendario per vedere il prezzo.",
-  "journal_cta_q": "Ti è venuta voglia di partire?"
+  "journal_cta_q": "Ti è venuta voglia di partire?",
+  "seasons_note": "Ogni giorno del calendario ha il colore della sua stagione.",
+  "seasons_cal_link": "Apri il calendario →"
 }

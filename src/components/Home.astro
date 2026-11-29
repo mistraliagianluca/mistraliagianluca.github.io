@@ -29,26 +29,6 @@ const trovaFoto = (v: string | number) => {
 };
 const heroSrc = trovaFoto(info.fotoApertura) ?? fotoGalleria(info.fotoAperturaRiserva);
 
-// Periodi di ogni stagione, ricavati dal calendario dell'ultimo anno in prezzi.json
-const stagioni = prezzi.stagioni as any;
-const anni = Object.keys(stagioni).filter((k) => /^\d{4}$/.test(k)).sort();
-const annoPeriodi = anni[anni.length - 1];
-const periodi: Record<string, string[]> = { B: [], M: [], A: [] };
-{
-  const fmtD = (d: Date) => d.toLocaleDateString(lang === 'it' ? 'it-IT' : 'en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
-  let cur = '', start: Date | null = null, prev: Date | null = null;
-  const close = () => { if (cur && start && prev) periodi[cur].push(start.getTime() === prev.getTime() ? fmtD(start) : `${fmtD(start)} – ${fmtD(prev)}`); };
-  for (let m = 1; m <= 12; m++) {
-    const row: string = stagioni[annoPeriodi][String(m).padStart(2, '0')] ?? '';
-    for (let d = 1; d <= row.length; d++) {
-      const c = row[d - 1];
-      const date = new Date(Date.UTC(Number(annoPeriodi), m - 1, d));
-      if (c !== cur) { close(); cur = c; start = date; }
-      prev = date;
-    }
-  }
-  close();
-}
 const planKey = (id: string) => `plan_${id}`;
 
 // Dati per il calcolatore (letti dallo script nel browser)
@@ -207,12 +187,13 @@ const icona = (k: string) => ICONE[k] ?? ICONE.incluso;
     <div class="seasons">
       {seasons.map((s) => (
         <div class={`season season-${s}`}>
-          <div class="season-top"><span><i></i>{t(lang, `season_${s}`)}</span><strong>€{prezzi.prezzoGiorno[s]}<small>/{t(lang, 'per_day_short')}</small></strong></div>
-          <p>{periodi[s].join(' · ')}</p>
+          <span class="season-name">{t(lang, `season_${s}`)}</span>
+          <strong class="season-price">€{prezzi.prezzoGiorno[s]}</strong>
+          <small>{t(lang, 'per_day')}</small>
         </div>
       ))}
     </div>
-    <p class="note">{t(lang, 'periods_label', { y: annoPeriodi })} · {t(lang, 'min_days')} {t(lang, prezzi.kmInclusiGiorno ? 'km_note' : 'km_note_only', { km: prezzi.kmInclusiGiorno ?? '', price: prezzi.prezzoKmExtra.toLocaleString(lang === 'it' ? 'it-IT' : 'en-GB', { minimumFractionDigits: 2 }) })}</p>
+    <p class="note">{t(lang, 'seasons_note')} <a href="#disponibilita">{t(lang, 'seasons_cal_link')}</a><br />{t(lang, 'min_days')} {t(lang, prezzi.kmInclusiGiorno ? 'km_note' : 'km_note_only', { km: prezzi.kmInclusiGiorno ?? '', price: prezzi.prezzoKmExtra.toLocaleString(lang === 'it' ? 'it-IT' : 'en-GB', { minimumFractionDigits: 2 }) })}</p>
 
     <h3 class="step">{t(lang, 'step2_title')}</h3>
     <div class="plans">
@@ -783,19 +764,19 @@ const icona = (k: string) => ICONE[k] ?? ICONE.incluso;
   .prices { background: var(--white); }
   .step { font-family: var(--display); font-weight: 600; font-size: 1.25rem; margin: 26px 0 10px; }
   .step:first-of-type { margin-top: 4px; }
-  .seasons { display: grid; gap: 8px; }
-  .season { border-radius: 14px; padding: 10px 14px; background: var(--teal-soft); }
+  /* Stagioni: tre schede affiancate anche su telefono, con la striscia del colore della stagione (come nel calendario) */
+  .seasons { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .season { position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 16px 8px 12px; border-radius: 14px; background: var(--teal-soft); text-align: center; }
+  .season::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 5px; background: var(--teal); }
   .season-M { background: var(--yellow-soft); }
+  .season-M::before { background: var(--yellow); }
   .season-A { background: var(--orange-soft); }
-  .season-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
-  .season-top span { font-weight: 800; color: var(--green); display: flex; align-items: center; gap: 8px; }
-  .season-top i { width: 10px; height: 10px; border-radius: 50%; background: var(--teal); }
-  .season-M i { background: var(--yellow); }
-  .season-A i { background: var(--orange); }
-  .season-top strong { font-family: var(--display); font-size: 1.7rem; color: var(--green); line-height: 1; }
-  .season-top small, .plan-price small { font-family: var(--body); font-size: 0.8rem; color: var(--muted); font-weight: 400; }
-  .season p { margin: 2px 0 0; font-size: 0.85rem; color: var(--muted); line-height: 1.4; }
-  @media (min-width: 821px) { .seasons { grid-template-columns: repeat(3, 1fr); gap: 12px; } .season { padding: 14px 18px; } }
+  .season-A::before { background: var(--orange); }
+  .season-name { font-family: var(--display); font-size: 1.05rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--green); }
+  .season-price { font-family: var(--display); font-size: 2.2rem; font-weight: 600; color: var(--green); line-height: 1; }
+  .season small { font-size: 0.8rem; color: var(--muted); }
+  .plan-price small { font-family: var(--body); font-size: 0.8rem; color: var(--muted); font-weight: 400; }
+  @media (min-width: 821px) { .seasons { gap: 16px; } .season { padding: 22px 12px 16px; } .season-name { font-size: 1.2rem; } .season-price { font-size: 2.8rem; } }
 
   .plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
   .plan { border: 1.5px solid var(--line); border-radius: 14px; padding: 10px 8px; text-align: center; min-width: 0; }

@@ -13,6 +13,12 @@
 
 ---
 
+## 2026-11-29 · Stagioni senza date, nuove schede dei prezzi
+- Cosa (`Home.astro`, testi `seasons_note` e `seasons_cal_link` in `src/i18n/`): le tre schede delle stagioni non mostrano più le date dei periodi (si vedono nel calendario, dove ogni giorno ha il colore della sua stagione); diventano tre schede affiancate anche su telefono, con la striscia del colore della stagione in alto, nome, prezzo grande e "a notte", come le schede dei pacchetti sotto. Sotto le schede: *"Ogni giorno del calendario ha il colore della sua stagione. Apri il calendario →"*, poi noleggio minimo e km. Tolto dal codice il calcolo dei periodi per anno, non più usato.
+- Perché: richiesta di Gianluca del 29/11 (didascalie con le date inutili, look and feel da sistemare).
+- Costi: nessuno.
+- Da fare per chi usa il sistema: niente. Le stagioni si cambiano sempre dal pannello → Prezzi e stagioni → *Calendario delle stagioni*.
+
 ## 2026-11-29 · Controllo del layout su telefono, tablet e computer
 - Cosa (controllo automatico di sbordi e sovrapposizioni su tutte le pagine IT/EN a 360, 390, 768, 1024, 1280 e 1536 px, più controllo visivo):
   - **extra del calcolatore** rifatti come schede, una per riga a tutte le larghezze: casella, nome e prezzo **sotto** il nome, quantità a destra; scheda evidenziata quando è scelta. Prima prezzo e menu si sovrapponevano (es. *Transfer aeroporto*);

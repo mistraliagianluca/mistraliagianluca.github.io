@@ -187,5 +187,7 @@
   "pec_label": "PEC (certified email)",
   "price_range_unit": "night",
   "calc_pick_hint": "Pick your dates in the calendar to see the price.",
-  "journal_cta_q": "Feel like setting off?"
+  "journal_cta_q": "Feel like setting off?",
+  "seasons_note": "Each day in the calendar shows the colour of its season.",
+  "seasons_cal_link": "Open the calendar →"
 }
