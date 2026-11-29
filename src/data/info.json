@@ -7,15 +7,16 @@
   "email": "info@mistralia.co",
   "ritiro": {
     "indirizzo": "Strada Statale 96, km 115,500 – 70026 Modugno (BA)",
-    "mappaUrl": "https://www.google.com/maps/search/?api=1&query=Strada+Statale+96+km+115%2C500+70026+Modugno+BA",
+    "mappaUrl": "https://maps.app.goo.gl/wRKgWiYKDJfgtCED7",
     "orari": "9:00–12:00 · 14:00–18:00",
     "_nota": "Indirizzo di ritiro e riconsegna: è quello mostrato ai clienti e su Google Maps"
   },
+  "calendarioEmbedUrl": "https://calendar.google.com/calendar/embed?src=a3169edf1874a0ba84132db3a310d10819db972498ad004c2169b3bf0138654c%40group.calendar.google.com&ctz=Europe%2FRome",
   "ragioneSociale": "Mistralia srls",
   "sedeLegale": "Via Andrea Gabrieli 4, 70125 Bari (BA)",
   "piva": "09082950727",
   "rea": "BA-670566",
+  "_calendario": "Incolla qui il link 'Incorpora' del Google Calendar pubblico 'Mistralia - occupato' (Impostazioni calendario > Integra calendario). Vuoto = il sito mostra un invito a scrivere su WhatsApp.",
   "_goatcounter": "Facoltativo: codice del sito su goatcounter.com (statistiche gratuite senza cookie). Esempio: mistralia",
-  "_leggimi": "Contatti, ritiro e dati dell'azienda. Si modifica dal pannello www.mistralia.co/admin → Contatti.",
-  "pec": "mistralia@pec.it"
+  "_leggimi": "Contatti, ritiro, calendario e dati dell'azienda. Si modifica dal pannello www.mistralia.co/admin → Contatti."
 }
