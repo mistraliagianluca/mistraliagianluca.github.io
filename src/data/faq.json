@@ -3,27 +3,27 @@
   "faq": [
     {
       "domanda": "Che patente serve?",
-      "risposta": "Serve la patente B e almeno 21 anni di età.",
+      "risposta": "Serve la patente B e almeno 21 anni di età, per te e per l'eventuale secondo guidatore. Non serve un minimo di anni di patente.",
       "question": "Which licence do I need?",
-      "answer": "A standard car licence (category B) and a minimum age of 21."
+      "answer": "A standard car licence (category B) and a minimum age of 21, for you and any second driver. There is no minimum number of years with the licence."
     },
     {
       "domanda": "Quanto è la cauzione?",
-      "risposta": "€2.000 con il piano Basic, €1.500 con Plus e €1.000 con Premium. Viene pre-autorizzata sulla carta tramite Stripe, cioè bloccata e non addebitata, e sbloccata alla riconsegna se il camper torna senza danni.",
+      "risposta": "€2.000 con il pacchetto Basic, €1.500 con Plus e €1.000 con Premium. Al ritiro viene pre-autorizzata su una carta di pagamento idonea, cioè bloccata e non addebitata, e sbloccata dopo la riconsegna se è tutto in ordine. La cauzione non è il limite della tua responsabilità.",
       "question": "How much is the deposit?",
-      "answer": "€2,000 with the Basic plan, €1,500 with Plus and €1,000 with Premium. It is pre-authorised on your card via Stripe (blocked, not charged) and released at drop-off if the camper comes back undamaged."
+      "answer": "€2,000 with the Basic package, €1,500 with Plus and €1,000 with Premium. At pick-up it is pre-authorised on a suitable payment card (blocked, not charged) and released after drop-off if everything is in order. The deposit is not the limit of your liability."
     },
     {
-      "domanda": "Cosa copre l'assicurazione?",
-      "risposta": "L'assicurazione del veicolo copre la responsabilità civile verso terzi. Con i piani Plus e Premium la franchigia è azzerata.",
-      "question": "What does the insurance cover?",
-      "answer": "The vehicle insurance covers third-party liability. With the Plus and Premium plans the excess is waived."
+      "domanda": "Cosa sono i pacchetti di copertura?",
+      "risposta": "Il camper ha l'assicurazione di responsabilità civile verso terzi. I pacchetti Basic (incluso), Plus e Premium non sono un'assicurazione: fissano quanto paghi al massimo per ogni danno al camper (€4.000 con Basic, €1.500 con Plus, €1.000 con Premium) e la cauzione. Non valgono in caso di dolo o colpa grave, uso vietato del camper, guida di persone non autorizzate, Paesi non autorizzati o sinistro non denunciato con il verbale.",
+      "question": "What are the protection packages?",
+      "answer": "The campervan has third-party liability insurance. The Basic (included), Plus and Premium packages are not insurance: they set the most you pay for each damage to the campervan (€4,000 with Basic, €1,500 with Plus, €1,000 with Premium) and the deposit. They do not apply in case of wilful misconduct or gross negligence, prohibited use, unauthorised drivers, unauthorised countries or an accident not reported on the accident form."
     },
     {
       "domanda": "Cos'è il costo di €200?",
-      "risposta": "È la quota obbligatoria di pulizia finale, preparazione e check-in, una volta per noleggio: ti consegniamo il camper pulito, igienizzato, con bombole, acqua e batterie piene.",
+      "risposta": "È la quota obbligatoria, una volta per noleggio: preparazione, igienizzazione, controlli e pulizia finale. Ti consegniamo il camper pulito, con bombole, acqua e batterie piene; alla riconsegna ti chiediamo solo il pieno, WC e acque grigie svuotati e la spazzatura buttata.",
       "question": "What is the €200 fee?",
-      "answer": "It's the mandatory final cleaning, preparation and check-in fee, charged once per rental: you get the camper cleaned, sanitised, with full gas, water and batteries."
+      "answer": "It is the mandatory one-off fee per rental: preparation, sanitisation, checks and final cleaning. You get the campervan clean, with full gas, water and batteries; at drop-off we only ask for a full tank, the toilet and grey water emptied and the rubbish thrown away."
     },
     {
       "domanda": "Posso portare il cane?",
@@ -33,9 +33,9 @@
     },
     {
       "domanda": "Posso andare all'estero?",
-      "risposta": "Sì, i viaggi all'estero sono consentiti.",
+      "risposta": "Sì, nei Paesi europei coperti dalla nostra assicurazione: Unione Europea (Cipro solo nella zona controllata dal governo), Norvegia, Islanda, Svizzera, Liechtenstein, Regno Unito, Andorra, Albania, Bosnia ed Erzegovina, Macedonia del Nord, Montenegro e Serbia (Kosovo escluso). Non sono ammessi Ucraina, Moldavia, Turchia, Russia e Bielorussia, né Paesi fuori dall'Europa.",
       "question": "Can I drive abroad?",
-      "answer": "Yes, travel abroad is allowed."
+      "answer": "Yes, in the European countries covered by our insurance: the European Union (Cyprus only in the government-controlled area), Norway, Iceland, Switzerland, Liechtenstein, the United Kingdom, Andorra, Albania, Bosnia and Herzegovina, North Macedonia, Montenegro and Serbia (excluding Kosovo). Ukraine, Moldova, Turkey, Russia and Belarus are not allowed, nor are countries outside Europe."
     },
     {
       "domanda": "E se si guasta durante il viaggio?",
@@ -45,27 +45,33 @@
     },
     {
       "domanda": "Ci sono km inclusi?",
-      "risposta": "Sì, 100 km al giorno inclusi. Oltre, ogni km costa €0,35.",
+      "risposta": "Sì, 200 km per notte. Puoi aggiungere pacchetti da 100 km a €30 tra gli extra; oltre, ogni km costa €0,35.",
       "question": "Are kilometres included?",
-      "answer": "Yes, 100 km per day are included. Beyond that, each km costs €0.35."
+      "answer": "Yes, 200 km per night. You can add 100 km packages for €30 among the extras; beyond that, each km costs €0.35."
     },
     {
       "domanda": "Posso cancellare?",
-      "risposta": "Sì, puoi cancellare la prenotazione fino a 30 giorni prima della partenza.",
+      "risposta": "Sì. Fino a 30 giorni prima della partenza ti rimborsiamo il totale, meno le eventuali spese di gestione già sostenute. Nei 30 giorni prima della partenza non è previsto alcun rimborso, e nemmeno per un rientro anticipato.",
       "question": "Can I cancel?",
-      "answer": "Yes, you can cancel your booking up to 30 days before departure."
+      "answer": "Yes. Up to 30 days before departure we refund the total, minus any handling costs already incurred. Within 30 days of departure there is no refund, nor for an early return."
     },
     {
       "domanda": "Come si paga?",
-      "risposta": "Tutto online con carta, tramite Stripe: noleggio, extra e cauzione.",
+      "risposta": "Il totale si paga subito, quando confermiamo la prenotazione: con carta tramite Stripe o con bonifico, e ti mandiamo noi i dati. La cauzione si pre-autorizza sulla carta al ritiro.",
       "question": "How do I pay?",
-      "answer": "Everything online by card, via Stripe: rental, extras and deposit."
+      "answer": "The total is paid in full when we confirm your booking: by card via Stripe or by bank transfer, and we send you the details. The deposit is pre-authorised on your card at pick-up."
     },
     {
       "domanda": "Potete consegnare il camper altrove?",
-      "risposta": "Solo in aeroporto, con il servizio transfer tra gli extra. Per altre esigenze scrivici su WhatsApp.",
+      "risposta": "Sì, su richiesta e se siamo disponibili: il prezzo si concorda. Per l'aeroporto di Bari c'è il transfer tra gli extra.",
       "question": "Can you deliver the camper elsewhere?",
-      "answer": "Only at the airport, with the transfer service among the extras. For anything else, message us on WhatsApp."
+      "answer": "Yes, on request and subject to availability: the price is agreed with you. For Bari airport there is the transfer among the extras."
+    },
+    {
+      "domanda": "Posso aggiungere un secondo guidatore?",
+      "risposta": "Sì: è incluso nel pacchetto Premium, con Basic e Plus costa €5 a notte. Deve avere anche lui almeno 21 anni e la patente B, e va indicato nel contratto.",
+      "question": "Can I add a second driver?",
+      "answer": "Yes: it is included in the Premium package; with Basic and Plus it costs €5 per night. They also need to be at least 21 with a category B licence, and must be named in the contract."
     }
   ]
 }

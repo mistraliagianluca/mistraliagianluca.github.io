@@ -5,25 +5,25 @@
       "id": "basic",
       "supplementoGiorno": 0,
       "cauzione": 2000,
-      "franchigia": "standard",
+      "franchigia": 4000,
       "secondoGuidatore": false
     },
     {
       "id": "plus",
-      "supplementoGiorno": 15,
+      "supplementoGiorno": 35,
       "cauzione": 1500,
-      "franchigia": "standard",
+      "franchigia": 1500,
       "secondoGuidatore": false
     },
     {
       "id": "premium",
-      "supplementoGiorno": 25,
+      "supplementoGiorno": 50,
       "cauzione": 1000,
-      "franchigia": "azzerata",
+      "franchigia": 1000,
       "secondoGuidatore": true
     }
   ],
-  "_piani": "Supplemento al giorno, cauzione e franchigia di ogni piano: si modificano dal pannello.",
+  "_piani": "Pacchetti di copertura (non sono un'assicurazione): supplemento a notte, cauzione e responsabilità massima del cliente per ogni danno (\"franchigia\", in euro), come da Modulo 2 del contratto. Si modificano dal pannello.",
   "servizio": {
     "importo": 200,
     "it": "Pulizia finale, preparazione e check-in",
@@ -46,19 +46,26 @@
       "unita": "persona"
     },
     {
-      "id": "barbecue",
-      "importo": 25,
-      "it": "Barbecue",
-      "en": "Barbecue",
-      "unita": "noleggio"
+      "id": "secondo-guidatore",
+      "importo": 5,
+      "it": "Secondo guidatore",
+      "en": "Second driver",
+      "unita": "notte"
+    },
+    {
+      "id": "pacchetto-km",
+      "importo": 30,
+      "it": "+100 km",
+      "en": "+100 km",
+      "unita": "pacchetto"
     },
     {
       "id": "transfer",
       "importo": 100,
-      "it": "Transfer aeroporto",
-      "en": "Airport transfer",
+      "it": "Transfer aeroporto di Bari",
+      "en": "Bari airport transfer",
       "unita": "tratta"
     }
   ],
-  "_extra": "Extra facoltativi: \"unita\" dice se il prezzo è a noleggio, a persona, a letto o a tratta."
+  "_extra": "Extra facoltativi: \"unita\" dice se il prezzo è a noleggio, a persona, a letto, a tratta, a notte o a pacchetto. L'extra con codice \"secondo-guidatore\" è gratis con i pacchetti che lo includono."
 }

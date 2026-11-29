@@ -20,16 +20,17 @@ if (!KEY) { console.error('Manca la chiave: lancia prima  read -s GEMINI_API_KEY
 const MODELLO = process.env.GEMINI_IMAGE_MODEL || config.modelloImmagini;
 const GALLERIA = path.join(ROOT, 'public/assets/gallery');
 
-// Ambientazioni pugliesi a rotazione, così le foto non sono tutte uguali
+// Ambientazioni pugliesi a rotazione, così le foto non sono tutte uguali.
+// Mai su spiaggia, sabbia, dune o neve: il contratto vieta di portarci il camper, e le foto non devono suggerirlo.
 const AMBIENTI = [
   'an ancient olive grove with dry-stone walls (muretti a secco) in warm late-afternoon light, Puglia',
   'the Adriatic coast of Puglia near Polignano a Mare: limestone cliffs and turquoise sea, clear sky',
   'the Itria Valley with white trulli of Alberobello among vineyards and olive trees, golden hour',
   'a whitewashed Apulian masseria with prickly pears and a stone courtyard, bright Mediterranean light',
-  'a Salento beach with pale sand, low Mediterranean scrub and crystal-clear water, morning light',
+  'a paved coastal road above a Salento cove with crystal-clear water and low Mediterranean scrub, morning light',
   'a quiet country road between olive trees and red earth fields in Puglia, soft sunset',
   'a viewpoint below the white hill town of Ostuni, blue sky with a few clouds',
-  'a pine forest by the sea with dunes, Gargano coast, Puglia, warm natural light',
+  'a paved road through a pine forest by the sea, Gargano coast, Puglia, warm natural light',
 ];
 
 const istruzioni = (ambiente) => `This is a real photo of our rental campervan "Kentucky" (or of its interior).

@@ -11,7 +11,7 @@ La pagina è pensata **prima per il telefono**: niente scorrimento laterale (reg
 | Sezione | Cosa mostra | Da dove prende i dati |
 | --- | --- | --- |
 | **Banner promo** | Barra gialla in cima, **dentro l'intestazione fissa**: resta visibile anche scorrendo. Solo se la promo è attiva e nelle date giuste | `promo.md` |
-| **Apertura** | Logo, foto di apertura (senza scritte sopra), titolo, pulsante *Calcola il prezzo*, "da €X al giorno" e il riquadro **"A bordo c'è già tutto"** con 4 icone (pieno, cucina per 4, kit sosta libera, assistenza 24/7) che porta al kit | `foto.json` → `fotoApertura`; prezzo più basso da `prezzi.json` |
+| **Apertura** | Logo, foto di apertura (senza scritte sopra), titolo, pulsante *Calcola il prezzo*, "da €X a notte" e il riquadro **"A bordo c'è già tutto"** con 4 icone (pieno, cucina per 4, kit sosta libera, assistenza 24/7) che porta al kit | `foto.json` → `fotoApertura`; prezzo più basso da `prezzi.json` |
 | **Perché il Kentucky** | Tre righe con icona | testi in `src/i18n/` (`why_*`) |
 | **Diario di bordo** | In cima, se la promo è visibile, l'**articolo dell'offerta** in evidenza (più grande, bordo giallo, testo del banner). Sotto, i **6 articoli più recenti** non scaduti: su telefono righe compatte (miniatura, tipo, data, titolo), su computer una griglia 3×2 con immagine ed estratto. Ogni articolo ha il suo tipo: 🏷 Offerta, 📅 Evento, 🧭 Idea di viaggio. Se gli articoli attivi sono di più, il pulsante **Tutti gli articoli (N)** porta alla pagina Diario. È in alto apposta, perché più in basso nessuno ci arrivava | `src/content/diario/`, `promo.md` |
 | **Pagina Diario** (`/diario/`, `/en/journal/`) | Tutti gli articoli attivi dal più recente, e sotto l'**Archivio** con gli eventi conclusi. Ci porta la voce *Diario* del menu, che compare quando c'è almeno un articolo | `src/components/DiarioIndice.astro` |
@@ -24,7 +24,11 @@ La pagina è pensata **prima per il telefono**: niente scorrimento laterale (reg
 | **Contatti** | Telefoni ed email | `info.json` |
 | **WhatsApp** | **Un solo pulsante**, fisso in basso a destra e sempre visibile su ogni schermo. L'unico altro pulsante WhatsApp è quello del calcolatore, che manda la richiesta già compilata | `info.json` → `whatsapp` |
 
+**Contratto di noleggio (dal 29/11/2026):** prezzi, pacchetti, km, cauzione, cancellazione, riconsegna e regole del sito seguono il contratto Mistralia v1.3 e le decisioni di Gianluca (che verranno riportate nel contratto): prezzi **a notte**; pacchetti Basic (incluso), Plus +€35, Premium +€50 a notte, con cauzione €2.000/1.500/1.000 e responsabilità massima per danno €4.000/1.500/1.000, **non** chiamati assicurazione; secondo guidatore incluso con Premium, altrimenti €5 a notte; 200 km per notte e pacchetti da +100 km a €30; quota €200 con preparazione e pulizia finale; riconsegna con il pieno, WC e acque grigie svuotati, spazzatura buttata; estero solo nei Paesi europei autorizzati (elenco nella FAQ); niente sterrati, spiagge e neve; animali non ammessi; pagamento del totale alla conferma (Stripe o bonifico); cancellazione con rimborso fino a 30 giorni prima, poi niente. Quasi tutto è nei dati del pannello (coperture, prezzi, A bordo, FAQ); nei testi fissi (`src/i18n/`) ci sono le diciture "a notte", "pacchetto di copertura" e la nota sui pacchetti (`insurance_note`).
+
 **Messaggio "completo di tutto":** il sito e i post dicono che il camper è **completo di tutto per partire**, ma **non** usano formule come "tutto incluso" o "tutto incluso tranne le lenzuola": lenzuola e asciugamani sono extra a pagamento e sono indicati come tali nel kit, negli extra e nel calcolatore. Titolo per Google: *"Noleggio camper a Bari · pieno, kit e assistenza inclusi | Mistralia"* (`meta_title` in `src/i18n/`).
+
+**Calcolatore, extra e riepilogo:** ogni extra è una scheda (una per riga, a tutte le larghezze) con casella, nome, prezzo sotto il nome e, se serve, la quantità a destra; la scheda si colora quando è scelta. Su computer il riepilogo del prezzo resta fisso a lato mentre si scorre il modulo; finché mancano le date dice *"Scegli le date nel calendario per vedere il prezzo"*.
 
 **Calcolatore, date:** si scelgono toccando due giorni del calendario (ritiro, poi riconsegna) oppure nei due campi data. Scrivendo il ritiro nel campo, la riconsegna non può essere prima del giorno dopo e, se è vuota, viene proposta con il **noleggio minimo** di quel periodo, così il prezzo compare subito. Se le date toccano giorni **non disponibili**, compare l'avviso e il pulsante WhatsApp si spegne.
 
@@ -53,7 +57,7 @@ flowchart LR
 | Voce del pannello | Cosa contiene | File |
 | --- | --- | --- |
 | 📖 **Diario** | Gli articoli (solo italiano) | `src/content/diario/*.it.md` |
-| 💶 **Prezzi e stagioni** | Prezzo al giorno, calendario delle stagioni, noleggio minimo ed eccezioni, giorni liberi tra un noleggio e l'altro, km | `src/data/prezzi.json` |
+| 💶 **Prezzi e stagioni** | Prezzo a notte, calendario delle stagioni, noleggio minimo ed eccezioni, giorni liberi tra un noleggio e l'altro, km | `src/data/prezzi.json` |
 | 🛡 **Piani ed extra** | Piani Basic/Plus/Premium, quota obbligatoria, extra facoltativi | `src/data/coperture.json` |
 | 🏷 **Promozione** | Banner, sconto e date | `src/data/promo.md` |
 | ✅ **A bordo** | Kit (riquadri con icona), prima di ogni partenza, riconsegna, regole | `src/data/bordo.json` |
@@ -81,12 +85,13 @@ Le icone vere del pannello sono simboli Material (`icon` in `config.yml`); le vo
 
 | Voglio cambiare… | File | Come |
 | --- | --- | --- |
-| **Prezzo al giorno** di una stagione | pannello → Prezzi e stagioni · oppure `src/data/prezzi.json` → `prezzoGiorno` | `B` bassa, `M` media, `A` alta |
+| **Prezzo a notte** di una stagione | pannello → Prezzi e stagioni · oppure `src/data/prezzi.json` → `prezzoGiorno` | `B` bassa, `M` media, `A` alta |
 | **In che stagione** è un giorno | pannello → Prezzi e stagioni → *Calendario delle stagioni* · oppure `prezzi.json` → `periodi` | Elenco di periodi `dal`–`al` con la stagione. I giorni non coperti valgono come media; un anno senza periodi usa quelli dell'ultimo anno presente. **Per un anno nuovo aggiungi i suoi periodi** |
-| **Noleggio minimo** | pannello → Prezzi e stagioni · oppure `prezzi.json` → `minimoGiorni`, `minimoEccezioni` | Le eccezioni valgono per i ritiri tra `dal` e `al` |
-| **Piani** (supplemento, cauzione, franchigia) | pannello → Piani ed extra · oppure `coperture.json` → `piani` | `supplementoGiorno` in euro al giorno |
-| **Quota obbligatoria** (pulizia, preparazione, check-in) | pannello → Piani ed extra · oppure `coperture.json` → `servizio` | Si paga una volta per noleggio |
-| **Extra** (lenzuola, asciugamani, barbecue, transfer) | pannello → Piani ed extra · oppure `coperture.json` → `extra` | Ogni extra ha un'**unità** (`unita`): *a noleggio*, *a persona* (il calcolatore moltiplica per le persone), *a letto* o *a tratta* (il calcolatore fa scegliere quanti letti o se andata e ritorno). Il nome va scritto senza l'unità: "a persona", "a letto" eccetera li aggiunge il sito |
+| **Noleggio minimo** (in notti) | pannello → Prezzi e stagioni · oppure `prezzi.json` → `minimoGiorni`, `minimoEccezioni` | Le eccezioni valgono per i ritiri tra `dal` e `al` |
+| **Km inclusi** e km in più | pannello → Prezzi e stagioni · oppure `prezzi.json` → `kmInclusiGiorno` (km **per notte**, il nome del campo è rimasto quello di prima), `prezzoKmExtra` | I pacchetti da +100 km sono un extra |
+| **Pacchetti di copertura** Basic, Plus, Premium (supplemento, cauzione, responsabilità massima, secondo guidatore) | pannello → Piani ed extra · oppure `coperture.json` → `piani` | Valori del **Modulo 2 del contratto**. `supplementoGiorno` = euro **a notte**; `franchigia` = **responsabilità massima del cliente per ogni danno, in euro** (sul sito *Resp. massima*); `secondoGuidatore: true` = incluso. I pacchetti **non sono un'assicurazione**: il sito non li chiama mai così |
+| **Quota obbligatoria** (preparazione, check-in e pulizia finale) | pannello → Piani ed extra · oppure `coperture.json` → `servizio` | Si paga una volta per noleggio |
+| **Extra** (lenzuola, asciugamani, secondo guidatore, +100 km, transfer aeroporto) | pannello → Piani ed extra · oppure `coperture.json` → `extra` | Ogni extra ha un'**unità** (`unita`): *a noleggio*, *a persona* (il calcolatore moltiplica per le persone), *a notte* (moltiplica per le notti), *a letto*, *a tratta* o *a pacchetto* (il calcolatore fa scegliere quanti letti, se andata e ritorno, quanti pacchetti). Il nome va scritto senza l'unità: "a persona", "a notte" eccetera li aggiunge il sito. L'extra con codice **`secondo-guidatore`** è speciale: con un pacchetto che lo include (Premium) nel calcolatore è spuntato, bloccato e "incluso", e non costa |
 | **Promo** (es. Black Friday) | pannello → Promozione · oppure `src/data/promo.md` | vedi [Promo](#promo) |
 | **Numero WhatsApp**, telefoni, email | pannello → Contatti · oppure `src/data/info.json` | `whatsapp` senza `+` e senza spazi (es. `393756473839`) |
 | **Indirizzo e orari di ritiro** | pannello → Contatti · oppure `info.json` → `ritiro` | È l'indirizzo che vedono i clienti, non la sede legale |
@@ -190,7 +195,7 @@ Le istruzioni a Gemini chiedono anche che quello che si vede dai finestrini e da
 
 **Cosa vede il cliente** (in cima al calcolatore, sempre aperto; la voce *Disponibilità* del menu porta qui):
 - **1 mese su telefono, 2 mesi affiancati su computer** (da 520 px di larghezza del riquadro), con le frecce ‹ › fino a 12 mesi avanti. Settimana da lunedì, nomi di mesi e giorni nella lingua della pagina. Il primo mese mostrato è quello in corso, o il prossimo se al mese in corso restano meno di 10 giorni.
-- Ogni giorno libero ha il **colore della sua stagione** (verde acqua bassa, giallo media, arancio alta) e il **prezzo al giorno** di `prezzi.json`; sotto, la legenda con i tre prezzi. Lo sconto della promo **non** compare nel calendario: vale secondo la data di ritiro e lo calcola il calcolatore.
+- Ogni giorno libero ha il **colore della sua stagione** (verde acqua bassa, giallo media, arancio alta) e il **prezzo a notte** di `prezzi.json`; sotto, la legenda con i tre prezzi. Lo sconto della promo **non** compare nel calendario: vale secondo la data di ritiro e lo calcola il calcolatore.
 - I giorni **non disponibili** sono grigi a righe e barrati; i giorni passati sbiaditi; oggi ha il bordo arancio.
 - **Scelta delle date:** primo tocco = ritiro, secondo tocco su un giorno successivo = riconsegna (le date compaiono nei campi e il prezzo si aggiorna); un altro tocco ricomincia. I giorni scelti sono verde scuro, quelli in mezzo verde acqua; se in mezzo c'è un giorno non disponibile diventa arancio a righe, compare l'avviso *"Alcune date scelte non sono disponibili"* e il pulsante WhatsApp si spegne.
 
@@ -237,7 +242,6 @@ Il totale è una **stima**: il prezzo definitivo lo conferma il team su WhatsApp
 ## Cose ancora da completare
 
 Cerca `DA_CONFERMARE` nei file di `src/data/`. L'elenco aggiornato di correzioni e dati da confermare è nel log del progetto su Claude (*log-modifiche-sito*). I punti principali:
-- supplementi e cauzioni dei piani Plus e Premium, km inclusi, franchigie;
 - età minima e anni di patente, condizioni di cancellazione (FAQ);
 - facoltativo: statistiche anonime con GoatCounter (`info.json` → `goatcounter`).
 

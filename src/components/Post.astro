@@ -34,7 +34,8 @@ const cat = categoriaDi(post.data);
       </figure>
       <Content />
       <div class="post-cta">
-        <a class="btn btn-primary" href={`${paths.home(lang)}#calcola`}>{t(lang, 'journal_cta')}</a>
+        <p>{t(lang, 'journal_cta_q')}</p>
+        <a class="btn btn-primary" href={`${paths.home(lang)}#calcola`}>{t(lang, 'cta_quote')}</a>
       </div>
     </div>
   </article>

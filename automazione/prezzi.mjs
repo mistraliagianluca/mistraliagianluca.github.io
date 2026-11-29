@@ -1,4 +1,4 @@
-// Prezzo "da €X al giorno" per un periodo, letto da src/data/prezzi.json (gli stessi dati del calcolatore del sito).
+// Prezzo "da €X a notte" per un periodo, letto da src/data/prezzi.json (gli stessi dati del calcolatore del sito).
 // Serve al banner delle immagini e al segnaposto {PREZZO} nei testi dei post.
 
 import fs from 'node:fs';
@@ -28,7 +28,7 @@ function stagioneDi(iso, periodi) {
 }
 
 /**
- * Prezzo minimo al giorno per partire nel periodo indicato.
+ * Prezzo minimo a notte per partire nel periodo indicato.
  * - offerta: contano i giorni di partenza scontati (noleggi_dal → noleggi_al), con lo sconto applicato
  * - periodo { dal, al }: i giorni del viaggio proposto nel post
  * - niente: i prossimi 12 mesi

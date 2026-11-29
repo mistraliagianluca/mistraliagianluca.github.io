@@ -70,7 +70,8 @@ const calcData = {
     ['season_B', 'season_M', 'season_A', 'calc_days', 'calc_season_line', 'calc_plan_line', 'calc_promo_line',
      'calc_err_dates', 'calc_err_order', 'calc_err_min', 'wa_hello', 'wa_dates', 'wa_plan', 'wa_people',
      'wa_total', 'wa_promo', 'wa_name', 'wa_notes', 'calc_service_line', 'wa_extras', 'qty_persona', 'qty_letto', 'qty_tratta', 'qty_persona_one', 'qty_letto_one', 'qty_tratta_one',
-     'cal_hint', 'cal_hint_end', 'cal_unavailable', 'calc_err_busy'].map((k) => [k, t(lang, k)]),
+     'cal_hint', 'cal_hint_end', 'cal_unavailable', 'calc_err_busy',
+     'calc_pick_hint', 'qty_notte', 'qty_notte_one', 'qty_pacchetto', 'qty_pacchetto_one', 'extra_included'].map((k) => [k, t(lang, k)]),
   ),
 };
 
@@ -82,10 +83,18 @@ const jsonLd = {
   telephone: info.telefoni[0],
   email: info.email,
   address: { '@type': 'PostalAddress', streetAddress: 'Strada Statale 96, km 115,500', postalCode: '70026', addressLocality: 'Modugno', addressRegion: 'BA', addressCountry: 'IT' },
-  priceRange: `€${prezzoMinimo}–€${Math.max(...Object.values(prezzi.prezzoGiorno))} / giorno`,
+  priceRange: `€${prezzoMinimo}–€${Math.max(...Object.values(prezzi.prezzoGiorno))} / ${t(lang, 'price_range_unit')}`,
 };
 const unita = (e: any) => (e.unita && e.unita !== 'noleggio' ? ` ${t(lang, 'unit_' + e.unita)}` : '');
-const extraFm = (n: number) => n.toLocaleString(lang === 'it' ? 'it-IT' : 'en-GB');
+// Pacchetti di copertura: la responsabilità massima per danno ("franchigia") è un importo in euro;
+// il secondo guidatore è incluso in alcuni pacchetti, negli altri è l'extra con codice "secondo-guidatore"
+const EXTRA_GUIDATORE = 'secondo-guidatore';
+const extraGuidatore = prezzi.extra.find((e: any) => e.id === EXTRA_GUIDATORE);
+const pianiConGuidatore = prezzi.piani.filter((p: any) => p.secondoGuidatore).map((p: any) => t(lang, `plan_${p.id}`)).join(', ');
+// Migliaia sempre separate (in italiano "€4.000", non "€4000")
+const numero = (n: number) => n.toLocaleString(lang === 'it' ? 'it-IT' : 'en-GB', { useGrouping: 'always' } as any);
+const importoFranchigia = (v: unknown) => (typeof v === 'number' ? `€${numero(v)}` : String(v ?? '—'));
+const extraFm = numero;
 const galleria = info.galleria.map((v) => u(versionata(fotoGalleria(v))));
 
 // Icone (tratto semplice, 24×24) per "Perché" e per i gruppi del kit. Ogni gruppo del kit può scegliere la sua
@@ -212,9 +221,9 @@ const icona = (k: string) => ICONE[k] ?? ICONE.incluso;
           <h4>{t(lang, planKey(p.id))}</h4>
           <p class="plan-price">{p.supplementoGiorno ? <>+€{p.supplementoGiorno}<small>/{t(lang, 'per_day_short')}</small></> : t(lang, 'plan_included')}</p>
           <dl>
-            <dt>{t(lang, 'plan_excess')}</dt><dd>{p.franchigia === 'azzerata' ? t(lang, 'excess_waived') : t(lang, 'excess_standard')}</dd>
+            <dt title={t(lang, 'plan_excess_long')}>{t(lang, 'plan_excess')}</dt><dd>{importoFranchigia(p.franchigia)}</dd>
             <dt>{t(lang, 'plan_deposit')}</dt><dd>€{extraFm(p.cauzione)}</dd>
-            <dt>{t(lang, 'plan_driver_short')}</dt><dd>{p.secondoGuidatore ? '✓' : '—'}</dd>
+            <dt>{t(lang, 'plan_driver_short')}</dt><dd>{p.secondoGuidatore ? '✓' : extraGuidatore ? <>+€{extraGuidatore.importo}<small>/{t(lang, 'per_day_short')}</small></> : '—'}</dd>
           </dl>
         </div>
       ))}
@@ -226,7 +235,7 @@ const icona = (k: string) => ICONE[k] ?? ICONE.incluso;
       <div><strong>{prezzi.servizio[lang]}</strong><small>{t(lang, 'per_rental_once')}</small></div>
       <b>€{prezzi.servizio.importo}</b>
     </div>
-    <p class="extras"><span>{t(lang, 'options_title')}:</span> {prezzi.extra.map((e: any, i: number) => <>{i > 0 && ' · '}{e[lang]} <strong>€{e.importo}</strong>{unita(e)}</>)}</p>
+    <p class="extras"><span>{t(lang, 'options_title')}:</span> {prezzi.extra.map((e: any, i: number) => <>{i > 0 && ' · '}{e[lang]} <strong>€{e.importo}</strong>{unita(e)}{e.id === EXTRA_GUIDATORE && pianiConGuidatore && ` (${t(lang, 'extra_included_plan', { plan: pianiConGuidatore })})`}</>)}</p>
   </div>
 </section>
 
@@ -277,9 +286,12 @@ const icona = (k: string) => ICONE[k] ?? ICONE.incluso;
           <legend>{t(lang, 'calc_extras')}</legend>
           {prezzi.extra.map((e: any) => (
             <div class="extra-row">
-              <label class="check"><input type="checkbox" name="extra" value={e.id} /> {e[lang]} <small>€{e.importo}{unita(e)}</small></label>
+              <label class="check"><input type="checkbox" name="extra" value={e.id} /><span class="ex-name">{e[lang]}<small data-prezzo={`€${e.importo}${unita(e)}`}>€{e.importo}{unita(e)}</small></span></label>
               {e.unita === 'letto' && (
                 <select class="qty" name={`q-${e.id}`} aria-label={t(lang, 'qty_beds_label')}>{[1, 2, 3].map((n) => <option value={n} selected={n === 1}>{t(lang, n === 1 ? 'qty_letto_one' : 'qty_letto', { n })}</option>)}</select>
+              )}
+              {e.unita === 'pacchetto' && (
+                <select class="qty" name={`q-${e.id}`} aria-label={t(lang, 'qty_pack_label')}>{[1, 2, 3, 4, 5].map((n) => <option value={n} selected={n === 1}>{t(lang, n === 1 ? 'qty_pacchetto_one' : 'qty_pacchetto', { n })}</option>)}</select>
               )}
               {e.unita === 'tratta' && (
                 <select class="qty" name={`q-${e.id}`} aria-label={t(lang, 'qty_trip_label')}>
@@ -296,6 +308,7 @@ const icona = (k: string) => ICONE[k] ?? ICONE.incluso;
         <div id="calc-lines" class="calc-lines"></div>
         <div class="calc-total"><span>{t(lang, 'calc_total')}</span><strong id="calc-total">—</strong></div>
         <div class="calc-deposit"><span>{t(lang, 'calc_deposit')}</span><span id="calc-deposit">—</span></div>
+        <div class="calc-deposit"><span>{t(lang, 'calc_liability')}</span><span id="calc-liability">—</span></div>
         <p id="calc-error" class="calc-error" hidden></p>
         <a id="calc-send" class="btn btn-wa calc-send" href={waUrl} target="_blank" rel="noopener">{t(lang, 'calc_send')}</a>
         <p class="calc-hint">{t(lang, 'calc_hint')}</p>
@@ -386,11 +399,12 @@ const icona = (k: string) => ICONE[k] ?? ICONE.incluso;
     lines: document.getElementById('calc-lines')!,
     total: document.getElementById('calc-total')!,
     deposit: document.getElementById('calc-deposit')!,
+    liability: document.getElementById('calc-liability')!,
     error: document.getElementById('calc-error')!,
     send: document.getElementById('calc-send') as HTMLAnchorElement,
   };
   const fill = (s: string, v: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (_, k) => String(v[k] ?? ''));
-  const eur = (n: number) => '€' + Math.round(n).toLocaleString(D.lang === 'it' ? 'it-IT' : 'en-GB');
+  const eur = (n: number) => '€' + Math.round(n).toLocaleString(D.lang === 'it' ? 'it-IT' : 'en-GB', { useGrouping: 'always' } as any);
   const today = new Date().toISOString().slice(0, 10);
 
   // Promo visibile oggi? (riga nel calcolatore, articolo in evidenza)
@@ -477,6 +491,18 @@ const icona = (k: string) => ICONE[k] ?? ICONE.incluso;
     const a = String(f.get('a') || ''), b = String(f.get('b') || '');
     const plan = D.piani.find((p: any) => p.id === f.get('piano')) ?? D.piani[0];
     out.deposit.textContent = eur(plan.cauzione);
+    out.liability.textContent = typeof plan.franchigia === 'number' ? eur(plan.franchigia) : '—';
+    // Secondo guidatore: incluso nel pacchetto scelto (spunta fissa, "incluso") oppure extra a notte
+    const guid = form.querySelector<HTMLInputElement>('input[name=extra][value="secondo-guidatore"]');
+    if (guid) {
+      const prezzoGuid = guid.closest('label')!.querySelector<HTMLElement>('small')!;
+      if (plan.secondoGuidatore) {
+        if (!guid.disabled) guid.dataset.prima = guid.checked ? '1' : '';
+        guid.checked = true; guid.disabled = true; prezzoGuid.textContent = D.txt.extra_included;
+      } else if (guid.disabled) {
+        guid.disabled = false; guid.checked = guid.dataset.prima === '1'; prezzoGuid.textContent = prezzoGuid.dataset.prezzo!;
+      }
+    }
     // blocca = date non disponibili: il pulsante WhatsApp si spegne
     const fail = (msg: string, blocca = false) => {
       out.error.textContent = msg; out.error.hidden = !msg;
@@ -485,7 +511,7 @@ const icona = (k: string) => ICONE[k] ?? ICONE.incluso;
       if (blocca) out.send.setAttribute('aria-disabled', 'true'); else out.send.removeAttribute('aria-disabled');
     };
     if (a && nonDisp.has(a)) return fail(D.txt.calc_err_busy, true);
-    if (!a || !b) return fail('');
+    if (!a || !b) { fail(''); out.lines.innerHTML = `<p class="calc-empty">${D.txt.calc_pick_hint}</p>`; return; }
     if (b <= a) return fail(D.txt.calc_err_order);
     if (!libero(a, b)) return fail(D.txt.calc_err_busy, true);
 
@@ -524,10 +550,11 @@ const icona = (k: string) => ICONE[k] ?? ICONE.incluso;
     // Quota fissa di servizio e extra scelti (non scontati)
     total += D.servizio.importo;
     lines.push([fill(D.txt.calc_service_line, { name: D.servizio.nome }), D.servizio.importo]);
-    // Extra: il prezzo può essere a noleggio, a persona, a letto o a tratta
+    // Extra: il prezzo può essere a noleggio, a persona, a letto, a tratta, a notte o a pacchetto
+    // (il secondo guidatore incluso nel pacchetto ha la casella disattivata, quindi non è in FormData e non costa)
     const persone = Number(f.get('persone') || 1);
     const chosen = D.extra.filter((e: any) => f.getAll('extra').includes(e.id)).map((e: any) => {
-      const q = e.unita === 'persona' ? persone : e.unita === 'letto' || e.unita === 'tratta' ? Number(f.get('q-' + e.id) || 1) : 1;
+      const q = e.unita === 'persona' ? persone : e.unita === 'notte' ? n : ['letto', 'tratta', 'pacchetto'].includes(e.unita) ? Number(f.get('q-' + e.id) || 1) : 1;
       const det = e.unita !== 'noleggio' && e.unita ? ` (${fill(D.txt['qty_' + e.unita + (q === 1 ? '_one' : '')], { n: q })})` : '';
       return { ...e, q, label: e.nome + det, tot: e.importo * q };
     });
@@ -687,7 +714,7 @@ const icona = (k: string) => ICONE[k] ?? ICONE.incluso;
 
   /* Apertura */
   .hero { padding: 20px 0 36px; overflow: hidden; }
-  .hero-grid { display: grid; grid-template-columns: 1fr; grid-template-areas: 'logo' 'photo' 'text'; gap: 18px; }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: 'logo' 'photo' 'text'; gap: 18px; }
   .hero-logo { grid-area: logo; width: min(210px, 58%); justify-self: center; }
   .hero-photo { grid-area: photo; position: relative; margin: 10px 6px 0; }
   .hero-text { grid-area: text; }
@@ -707,10 +734,10 @@ const icona = (k: string) => ICONE[k] ?? ICONE.incluso;
   .onboard li:nth-child(2) .ico { background: var(--yellow-soft); }
   .onboard li:nth-child(3) .ico { background: var(--orange-soft); }
   .onboard-more { display: block; margin-top: 8px; font-size: 0.85rem; font-weight: 700; color: var(--teal); }
-  .onboard li { white-space: nowrap; }
+  @media (min-width: 400px) { .onboard li { white-space: nowrap; } }
   @media (min-width: 821px) {
     .hero { padding: 32px 0 56px; }
-    .hero-grid { grid-template-columns: 1fr 1fr; grid-template-areas: 'logo photo' 'text photo'; gap: 16px 48px; align-items: center; }
+    .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: 'logo photo' 'text photo'; gap: 16px 48px; align-items: center; }
     .hero-logo { width: min(300px, 70%); justify-self: start; align-self: end; }
     .hero-text { align-self: start; }
     .hero-sub { font-size: 1.15rem; }
@@ -810,16 +837,20 @@ const icona = (k: string) => ICONE[k] ?? ICONE.incluso;
   .pill { flex-direction: row !important; align-items: center; gap: 6px !important; padding: 8px 14px; border: 1.5px solid var(--line); border-radius: 999px; background: var(--white); cursor: pointer; font-weight: 500 !important; }
   .calc .pill input, .calc .check input { width: 18px; height: 18px; padding: 0; flex: none; accent-color: var(--green); }
   .pill:has(input:checked) { border-color: var(--green); background: var(--mint-soft); }
-  .extras-pick { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 14px; }
-  .check { flex-direction: row !important; align-items: center; gap: 8px !important; font-weight: 400 !important; }
-  .check small { color: var(--muted); margin-left: auto; white-space: nowrap; }
-  .extra-row { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  /* Extra: una scheda per extra con casella, nome e prezzo sotto il nome, quantità a destra (niente sovrapposizioni) */
+  .check { flex-direction: row !important; align-items: center; gap: 10px !important; font-weight: 600 !important; cursor: pointer; }
+  .ex-name { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; }
+  .ex-name small { color: var(--muted); font-weight: 400; font-size: 0.82rem; margin-top: 2px; }
+  .extra-row { display: flex; align-items: center; gap: 10px; min-width: 0; min-height: 60px; padding: 8px 10px 8px 12px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--white); }
+  .extra-row:has(input:checked) { border-color: var(--teal); background: var(--mint-soft); }
+  .extra-row:has(input:disabled) { opacity: 0.85; }
   .extra-row .check { flex: 1; min-width: 0; }
-  .extras-pick { grid-template-columns: minmax(0, 1fr) !important; }
-  @media (min-width: 821px) { .extras-pick { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
+  .extras-pick { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
   .calc .qty { width: auto; height: 36px; padding: 0 30px 0 10px; font-size: 0.85rem; flex: none; text-align: left; text-align-last: left; background-position: right 8px center; }
-  @media (max-width: 420px) { .extras-pick { grid-template-columns: 1fr; } }
   .calc-result { background: var(--white); border-radius: 16px; padding: 18px; box-shadow: var(--shadow); align-self: start; }
+  /* su computer il riepilogo resta visibile mentre si compila il modulo, sotto l'intestazione fissa */
+  @media (min-width: 821px) { .calc-result { position: sticky; top: 120px; } }
+  .calc-lines :global(.calc-empty) { margin: 0 0 8px; color: var(--muted); font-size: 0.92rem; }
   .calc-lines :global(div), .calc-total, .calc-deposit { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; }
   .calc-lines :global(div) { color: var(--muted); font-size: 0.92rem; }
   .calc-lines :global(.discount) { color: var(--terra); font-weight: 600; }

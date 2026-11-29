@@ -66,7 +66,7 @@ async function preparaBozza({ nota, precedente, scartata, tema, indicazioni, off
 
   const prompt = (notaPrompt) => fs.readFileSync(path.join(AUTO, 'prompt.md'), 'utf8')
     .replaceAll('{{OGGI}}', oggi())
-    .replaceAll('{{KM}}', kmInclusi() ? `${kmInclusi()} km al giorno inclusi, ` : '')
+    .replaceAll('{{KM}}', kmInclusi() ? `${kmInclusi()} km per notte inclusi, ` : '')
     .replaceAll('{{ORE_MAX}}', String(config.oreMaxDaBari ?? 4))
     .replaceAll('{{LINK}}', link)
     .replaceAll('{{TEMI_USATI}}', [...temiUsati(stato), ...scartati].map((t) => `"${t}"`).join(', ') || 'nessuno')
@@ -105,7 +105,7 @@ async function preparaBozza({ nota, precedente, scartata, tema, indicazioni, off
   // Un articolo "offerta" esce dalla vetrina quando finisce la promo
   if (offerta) c.scadenza = offerta.mostra_al;
 
-  // Prezzo "da €X al giorno" per il periodo del viaggio (o dell'offerta, già scontato): finisce nel banner
+  // Prezzo "da €X a notte" per il periodo del viaggio (o dell'offerta, già scontato): finisce nel banner
   // dell'immagine e al posto del segnaposto {PREZZO} che Claude scrive nei testi
   const prezzi = { ...prezzoNelPeriodo(c.periodo_viaggio, offerta), offerta };
   for (const k of ['post_it', 'post_en', 'articolo_it', 'articolo_en', 'estratto_it', 'estratto_en', 'tiktok']) {
@@ -154,7 +154,7 @@ async function preparaBozza({ nota, precedente, scartata, tema, indicazioni, off
   const riga$ = `💰 Costo di questa bozza: circa $${costo.toFixed(2)} · nel mese: $${delMese.toFixed(2)} su $${config.budgetMensileDollari ?? 15}`;
   // Il post va prima in inglese (pubblico soprattutto straniero), poi in italiano
   const testo = [`🇬🇧 ${c.post_en}`, '', `🇮🇹 ${c.post_it}`, '', c.hashtag.map((h) => '#' + h).join(' '), '', esitoVerifica, ...fonti, '', riga$].join('\n');
-  const testa = `${c.verifica.esito === 'ok' ? '📝' : '⚠️'} Bozza${tipo === 'improbabile' ? ' (immagine improbabile)' : ''} · ${ETICHETTE[c.categoria]}\n«${c.titolo_en}»\n«${c.titolo_it}»${c.durata ? `\n🗓 ${c.durata}` : ''}\n🏷 Bollino: da €${prezzi.prezzo} al giorno${offerta ? ` (−${offerta.sconto}%)` : ''}${conBanner ? (zone?.camper ? '' : ' · posizione scelta senza AI') : ' · ⚠️ grafica non riuscita: immagine senza logo'}`;
+  const testa = `${c.verifica.esito === 'ok' ? '📝' : '⚠️'} Bozza${tipo === 'improbabile' ? ' (immagine improbabile)' : ''} · ${ETICHETTE[c.categoria]}\n«${c.titolo_en}»\n«${c.titolo_it}»${c.durata ? `\n🗓 ${c.durata}` : ''}\n🏷 Bollino: da €${prezzi.prezzo} a notte${offerta ? ` (−${offerta.sconto}%)` : ''}${conBanner ? (zone?.camper ? '' : ' · posizione scelta senza AI') : ' · ⚠️ grafica non riuscita: immagine senza logo'}`;
   const coda = 'Per correggere: rispondi al messaggio 💬 qui sotto.';
   const intera = [testa, '', testo, '', coda].join('\n');
   const staInFoto = intera.length <= 1024 && c.verifica.esito === 'ok';

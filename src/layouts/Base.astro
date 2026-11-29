@@ -99,6 +99,7 @@ const waUrl = `https://wa.me/${info.whatsapp}?text=${waText}`;
         <div>
           {info.telefoni.map((tel) => (<><a href={`tel:${tel.replace(/\s/g, '')}`}>{tel}</a><br /></>))}
           <a href={`mailto:${info.email}`}>{info.email}</a>
+          {info.pec && <><br />{t(lang, 'pec_label')}: <a href={`mailto:${info.pec}`}>{info.pec}</a></>}
         </div>
         <div>© {new Date().getFullYear()} Mistralia · {t(lang, 'footer_rights')}</div>
       </div>

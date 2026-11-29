@@ -13,6 +13,31 @@
 
 ---
 
+## 2026-11-29 · Controllo del layout su telefono, tablet e computer
+- Cosa (controllo automatico di sbordi e sovrapposizioni su tutte le pagine IT/EN a 360, 390, 768, 1024, 1280 e 1536 px, più controllo visivo):
+  - **extra del calcolatore** rifatti come schede, una per riga a tutte le larghezze: casella, nome e prezzo **sotto** il nome, quantità a destra; scheda evidenziata quando è scelta. Prima prezzo e menu si sovrapponevano (es. *Transfer aeroporto*);
+  - **riepilogo del prezzo** fisso a lato mentre si compila il modulo (da 821 px), e con il messaggio *"Scegli le date nel calendario per vedere il prezzo"* finché le date mancano;
+  - **apertura su telefono stretto** (360 px, inglese): il testo usciva a destra; colonne della griglia con `minmax(0, 1fr)` e voci del riquadro "A bordo" che vanno a capo sotto i 400 px;
+  - importi con il separatore delle migliaia anche in italiano (*€4.000*, non *€4000*);
+  - titolo della sezione prezzi: *Prezzi e coperture* / *Prices and protection*;
+  - riquadro finale degli articoli (`Post.astro`, `global.css`): domanda come titolo e pulsante *Calcola il prezzo*, centrati, al posto di un pulsante su due righe.
+- Perché: richiesta di Gianluca del 29/11 (layout degli extra e del sito da rendere impeccabile).
+- Costi: nessuno.
+- Da fare per chi usa il sistema: niente.
+
+## 2026-11-29 · Sito, pannello e bot allineati al contratto di noleggio
+- Cosa:
+  - **prezzi a notte** ovunque (sito, calendario, calcolatore, WhatsApp, bollino delle immagini *DA €X A NOTTE* / *FROM €X A NIGHT*, riga 🏷 della bozza, prompt), noleggio minimo in notti;
+  - **pacchetti di copertura** al posto di "piani"/"assicurazione": la responsabilità massima per danno (`coperture.json` → `franchigia`) diventa un importo in euro, mostrato nella tabella dei pacchetti e nel calcolatore (*Responsabilità massima per danno*); nuova nota: i pacchetti non sono un'assicurazione e non valgono per dolo, colpa grave, uso vietato, guidatori o Paesi non autorizzati;
+  - nuove unità degli extra **a notte** e **a pacchetto** (calcolatore, pannello); l'extra **`secondo-guidatore`** (€5 a notte) è spuntato, bloccato e gratis con i pacchetti che lo includono; nella tabella dei pacchetti *2° guidatore* mostra ✓ o *+€5/notte*;
+  - **PEC** nel piè di pagina (`info.json` → `pec`, campo nel pannello → Contatti);
+  - pannello: etichette a notte, responsabilità massima come numero, unità nuove, campo PEC;
+  - bot: niente camper su spiagge, sabbia, dune, neve, fango o piste nelle immagini (Gemini) e nei testi; mete all'estero solo nei Paesi autorizzati (prompt, radar, sondaggio e verifica, che scarta le altre); ambientazioni della galleria senza spiaggia e dune; esempio "improbabile" della spiaggia sostituito dal lungomare; `documentazione.mjs` riporta responsabilità massima e secondo guidatore; regole aggiornate in `CLAUDE.md`;
+  - script una tantum `aggiorna-dati-contratto.mjs` (non resta nel repository): imposta nei dati veri supplementi 0/35/50, cauzioni, responsabilità massima 4.000/1.500/1.000, secondo guidatore e pacchetto km tra gli extra, toglie il barbecue, transfer "aeroporto di Bari" €100 a tratta, 200 km per notte, riconsegna e regole nuove, FAQ (patente, cauzione, pacchetti, quota €200, estero, km, cancellazione, pagamento, consegna altrove, secondo guidatore), PEC; toglie il vecchio link del calendario incorporato; corregge negli articoli italiani del Diario "al giorno", "100 km" e i prezzi "da" vecchi, e toglie i consigli su dove sostare rimasti nei primi articoli (Matera, Lecce, Agnone), contro la regola dell'azienda (gli inglesi li ritraduce il bot).
+- Perché: dal 29/11 il contratto di noleggio Mistralia v1.3 prevale su annuncio e appunti, con le decisioni di Gianluca del 29/11 (pulizia finale inclusa nella quota, animali non ammessi, transfer di Bari, km, pagamento, cancellazione, Paesi europei, secondo guidatore €5/notte, niente barbecue).
+- Costi: ritraduzione automatica dei 5 articoli italiani corretti, circa $0,10–0,25 una volta sola.
+- Da fare per chi usa il sistema: lanciare **una volta** `node aggiorna-dati-contratto.mjs` dopo la copia e prima del commit, poi cancellare lo script. Le immagini già pubblicate degli articoli hanno ancora il bollino "al giorno": restano così (le prossime bozze avranno "a notte"). Correggere il contratto come da elenco nel progetto (*allineamento-contratto*).
+
 ## 2026-11-29 · Calendario delle date nel calcolatore, letto dai calendari iCal, con giorni di stacco
 - Cosa:
   - via il Google Calendar incorporato (viola, "busy", non personalizzabile): nuovo **calendario del sito** in cima al calcolatore, sempre aperto, 1 mese su telefono e 2 su computer, nei colori del sito, con stagione e **prezzo al giorno** di ogni giorno, giorni non disponibili barrati, oggi in arancio; si scelgono le date toccando ritiro e riconsegna, che compilano il calcolatore (`Home.astro`, testi `cal_*` e `calc_err_busy` in `src/i18n/`);

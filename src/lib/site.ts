@@ -118,7 +118,7 @@ export const occupato: { dal: string; al: string }[] = (file('occupato').periodi
 /** Giorni liberi da lasciare tra un noleggio e l'altro (pannello → Prezzi e stagioni). Vuoto = 2. */
 export const giorniStacco: number = typeof prezzi.giorniStacco === 'number' && prezzi.giorniStacco >= 0 ? Math.round(prezzi.giorniStacco) : 2;
 
-/** Prezzo minimo al giorno, per il "da €X". */
+/** Prezzo minimo a notte, per il "da €X". */
 export const prezzoMinimo = Math.min(...(Object.values(prezzi.prezzoGiorno) as number[]));
 
 /** Data in formato leggibile. */

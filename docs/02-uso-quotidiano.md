@@ -78,7 +78,7 @@ La bozza arriva come **foto con didascalia**. Se il testo è troppo lungo per la
 «Article title»                       ← titolo in inglese
 «Titolo dell'articolo»                ← titolo in italiano
 🗓 weekend lungo (3–4 giorni)         ← durata consigliata del viaggio
-🏷 Bollino: da €78 al giorno          ← prezzo scritto nel bollino dell'immagine (con −N% se c'è un'offerta)
+🏷 Bollino: da €78 a notte          ← prezzo scritto nel bollino dell'immagine (con −N% se c'è un'offerta)
 
 🇬🇧 Post text in English…             ← il pubblico è soprattutto straniero: l'inglese viene prima
 🇮🇹 Testo del post in italiano…

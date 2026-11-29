@@ -34,7 +34,7 @@ Non possiamo promettere che i camper possano entrare o parcheggiare: lo deve con
 
 ## Come organizzare il viaggio
 
-Per questa meta ti consigliamo un **weekend lungo di 3-4 giorni**, per esempio il ponte dell'Immacolata, da sabato 5 a martedì 8 dicembre. Il ritiro del Kentucky è a Modugno, vicino all'aeroporto di Bari. Da lì sono circa 70 minuti di strada. Le distanze tra i paesi della valle sono corte, quindi i 100 km al giorno inclusi bastano e avanzano.
+Per questa meta ti consigliamo un **weekend lungo di 3-4 giorni**, per esempio il ponte dell'Immacolata, da sabato 5 a martedì 8 dicembre. Il ritiro del Kentucky è a Modugno, vicino all'aeroporto di Bari. Da lì sono circa 70 minuti di strada. Le distanze tra i paesi della valle sono corte, quindi i 200 km per notte inclusi bastano e avanzano.
 
 Il Kentucky è completo di tutto per partire: pieno, cucina attrezzata, kit per la sosta libera, assistenza stradale 24/7. Ha anche riscaldamento a gasolio, utile nelle sere fredde. Due letti matrimoniali sempre pronti e un quinto posto in dinette: 4+1 posti.
 

@@ -174,6 +174,8 @@ export async function creaImmagine(istruzione, destinazione) {
       // Realismo: il luogo può essere insolito, la fisica no (niente camper sugli alberi o in acqua)
       'The scene must be physically plausible, even if the location is unusual: the campervan stands on solid ground on its four wheels, at real-world scale, with correct perspective, contact shadows and lighting that matches the scene.',
       'Never place it on top of trees, roofs, rocks or other objects, never in water or in the air, never miniature or giant, never bent, merged or distorted.',
+      // Contratto di noleggio, art. 12: niente sterrati, spiagge, sabbia, neve; le immagini non devono mostrare usi vietati
+      'The campervan must stand on a road, a square, a parking area or a firm level yard: never on a beach, sand, dunes, mud, snow or rough off-road tracks.',
       // Spazio per logo (in alto a sinistra) e banner (in basso a sinistra) aggiunti dopo dal bot
       'Composition: the whole campervan clearly visible but occupying no more than about half of the frame width, placed off-centre; leave a large calm area (about a third of the image: sky, road, meadow) free on one side or above it, for a logo and a price badge added later.',
       'Landscape 3:2 image, vivid but natural colours, photographic quality, no text, no signs, no logos, no watermarks.',
@@ -271,7 +273,7 @@ function finto() {
     articolo_it: '## Perché andarci\n\nTesto di prova.\n\n## Dove sostare\n\nArea sosta fuori dal centro.\n\nPrenota il Kentucky e parti.',
     articolo_en: '## Why go\n\nSample text.\n\n## Where to park\n\nCampervan area outside the centre.\n\nBook the Kentucky and go.',
     post_it: 'Il tramonto più bello della costa è a mezz\'ora da Bari. Il Kentucky ti aspetta con il pieno fatto. Prenota dal link in bio.',
-    post_en: 'The best sunset on the coast is half an hour from Bari. The Kentucky from {PREZZO} a day: book from the link in bio.',
+    post_en: 'The best sunset on the coast is half an hour from Bari. The Kentucky from {PREZZO} a night: book from the link in bio.',
     periodo_viaggio: { dal: '2026-12-05', al: '2026-12-09' },
     tiktok: 'Tramonto a Polignano, a mezz\'ora da Bari 🚐',
     hashtag: ['puglia', 'camper', 'polignanoamare', 'vanlife', 'mistralia'],

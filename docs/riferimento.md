@@ -3,7 +3,7 @@
 > ⚙️ **Non modificare questo file a mano.** Lo rigenera il workflow *Documentazione* a ogni push, leggendo i file veri del progetto.
 > Se qualcosa qui è sbagliato, è sbagliato il file da cui viene: correggi quello.
 
-Ultimo aggiornamento: 2026-11-29 15:25 UTC
+Ultimo aggiornamento: 2026-11-29 15:43 UTC
 
 ## Workflow di GitHub Actions
 
@@ -55,11 +55,11 @@ Si impostano in GitHub → Settings → Secrets and variables → Actions. Detta
 
 ## Prezzi in vigore (`src/data/prezzi.json` e `coperture.json`)
 
-- Prezzo al giorno: bassa €78 · media €105 · alta €150
-- Noleggio minimo: bassa 2 giorni · media 3 · alta 3 · eccezioni: 2026-11-01→2026-12-31: 3 giorni; 2027-09-12→2027-10-01: 2 giorni
+- Prezzo a notte: bassa €78 · media €105 · alta €150
+- Noleggio minimo: bassa 2 notti · media 3 · alta 3 · eccezioni: 2026-11-01→2026-12-31: 3 notti; 2027-09-12→2027-10-01: 2 notti
 - Quota obbligatoria: €200 (Pulizia finale, preparazione e check-in)
-- Extra: Lenzuola €40 a letto · Asciugamani €15 a persona · Barbecue €25 · Transfer aeroporto €100 a tratta
-- Piani: basic +€0/giorno, cauzione €2000 · plus +€15/giorno, cauzione €1500 · premium +€25/giorno, cauzione €1000
+- Extra: Lenzuola €40 a letto · Asciugamani €15 a persona · Secondo guidatore €5 a notte · +100 km €30 a pacchetto · Transfer aeroporto di Bari €100 a tratta
+- Piani: basic +€0/notte, cauzione €2000, responsabilità max €4000 · plus +€35/notte, cauzione €1500, responsabilità max €1500 · premium +€50/notte, cauzione €1000, responsabilità max €1000, 2° guidatore incluso
 
 | Dal | Al | Stagione |
 | --- | --- | --- |
@@ -191,6 +191,7 @@ Si impostano in GitHub → Settings → Secrets and variables → Actions. Detta
 │   │   └── global.css
 │   └── content.config.ts
 ├── .gitignore
+├── aggiorna-dati-contratto.mjs
 ├── aggiorna-dati-una-volta.mjs
 ├── astro.config.mjs
 ├── CLAUDE.md

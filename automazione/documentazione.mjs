@@ -144,12 +144,12 @@ function genera() {
     '',
     '## Prezzi in vigore (`src/data/prezzi.json` e `coperture.json`)',
     '',
-    `- Prezzo al giorno: bassa €${prezzi.prezzoGiorno.B} · media €${prezzi.prezzoGiorno.M} · alta €${prezzi.prezzoGiorno.A}`,
-    `- Noleggio minimo: bassa ${prezzi.minimoGiorni.B} giorni · media ${prezzi.minimoGiorni.M} · alta ${prezzi.minimoGiorni.A}` +
-      (prezzi.minimoEccezioni?.length ? ` · eccezioni: ${prezzi.minimoEccezioni.map((e) => `${e.dal}→${e.al}: ${e.giorni} giorni`).join('; ')}` : ''),
+    `- Prezzo a notte: bassa €${prezzi.prezzoGiorno.B} · media €${prezzi.prezzoGiorno.M} · alta €${prezzi.prezzoGiorno.A}`,
+    `- Noleggio minimo: bassa ${prezzi.minimoGiorni.B} notti · media ${prezzi.minimoGiorni.M} · alta ${prezzi.minimoGiorni.A}` +
+      (prezzi.minimoEccezioni?.length ? ` · eccezioni: ${prezzi.minimoEccezioni.map((e) => `${e.dal}→${e.al}: ${e.giorni} notti`).join('; ')}` : ''),
     `- Quota obbligatoria: €${prezzi.servizio.importo} (${prezzi.servizio.it})`,
     `- Extra: ${prezzi.extra.map((e) => `${e.it} €${e.importo}${e.unita && e.unita !== 'noleggio' ? ' a ' + e.unita : ''}`).join(' · ')}`,
-    `- Piani: ${prezzi.piani.map((p) => `${p.id} +€${p.supplementoGiorno}/giorno, cauzione €${p.cauzione}`).join(' · ')}`,
+    `- Piani: ${prezzi.piani.map((p) => `${p.id} +€${p.supplementoGiorno}/notte, cauzione €${p.cauzione}, responsabilità max ${typeof p.franchigia === 'number' ? '€' + p.franchigia : p.franchigia}${p.secondoGuidatore ? ', 2° guidatore incluso' : ''}`).join(' · ')}`,
     '',
     '| Dal | Al | Stagione |',
     '| --- | --- | --- |',

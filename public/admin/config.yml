@@ -92,7 +92,7 @@ singletons:
     format: json
     fields:
       - name: prezzoGiorno
-        label: Prezzo al giorno (€)
+        label: Prezzo a notte (€)
         widget: object
         fields:
           - { name: B, label: Bassa stagione, widget: number, value_type: int, min: 0 }
@@ -116,7 +116,7 @@ singletons:
               - { label: Media, value: M }
               - { label: Alta, value: A }
       - name: minimoGiorni
-        label: Noleggio minimo (giorni)
+        label: Noleggio minimo (notti)
         hint: "Secondo la stagione del giorno di ritiro."
         widget: object
         fields:
@@ -126,15 +126,15 @@ singletons:
       - name: minimoEccezioni
         label: Eccezioni al noleggio minimo
         label_singular: eccezione
-        hint: "Per i ritiri tra le due date valgono questi giorni minimi, al posto di quelli della stagione (es. ponti e Natale)."
+        hint: "Per i ritiri tra le due date valgono queste notti minime, al posto di quelli della stagione (es. ponti e Natale)."
         widget: list
         required: false
         collapsed: true
-        summary: "{{fields.dal}} → {{fields.al}}: {{fields.giorni}} giorni"
+        summary: "{{fields.dal}} → {{fields.al}}: {{fields.giorni}} notti"
         fields:
           - { name: dal, label: Ritiri dal, widget: datetime, type: date, picker_utc: true }
           - { name: al, label: Ritiri al, widget: datetime, type: date, picker_utc: true }
-          - { name: giorni, label: Giorni minimi, widget: number, value_type: int, min: 1 }
+          - { name: giorni, label: Notti minime, widget: number, value_type: int, min: 1 }
       - name: giorniStacco
         label: Giorni liberi tra un noleggio e l'altro
         hint: "Giorni lasciati liberi prima e dopo ogni noleggio segnato sul calendario (preparazione e pulizia). Esempio con 2: occupato dal 10 al 14, il noleggio dopo può partire dal 17. Vuoto = 2."
@@ -144,7 +144,7 @@ singletons:
         max: 14
         required: false
       - name: kmInclusiGiorno
-        label: Km inclusi al giorno
+        label: Km inclusi per notte
         hint: "Vuoto = il sito mostra solo il prezzo del km extra."
         widget: number
         value_type: int
@@ -159,25 +159,20 @@ singletons:
     format: json
     fields:
       - name: piani
-        label: Piani di copertura
-        hint: "I nomi dei piani (Basic, Plus, Premium) sono nei testi del sito: qui si cambiano solo i valori."
+        label: Pacchetti di copertura
+        hint: "Valori del Modulo 2 del contratto. I pacchetti non sono un'assicurazione: fissano cauzione e responsabilità massima del cliente per ogni danno. I nomi (Basic, Plus, Premium) sono nei testi del sito: qui si cambiano solo i valori."
         widget: list
         allow_add: false
         allow_remove: false
         allow_reorder: false
         collapsed: true
-        summary: "{{fields.id}}: +€{{fields.supplementoGiorno}} al giorno · cauzione €{{fields.cauzione}}"
+        summary: "{{fields.id}}: +€{{fields.supplementoGiorno}} a notte · cauzione €{{fields.cauzione}} · resp. max €{{fields.franchigia}}"
         fields:
           - { name: id, label: Codice (non modificare), widget: hidden }
-          - { name: supplementoGiorno, label: Supplemento al giorno (€), widget: number, value_type: int, min: 0 }
+          - { name: supplementoGiorno, label: Supplemento a notte (€), widget: number, value_type: int, min: 0 }
           - { name: cauzione, label: Cauzione (€), widget: number, value_type: int, min: 0 }
-          - name: franchigia
-            label: Franchigia
-            widget: select
-            options:
-              - { label: Standard, value: standard }
-              - { label: Azzerata, value: azzerata }
-          - { name: secondoGuidatore, label: Secondo guidatore incluso, widget: boolean, required: false, default: false }
+          - { name: franchigia, label: Responsabilità massima per danno (€), hint: "Massimale/Franchigia del Modulo 2: quanto paga al massimo il cliente per ogni danno.", widget: number, value_type: int, min: 0 }
+          - { name: secondoGuidatore, label: Secondo guidatore incluso, hint: "Se non è incluso, il cliente lo aggiunge con l'extra \"secondo-guidatore\".", widget: boolean, required: false, default: false }
       - name: servizio
         label: Quota obbligatoria (una volta per noleggio)
         widget: object
@@ -188,7 +183,7 @@ singletons:
       - name: extra
         label: Extra facoltativi
         label_singular: extra
-        hint: "Tocca un extra per modificarlo. Il prezzo può essere a noleggio, a persona, a letto o a tratta."
+        hint: "Tocca un extra per modificarlo. Il prezzo può essere a noleggio, a persona, a letto, a tratta, a notte o a pacchetto. L'extra con codice secondo-guidatore diventa gratis con i pacchetti che lo includono."
         widget: list
         collapsed: true
         summary: "{{fields.it}}: €{{fields.importo}} ({{fields.unita}})"
@@ -198,7 +193,7 @@ singletons:
           - { name: importo, label: Prezzo (€), widget: number, value_type: int, min: 0 }
           - name: unita
             label: Il prezzo è…
-            hint: "Nel calcolatore: a persona moltiplica per le persone, a letto e a tratta fanno scegliere la quantità."
+            hint: "Nel calcolatore: a persona moltiplica per le persone, a notte per le notti; a letto, a tratta e a pacchetto fanno scegliere la quantità."
             widget: select
             default: noleggio
             options:
@@ -206,6 +201,8 @@ singletons:
               - { label: "a persona", value: persona }
               - { label: "a letto", value: letto }
               - { label: "a tratta (andata o ritorno)", value: tratta }
+              - { label: "a notte", value: notte }
+              - { label: "a pacchetto (es. +100 km)", value: pacchetto }
           - name: id
             label: Codice breve (minuscole, senza spazi)
             hint: "Solo per i nuovi extra. Non cambiarlo per quelli esistenti."
@@ -337,6 +334,7 @@ singletons:
         pattern: ['^[0-9]{8,15}$', "Solo cifre, con il prefisso internazionale"]
       - { name: telefoni, label: Telefoni mostrati sul sito, widget: list, field: { name: numero, label: Numero, widget: string } }
       - { name: email, label: Email, widget: string }
+      - { name: pec, label: PEC (piè di pagina), widget: string, required: false }
       - name: ritiro
         label: Ritiro e riconsegna
         widget: object

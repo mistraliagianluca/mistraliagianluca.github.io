@@ -1,5 +1,5 @@
 // Grafica dei post: sopra la foto creata da Gemini mette il logo Mistralia e un bollino a stella con il prezzo
-// ("From €X a day" / "Da €X al giorno", con "−N%" se c'è un'offerta), in inglese o in italiano.
+// ("From €X a night" / "Da €X a notte", con "−N%" se c'è un'offerta), in inglese o in italiano.
 // Il testo NON lo scrive Gemini (sbaglierebbe lettere e prezzi): lo disegna questo file, sempre identico.
 //
 // Logo: quello completo (tondo, MISTRALIA, mistralia.co) con i suoi colori, sempre in basso a destra, su un alone
@@ -45,7 +45,7 @@ export function testiBollino({ prezzo, prezzoPieno, offerta }, lingua) {
   return {
     sopra: it ? 'DA' : 'FROM',
     prezzo: `€${prezzo}`,
-    sotto: it ? 'AL GIORNO' : 'A DAY',
+    sotto: it ? 'A NOTTE' : 'A NIGHT',
     nastro: offerta ? `−${offerta.sconto}%` : '',
     barrato: offerta && prezzoPieno > prezzo ? `€${prezzoPieno}` : '',
     date: offerta ? (it ? `Partenze ${periodoBreve(offerta.noleggi_dal, offerta.noleggi_al, 'it')}` : `Departures ${periodoBreve(offerta.noleggi_dal, offerta.noleggi_al, 'en')}`) : '',

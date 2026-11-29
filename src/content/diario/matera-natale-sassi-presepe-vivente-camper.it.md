@@ -26,13 +26,12 @@ Ci sono anche i "Suoni nei vicinati". Gli allievi del Conservatorio Duni suonano
 
 ## Consigli pratici per chi viaggia in camper
 
-- **Dove sostare**: scegli un'area sosta attrezzata vicino al centro e muoviti a piedi o con i mezzi. I vicoli dei Sassi non sono fatti per i camper. Verifica disponibilità e regole prima di partire.
 - **Cosa vedere**: Sasso Caveoso e Sasso Barisano, le chiese rupestri e il belvedere sulla gravina, dal lato della Murgia Materana. All'alba, con meno gente, è un'altra storia.
 - **Un giro a Gravina**: Gravina in Puglia, lungo la strada tra Bari e Matera, vale la sosta. Il centro storico si affaccia sul suo canyon e c'è il ponte-acquedotto. Un'altra tappa di pietra.
 - **Freddo**: la sera a dicembre si sente. Sul Kentucky c'è il riscaldamento a gasolio, e l'inverter aiuta se sosti senza allacci.
 
 ## Il Kentucky è pronto
 
-Due letti matrimoniali sempre pronti, cucina completa, bagno con doccia separata e aria condizionata. Si parte con il pieno, con 100 km per notte inclusi, kit cucina, tavolo e sedie e assistenza stradale 24/7. Le lenzuola sono un extra. Ritiro e riconsegna a Modugno, prezzi da €77 al giorno.
+Due letti matrimoniali sempre pronti, cucina completa, bagno con doccia separata e aria condizionata. Si parte con il pieno, con 200 km per notte inclusi, kit cucina, tavolo e sedie e assistenza stradale 24/7. Le lenzuola sono un extra. Ritiro e riconsegna a Modugno, prezzi da €78 a notte.
 
 Ci portiamo dove vuoi. Anche tra i presepi di pietra. Prenota il Kentucky dal nostro sito e scegli il tuo weekend a Matera.

@@ -10,7 +10,7 @@ Tutto il codice sta in `automazione/`, è scritto in JavaScript per Node 22 e **
 | `telegram.mjs` | Il bot: legge il gruppo ed esegue Pubblica, Rigenera, correzioni, voti e comandi; poi i lavori a orario |
 | `sondaggio.mjs` + `sondaggio.md` | **Sondaggio del lunedì**: 3 proposte di tema, voto nel gruppo, bozza sul tema vincente |
 | `grafica.mjs` + `grafica/` | Mette sopra la foto di Gemini il **logo** e il **bollino col prezzo** (in italiano e in inglese) negli spazi liberi, con Chrome senza finestra. In `grafica/` i font del sito (Antonio, Nunito, licenza OFL) |
-| `prezzi.mjs` | Calcola il prezzo "da €X al giorno" per il periodo del viaggio, con l'eventuale sconto |
+| `prezzi.mjs` | Calcola il prezzo "da €X a notte" per il periodo del viaggio, con l'eventuale sconto |
 | `radar.mjs` + `radar.md` | **Radar eventi**: cerca eventi tra 2 e 8 settimane, li propone con i pulsanti, attiva l'offerta sul sito dopo la conferma |
 | `lib.mjs` | Funzioni comuni: chiamate a Claude, Gemini e Telegram, stato, spesa, modalità di prova |
 | `prompt.md` | **Istruzioni a Claude per scrivere** il post: fatti sul camper, mete, durata, tono, formato |
@@ -59,12 +59,13 @@ flowchart TD
 - **Pubblico:** soprattutto **stranieri** che arrivano a Bari. Il testo **inglese è il principale** (scritto per primo, non tradotto), poi l'italiano; Claude spiega quello che uno straniero non sa (cos'è una sagra, quanto si guida da Bari, ritiro vicino all'aeroporto); hashtag soprattutto in inglese; testo TikTok in inglese.
 - **Prezzo:** Claude non scrive cifre ma il segnaposto `{PREZZO}`; il bot ci mette il prezzo calcolato per il periodo del viaggio (vedi [Immagine: logo e bollino](#immagine-logo-e-bollino)).
 
-- **Mete:** raggiungibili in circa 4 ore di guida da Bari (Puglia, Basilicata, Campania, Calabria, Molise, Abruzzo) o con un **traghetto diretto da Bari** (Grecia, Albania, Montenegro, Croazia). Deve alternare le regioni e indicare il tempo di viaggio. Il limite di ore è `oreMaxDaBari` in `config.json`.
+- **Mete:** raggiungibili in circa 4 ore di guida da Bari (Puglia, Basilicata, Campania, Calabria, Molise, Abruzzo) o con un **traghetto diretto da Bari** (Grecia, Albania, Montenegro, Croazia). All'estero **solo nei Paesi autorizzati del contratto** (UE, Norvegia, Islanda, Svizzera, Liechtenstein, Regno Unito, Andorra, Albania, Bosnia, Macedonia del Nord, Montenegro, Serbia senza Kosovo): l'elenco è scritto in `prompt.md`, `radar.md`, `sondaggio.md` e `verifica.md`, e il verificatore scarta le mete fuori elenco. Deve alternare le regioni e indicare il tempo di viaggio. Il limite di ore è `oreMaxDaBari` in `config.json`.
 - **Traghetti:** solo se ha verificato che nel periodo c'è una linea da Bari che **imbarca camper**. Cita la compagnia e la durata della traversata, senza prezzi.
 - **Durata del viaggio:** entro 2 ore → weekend lungo; 3–4 ore → 4–7 giorni; traghetto ed estero → 7–10 giorni, d'estate due settimane. Da giugno a settembre privilegia viaggi lunghi in periodi poco affollati (giugno, inizio luglio, settembre); nel resto dell'anno weekend lunghi e ponti. Niente gite di un giorno.
 - **Messaggio:** il camper è **completo di tutto per partire** (pieno, cucina, sosta libera, assistenza 24/7). Lenzuola e asciugamani **non sono inclusi**: mai dire che lo sono, e mai formule come "tutto incluso tranne le lenzuola".
-- **Fatti sul camper:** solo quelli scritti nel prompt. I km inclusi al giorno li prende da `src/data/prezzi.json` (`kmInclusiGiorno`), come il prezzo. **Mai citare età o anno del camper**, mai prezzi diversi da "da €X al giorno", dove X è il prezzo più basso in `src/data/prezzi.json`: se cambi i prezzi dal pannello, i post si aggiornano da soli.
+- **Fatti sul camper:** solo quelli scritti nel prompt. I km inclusi per notte li prende da `src/data/prezzi.json` (`kmInclusiGiorno`), come il prezzo. **Mai citare età o anno del camper**, mai prezzi diversi da "da €X a notte", dove X è il prezzo più basso in `src/data/prezzi.json`: se cambi i prezzi dal pannello, i post si aggiornano da soli.
 - **Date di eventi:** solo se verificate in una fonte trovata al momento.
+- **Regole del contratto:** mai proporre o mostrare il camper su sterrati, spiagge, sabbia, dune, neve o fuoristrada (si parcheggia e si va a piedi). Le stesse regole sono nelle istruzioni a Gemini (`lib.mjs`: strada, piazza, parcheggio o cortile solido, mai spiaggia, sabbia, dune, fango, neve o piste) e nelle ambientazioni della galleria (`foto-galleria.mjs`). Il verificatore fa correggere una bozza che lo suggerisce.
 - **Mai suggerire dove dormire o sostare** (aree sosta, campeggi, parcheggi, agriturismi, spiagge o piazzali per la notte): dove fermarsi lo scelgono i clienti. Si può dire che il Kentucky è attrezzato per la sosta libera, senza indicare luoghi. Il verificatore controlla anche questo e, se trova un suggerimento, fa correggere la bozza.
 - **Scadenza:** se il post parla di un evento con date, Claude scrive anche il campo `scadenza` (ultimo giorno dell'evento). Con Pubblica finisce nell'articolo: dal giorno dopo l'articolo esce dalla home e la pagina dice "evento concluso" ([Il sito → Articoli scaduti](03-sito.md#articoli-scaduti-archiviati-ed-eliminati)).
 - **Temi già usati:** riceve gli ultimi 12 temi, con il luogo, e non deve ripeterli. Fa eccezione il **tema scelto dal team** (sondaggio, radar): lì il tema è imposto e Claude non lo cambia; se l'evento non si conferma, parla del luogo senza date.
@@ -93,7 +94,7 @@ Gemini crea solo la **foto**, senza scritte (`base.jpg` nella cartella della boz
 
 **Cosa disegna:**
 - **Logo:** quello completo (tondo con le strisce, **MISTRALIA** e *mistralia.co*) con i suoi colori, **sempre nell'angolo in basso a destra**, come nella foto di apertura del sito: dietro ha un **alone chiaro** che sfuma verso l'esterno senza bordi (più forte sotto la scritta e sugli sfondi scuri), più un bagliore stretto attorno alle lettere e un'ombra morbida. Così MISTRALIA si legge su qualsiasi sfondo.
-- **Bollino del prezzo:** una **stella da fumetto** leggermente inclinata: tre stelle a 16 punte una dentro l'altra con i colori dell'arcobaleno del logo (arancio, giallo, verde acqua) e al centro il cerchio verde con il prezzo. **Misura fissa, sempre uguale:** il cerchio è largo il 18% della foto (circa il 20% con le punte). Testi: *FROM €78 A DAY* in inglese, *DA €78 AL GIORNO* in italiano. Con un'offerta: nastro arancio *−15%*, prezzo pieno barrato accanto a FROM e, sotto, la pillola *Departures 10–14 Dec* / *Partenze 10–14 dic*.
+- **Bollino del prezzo:** una **stella da fumetto** leggermente inclinata: tre stelle a 16 punte una dentro l'altra con i colori dell'arcobaleno del logo (arancio, giallo, verde acqua) e al centro il cerchio verde con il prezzo. **Misura fissa, sempre uguale:** il cerchio è largo il 18% della foto (circa il 20% con le punte). Testi: *FROM €78 A NIGHT* in inglese, *DA €78 A NOTTE* in italiano. Con un'offerta: nastro arancio *−15%*, prezzo pieno barrato accanto a FROM e, sotto, la pillola *Departures 10–14 Dec* / *Partenze 10–14 dic*.
 - Due versioni: **inglese** (`immagine-en.jpg`, quella della bozza e dei social) e **italiana** (`immagine-it.jpg`). Con Pubblica vanno nel sito come `<chiave>-en.jpg` (articolo inglese) e `<chiave>.jpg` (articolo italiano).
 
 **Dove li mette:**
@@ -102,14 +103,14 @@ Gemini crea solo la **foto**, senza scritte (`base.jpg` nella cartella della boz
 3. Il **bollino**, sempre della stessa misura, va nello spazio più tranquillo, in quest'ordine: libero da camper, logo e punti importanti; se non c'è, può coprire un pezzo di paesaggio ma non il camper; se nemmeno così c'è posto, dove copre meno camper e **mai il muso**. Non si rimpicciolisce mai.
 4. Se Gemini non risponde, il bot sceglie solo in base ai dettagli della foto ed evita il centro, dove di solito c'è il camper; nella bozza compare *"posizione scelta senza AI"*.
 
-**Il prezzo** (`prezzi.mjs`) è il minimo al giorno che un cliente può spendere nel periodo del viaggio, con gli stessi dati del calcolatore (`src/data/prezzi.json`):
+**Il prezzo** (`prezzi.mjs`) è il minimo a notte che un cliente può spendere nel periodo del viaggio, con gli stessi dati del calcolatore (`src/data/prezzi.json`):
 - con un'offerta: il prezzo più basso tra i giorni di partenza scontati, **già scontato** (es. €78 −15% = €66);
 - senza offerta: il prezzo più basso nei giorni di `periodo_viaggio` scritti da Claude (es. evento a dicembre = bassa stagione);
 - senza periodo: il più basso dei prossimi 12 mesi.
 
 **Articoli pubblicati prima del 28/11/2026:** le loro immagini (Lecce, Matera, Napoli, Agnone) sono state rifatte una volta con lo script `aggiorna-immagini-articoli.mjs` (non resta nel repository); le foto originali senza grafica sono in `automazione/immagini-originali/`.
 
-Lo stesso prezzo sostituisce `{PREZZO}` nei testi, così bollino e post dicono la stessa cosa. La bozza su Telegram lo riporta nella riga *🏷 Bollino: da €X al giorno*.
+Lo stesso prezzo sostituisce `{PREZZO}` nei testi, così bollino e post dicono la stessa cosa. La bozza su Telegram lo riporta nella riga *🏷 Bollino: da €X a notte*.
 
 **Come funziona:** `grafica.mjs` apre una pagina con un `<canvas>` in Google Chrome senza finestra (già presente sui server di GitHub Actions) e lo comanda con il protocollo DevTools di Node 22: nessuna libreria da installare. Se Chrome non c'è o qualcosa va storto, la bozza parte con la foto senza logo e bollino e lo dice (*⚠️ grafica non riuscita*). Sul Mac si usa Google Chrome; un altro percorso si indica con la variabile `CHROME_BIN`. Per le prove, con `debug: true` nelle zone il bot disegna in rosso il riquadro del camper e in blu i punti importanti.
 

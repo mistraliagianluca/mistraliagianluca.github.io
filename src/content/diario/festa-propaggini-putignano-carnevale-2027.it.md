@@ -36,6 +36,6 @@ Il 26 dicembre è solo l'inizio. Le sfilate dei carri sono il 31 gennaio, il 7 f
 
 ## Parti con il Kentucky
 
-Il Kentucky è completo di tutto per partire: pieno, cucina attrezzata, tavolo e sedie, kit per la sosta libera e assistenza stradale 24/7. Sono inclusi 100 km al giorno. Ritiro e riconsegna a Modugno (Bari), prezzi da €78 al giorno.
+Il Kentucky è completo di tutto per partire: pieno, cucina attrezzata, tavolo e sedie, kit per la sosta libera e assistenza stradale 24/7. Sono inclusi 200 km per notte. Ritiro e riconsegna a Modugno (Bari), prezzi da €78 a notte.
 
 Ti portiamo dove vuoi, anche dove si ride dei potenti. Prenota il tuo weekend lungo dal nostro sito.

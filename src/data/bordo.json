@@ -102,26 +102,32 @@
   },
   "riconsegna": {
     "it": [
-      "Interni puliti",
-      "Pieno di carburante",
-      "Serbatoi svuotati e puliti",
-      "Stesse condizioni del ritiro"
+      "Pieno di carburante, come al ritiro",
+      "WC chimico svuotato",
+      "Acque grigie svuotate",
+      "Spazzatura buttata",
+      "Niente sporco straordinario: la pulizia finale è inclusa"
     ],
     "en": [
-      "Clean interior",
-      "Full fuel tank",
-      "Tanks emptied and cleaned",
-      "Same condition as at pick-up"
+      "Full fuel tank, as at pick-up",
+      "Chemical toilet emptied",
+      "Grey water emptied",
+      "Rubbish thrown away",
+      "No unusual mess: final cleaning is included"
     ]
   },
   "regole": [
     {
-      "it": "Patente B",
-      "en": "Car licence (category B)"
+      "it": "Patente B, almeno 21 anni",
+      "en": "Car licence (B), age 21+"
     },
     {
-      "it": "Viaggi all'estero consentiti",
-      "en": "Travel abroad allowed"
+      "it": "Estero: solo Paesi europei autorizzati",
+      "en": "Abroad: authorised European countries only"
+    },
+    {
+      "it": "Niente sterrati, spiagge e neve",
+      "en": "No dirt roads, beaches or snow"
     },
     {
       "it": "Animali non ammessi",

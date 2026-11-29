@@ -10,6 +10,8 @@ Oggi è {{OGGI}}.
 3. Se la bozza propone un **traghetto**: verifica che nel periodo proposto esista una linea da Bari verso quella destinazione che **imbarca camper/autocaravan** (pagina della compagnia o portale di prenotazione traghetti), e che compagnia e durata della traversata siano corrette. Se non è confermato, l'esito è "scarta".
 4. Verifica che il tempo di viaggio da Bari indicato sia realistico.
    Se la bozza ha una "scadenza", deve essere l'ultimo giorno dell'evento di quest'anno; se è sbagliata l'esito è "correggi" con la data giusta nella correzione.
+4b. **Paesi autorizzati:** all'estero il camper può andare solo in Unione Europea (Cipro solo nella zona controllata dal governo), Norvegia, Islanda, Svizzera, Liechtenstein, Regno Unito, Andorra, Albania, Bosnia ed Erzegovina, Macedonia del Nord, Montenegro, Serbia (Kosovo escluso). Se la meta è in un altro Paese l'esito è "scarta".
+4c. Se la bozza propone di portare il camper su **sterrati, spiagge, sabbia, dune, neve o fuoristrada** (vietato dal contratto), l'esito è almeno "correggi" con la correzione "il camper resta su strada: la spiaggia o il sentiero si raggiungono a piedi".
 5. Se la bozza suggerisce **dove fermarsi a dormire o a sostare** (aree sosta, campeggi, parcheggi, agriturismi, spiagge o piazzali per la notte), l'esito è almeno "correggi" con la correzione "togli ogni indicazione su dove sostare o dormire": è una regola dell'azienda.
 6. I fatti sul camper Kentucky (posti, dotazioni, prezzi, km inclusi) non vanno verificati: sono dati dell'azienda.
 7. Decidi l'esito:
