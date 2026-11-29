@@ -1,14 +1,9 @@
 {
   "_leggimi": "File scritto dal bot (automazione/calendario.mjs) leggendo i calendari del secret CALENDARIO_ICS: NON modificarlo a mano. Periodi occupati, dal giorno di ritiro al giorno di riconsegna compresi. Le date si segnano su Google Calendar \"Mistralia – occupato\".",
-  "aggiornato": "2026-11-29 17:09",
+  "aggiornato": "2026-11-29 17:11",
   "calendari": [
     "Google Calendar",
     "Yescapa"
   ],
-  "periodi": [
-    {
-      "dal": "2026-12-06",
-      "al": "2026-12-08"
-    }
-  ]
+  "periodi": []
 }

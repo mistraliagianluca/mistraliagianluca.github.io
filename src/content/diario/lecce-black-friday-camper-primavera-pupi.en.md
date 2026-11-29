@@ -1,39 +1,38 @@
 ---
-titolo: "Mistralia Black Friday: 15% off the Kentucky for spring"
+titolo: "Mistralia Black Friday: −15% on the Kentucky for Spring"
 data: 2026-11-22
 lingua: en
 chiave: "lecce-black-friday-camper-primavera-pupi"
 immagine: "/assets/diario/lecce-black-friday-camper-primavera-pupi-en.jpg"
-estratto: "15% off Kentucky rentals starting between 1 March and 31 May 2027. Book on our website from 24 November to 1 December. You choose the destination."
+estratto: "−15% on Kentucky rentals starting between March 1 and May 31, 2027. Book on our website from November 24 to December 1. You pick the destination."
 immagineAI: true
 categoria: "offerta"
 scadenza: 2026-11-29
 nascosto: false
-origine: "a8bc1824f71b"
+origine: "1d8817d1c7cd"
 ---
 
-Black Friday is Friday 27 November, and we are starting early: from Tuesday 24 November to Tuesday 1 December. The offer is simple. A discount on the Kentucky, to set off in spring.
+Friday, November 27 is Black Friday, and we're getting a head start: from Tuesday, November 24 to Tuesday, December 1. The offer is simple. A discount on the Kentucky, for a spring getaway.
 
-## The discount at a glance
+## The discount, in short
 
-It's 15% off Kentucky rentals starting between 1 March and 31 May 2027. You book on our website from 24 November to 1 December. Prices start from €78 a day.
+The −15% applies to Kentucky rentals starting between March 1 and May 31, 2027. Book on our website from November 24 to December 1. Prices start at €78 per night.
 
-We have one motorhome, so the best dates fill up fast. That window includes Easter (28 March), 25 April, 1 May and 2 June. They are great candidates for a long weekend of 3-4 days. But the discount isn't tied to a holiday: you choose when to go.
+There's only one camper, so the best dates fill up fast. In that window you'll find Easter (March 28), April 25, May 1 and June 2. They're excellent candidates for a long weekend of 3-4 days. But the discount isn't tied to any particular long weekend: you choose when to go.
 
-## And the destination? Wherever you want
+## And the destination? Whatever you like
 
-The offer isn't tied to any destination. The Kentucky leaves from Modugno and goes wherever you like: sea, villages, parks, campsites with a view. We take you wherever you want, really.
+The offer isn't tied to a destination. The Kentucky leaves from Modugno and goes wherever you fancy: seaside, villages, parks. We'll take you wherever you want, really.
 
-One idea among many: Lecce, about 2 hours' drive (depending on traffic) from Bari. Baroque in the morning, Salento coast in the afternoon, dinner on board.
+One idea, among a thousand: Lecce, about 2 hours (depending on traffic) from Bari. Baroque in the morning, the Salento coast in the afternoon, dinner in the camper.
 
-If you don't want to wait until March, from 5 to 27 December 2026 the Chiostro dei Teatini hosts the Fiera dei Pupi, also known as the Santa Lucia Fair, promoted by the Municipality of Lecce. It is an exhibition and market of nativity scenes and figures in papier-mâché and terracotta made by local artisans. Check the up-to-date opening hours before you go. The discount does not apply to December rentals.
+If you don't want to wait until March, from December 5 to 27, 2026 the Chiostro dei Teatini hosts the Fiera dei Pupi, also known as the Fiera di Santa Lucia, promoted by the Comune di Lecce. It's an exhibition and market of nativity scenes and figurines in papier-mâché and terracotta made by local artisans. Check the updated opening hours before you go. The discount doesn't apply to December rentals.
 
-To park in Lecce, campers report using the ex Foro Boario car park in Piazza Carmelo Bene. It is paid and unattended, about 1-1.5 km from the centre, with a shuttle. Check rates on site and don't leave valuables on board.
 
-## What's in the price
+## What's included in the price
 
-Everything you need is in the price. You set off with a full tank, with 100 km per night included, a kitchen kit, table and chairs and 24/7 roadside assistance. Bed linen is an extra.
+Everything you need is included in the price. You set off with a full tank, with 200 km per night included, a kitchen kit, table and chairs, and 24/7 roadside assistance. Bed linen is an extra.
 
-The Kentucky is a Ford Transit sleeping 4+1, with two double beds always ready and a fifth seat in the dinette. It has a full kitchen, a bathroom with separate shower, air conditioning, diesel heating and an inverter. It also works well for free camping. Before every departure we check the mechanics, fluid levels and hygiene.
+The Kentucky is a Ford Transit that sleeps 4+1, with two double beds always ready and a fifth place in the dinette. It has a full kitchen, a bathroom with a separate shower, air conditioning, diesel heating and an inverter. It's also fine for free camping. Before every departure we check the mechanics, fluid levels and hygiene.
 
-Pick-up and return in Modugno (Bari). Book between 24 November and 1 December on our website: https://www.mistralia.co/?utm_source=instagram&utm_medium=social
+Pick-up and return in Modugno (Bari). Book between November 24 and December 1 on our website: https://www.mistralia.co/?utm_source=instagram&utm_medium=social

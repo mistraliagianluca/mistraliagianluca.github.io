@@ -1,40 +1,40 @@
 ---
-titolo: "Putignano's Propaggini Festival kicks off Carnival 2027"
+titolo: "Festa delle Propaggini in Putignano: Carnival 2027 Kicks Off"
 data: 2026-11-24
 lingua: en
 chiave: "festa-propaggini-putignano-carnevale-2027"
 immagine: "/assets/diario/festa-propaggini-putignano-carnevale-2027.jpg"
-estratto: "On 26 December the Festa delle Propaggini opens Europe's oldest Carnival in Putignano. A long weekend by motorhome, under an hour from Bari."
+estratto: "On 26 December, the Festa delle Propaggini in Putignano opens the oldest Carnival in Europe. A long weekend by camper, less than an hour from Bari."
 immagineAI: true
-categoria: evento
+categoria: "evento"
 scadenza: 2026-12-26
-origine: "eb7532ad3fe2"
+origine: "86bf43b11a6f"
 ---
 
-## Europe's oldest Carnival starts on Boxing Day
+## Europe's Oldest Carnival Kicks Off on St. Stephen's Day
 
-On Saturday 26 December 2026 Putignano opens the 633rd edition of its Carnival, titled «Smascherata! Liberate le maschere» (Unmasked! Free the masks). The Festa delle Propaggini kicks it off. Poets recite satirical verses in local dialect, in traditional costume, and the town makes fun of itself. According to the Foundation's calls for entries, the verses are judged by a jury of citizens picked by lot and by the public through the official app.
+On Saturday 26 December 2026, Putignano opens the 633rd edition of its Carnival, titled “Smascherata! Liberate le maschere”. The Festa delle Propaggini gets things started. Poets recite satirical verses in dialect, dressed in traditional costume, and the town pokes fun at itself. According to the Foundation's rules, the verses are judged by a jury of citizens picked by lot and by the audience, via the official app.
 
-Times and venues for 26 December have not been published yet. The full programme is due in the coming weeks, so check the official Fondazione Carnevale di Putignano website before you leave.
+The times and locations for 26 December haven't been published yet. The full program will be out in the coming weeks, so check the official website of the Fondazione Carnevale di Putignano before you leave.
 
-## A long weekend from Bari
+## A Long Weekend from Bari
 
-Putignano is about 45 minutes to 1 hour from Bari. That makes it an easy long weekend of 3-4 days between Christmas and Boxing Day. Our minimum rental is 2-3 days, so the format fits.
+Putignano is about 45 minutes to 1 hour from Bari. That makes it a handy destination for a 3-4 day long weekend around Christmas and St. Stephen's Day. Our minimum rental is 2-3 days, so the format fits perfectly.
 
 What to put on your list:
 
-- **The Propaggini**: arrive early and enjoy the dialect verses. Even if you miss some words, you'll get the jokes.
-- **Papier-mâché**: it is the heart of Putignano's Carnival. The floats parading in February stand over 12 metres tall and are made of papier-mâché.
-- **The Itria Valley**: Alberobello, Locorotondo and Martina Franca are all close. In December the lights and the crisp air make everything prettier.
+- **The Propaggini**: take your time getting there and enjoy the verses in dialect. Even if you don't understand everything, laughter needs no translation.
+- **The papier-mâché**: it's the soul of the Putignano Carnival. The floats that parade in February are over 12 meters tall and are made of papier-mâché.
+- **The Itria Valley**: Alberobello, Locorotondo and Martina Franca are all close by. In December, the lights and the crisp air make everything even more beautiful.
 
-Late December evenings are chilly. The Kentucky has diesel heating, two double beds always ready and a full kitchen. It is also equipped for free camping, with an inverter and a separate shower. Where you stop is up to you.
+At the end of December the evenings are chilly. The Kentucky has diesel heating, two double beds always ready and a fully equipped kitchen. It's also set up for free camping, with an inverter and a separate shower. Where you park for the night is up to you.
 
-## When to come back
+## When to Come Back
 
-26 December is only the beginning. The float parades are on 31 January, 7 February, 9 February (Shrove Tuesday) and 13 February. The Carnival season lasts seven weeks. If the Propaggini sound fun, come back in February for the floats.
+26 December is only the beginning. The float parades are on 31 January, 7 February, 9 February (Martedì Grasso, or Fat Tuesday) and 13 February. The Carnival season lasts seven weeks. If the Propaggini have piqued your curiosity, come back in February for the floats.
 
-## Hit the road with the Kentucky
+## Hit the Road with the Kentucky
 
-The Kentucky comes ready to go: full tank, equipped kitchen, table and chairs, free-camping kit and 24/7 roadside assistance. 100 km per day are included. Pick-up and drop-off in Modugno (Bari), prices from €78 per day.
+The Kentucky has everything you need to get going: full tank, equipped kitchen, table and chairs, free-camping kit and 24/7 roadside assistance. 200 km per night are included. Pickup and return in Modugno (Bari), prices from €78 per night.
 
-We take you wherever you want, even where people laugh at the powerful. Book your long weekend on our website.
+We'll take you wherever you like, even where the mighty get a good roasting. Book your long weekend on our website.
