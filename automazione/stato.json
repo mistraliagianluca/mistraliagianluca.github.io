@@ -272,5 +272,8 @@
       "data": "2026-11-27",
       "esito": "bozza"
     }
-  ]
+  ],
+  "calendario": {
+    "erroreDal": "2026-11-29T16:07:20.456Z"
+  }
 }
