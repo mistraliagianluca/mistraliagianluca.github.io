@@ -1,15 +1,15 @@
 ---
-titolo: 'Black Friday Mistralia: −15% sul Kentucky per la primavera'
+titolo: "Black Friday Mistralia: −15% sul Kentucky per la primavera"
 lingua: it
-chiave: lecce-black-friday-camper-primavera-pupi
-stato: 🟢 in vetrina
-ordine: 1-2026-11-22
-categoria: offerta
+chiave: "lecce-black-friday-camper-primavera-pupi"
+stato: "⚪ evento concluso"
+ordine: "0-2026-11-22"
+categoria: "offerta"
 data: 2026-11-22
 scadenza: 2026-11-29
 nascosto: false
-estratto: −15% sui noleggi del Kentucky che iniziano tra il 1° marzo e il 31 maggio 2027. Si prenota dal sito dal 24 novembre al 1° dicembre. La meta la scegli tu.
-immagine: /assets/diario/lecce-black-friday-camper-primavera-pupi.jpg
+estratto: "−15% sui noleggi del Kentucky che iniziano tra il 1° marzo e il 31 maggio 2027. Si prenota dal sito dal 24 novembre al 1° dicembre. La meta la scegli tu."
+immagine: "/assets/diario/lecce-black-friday-camper-primavera-pupi.jpg"
 immagineAI: true
 ---
 
