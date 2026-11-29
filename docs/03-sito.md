@@ -17,7 +17,7 @@ La pagina è pensata **prima per il telefono**: niente scorrimento laterale (reg
 | **Pagina Diario** (`/diario/`, `/en/journal/`) | Tutti gli articoli attivi dal più recente, e sotto l'**Archivio** con gli eventi conclusi. Ci porta la voce *Diario* del menu, che compare quando c'è almeno un articolo | `src/components/DiarioIndice.astro` |
 | **Kit di partenza** | Elenco con icone (2–4 colonne su schermo grande), la nota *"Lenzuola e asciugamani non sono inclusi: puoi aggiungerli tra gli extra"* e il riquadro *Prima di ogni partenza* | `bordo.json` → `kit` (campo `icona` facoltativo: se manca, l'icona dipende dalla posizione del gruppo), `preparazione` |
 | **Piani e prezzi** | 1 · stagioni (tre riquadri con prezzo e periodi) · 2 · coperture (tre colonne, senza tabelle larghe) · 3 · quota fissa: **è l'unico posto in cui compare la quota da €200** · extra in una riga | `prezzi.json`, `coperture.json` |
-| **Calcolatore** | Date affiancate anche su telefono, piano, persone (menu alto quanto gli altri campi, numero al centro), extra, note, totale e *Invia la richiesta su WhatsApp*. Sotto, il calendario delle date occupate (apribile), **solo se è configurato**. Con la promo visibile, il riquadro giallo dello sconto ha il link **Leggi l'idea di viaggio →** all'articolo dell'offerta | `prezzi.json`, `coperture.json`, `promo.md`, `info.json` |
+| **Calcolatore** | In cima il **calendario delle date** (sempre aperto, vedi [Calendario](#calendario)); poi date affiancate anche su telefono, piano, persone (menu alto quanto gli altri campi, numero al centro), extra, note, totale e *Invia la richiesta su WhatsApp*. Con la promo visibile, il riquadro giallo dello sconto ha il link **Leggi l'idea di viaggio →** all'articolo dell'offerta | `prezzi.json`, `coperture.json`, `promo.md`, `info.json`, `occupato.json` |
 | **Galleria** | 2 foto su telefono, 3 su schermo grande, il pulsante *Tutte le foto (N)* e il pulsante verde **📷 Foto** nell'intestazione, sempre visibile anche su telefono. Sulla home tutti e due aprono direttamente il visore; dagli articoli il pulsante Foto porta alla galleria della home. Il visore è a tutto schermo, con frecce, tastiera, swipe e contatore | `foto.json` → `galleria` |
 | **Ritiro e riconsegna** | Indirizzo con link a Maps, orari, come riconsegnarlo, regole | `info.json` → `ritiro`; `bordo.json` → `riconsegna`, `regole` |
 | **Domande frequenti** | Domande apribili; quelle con `DA_CONFERMARE` sono nascoste | `faq.json` |
@@ -26,7 +26,7 @@ La pagina è pensata **prima per il telefono**: niente scorrimento laterale (reg
 
 **Messaggio "completo di tutto":** il sito e i post dicono che il camper è **completo di tutto per partire**, ma **non** usano formule come "tutto incluso" o "tutto incluso tranne le lenzuola": lenzuola e asciugamani sono extra a pagamento e sono indicati come tali nel kit, negli extra e nel calcolatore. Titolo per Google: *"Noleggio camper a Bari · pieno, kit e assistenza inclusi | Mistralia"* (`meta_title` in `src/i18n/`).
 
-**Calcolatore, date:** appena si sceglie il ritiro, la riconsegna non può essere prima del giorno dopo e, se è vuota, viene proposta con il **noleggio minimo** di quel periodo, così il calendario si apre già dalla data giusta e il prezzo compare subito.
+**Calcolatore, date:** si scelgono toccando due giorni del calendario (ritiro, poi riconsegna) oppure nei due campi data. Scrivendo il ritiro nel campo, la riconsegna non può essere prima del giorno dopo e, se è vuota, viene proposta con il **noleggio minimo** di quel periodo, così il prezzo compare subito. Se le date toccano giorni **non disponibili**, compare l'avviso e il pulsante WhatsApp si spegne.
 
 ## Il pannello www.mistralia.co/admin
 
@@ -53,13 +53,13 @@ flowchart LR
 | Voce del pannello | Cosa contiene | File |
 | --- | --- | --- |
 | 📖 **Diario** | Gli articoli (solo italiano) | `src/content/diario/*.it.md` |
-| 💶 **Prezzi e stagioni** | Prezzo al giorno, calendario delle stagioni, noleggio minimo ed eccezioni, km | `src/data/prezzi.json` |
+| 💶 **Prezzi e stagioni** | Prezzo al giorno, calendario delle stagioni, noleggio minimo ed eccezioni, giorni liberi tra un noleggio e l'altro, km | `src/data/prezzi.json` |
 | 🛡 **Piani ed extra** | Piani Basic/Plus/Premium, quota obbligatoria, extra facoltativi | `src/data/coperture.json` |
 | 🏷 **Promozione** | Banner, sconto e date | `src/data/promo.md` |
 | ✅ **A bordo** | Kit (riquadri con icona), prima di ogni partenza, riconsegna, regole | `src/data/bordo.json` |
 | ❓ **FAQ** | Domande frequenti: domanda e risposta in italiano e in inglese | `src/data/faq.json` |
 | 🖼 **Foto** | Foto di apertura, foto di riserva, galleria | `src/data/foto.json` |
-| ☎️ **Contatti** | WhatsApp, telefoni, email, ritiro, calendario, dati dell'azienda, GoatCounter | `src/data/info.json` |
+| ☎️ **Contatti** | WhatsApp, telefoni, email, ritiro, dati dell'azienda, GoatCounter | `src/data/info.json` |
 
 Le icone vere del pannello sono simboli Material (`icon` in `config.yml`); le voci sono separate in tre gruppi da una linea: prezzi e promo, contenuti, contatti. Sveltia chiama *Files* il gruppo delle voci a file singolo.
 
@@ -188,11 +188,32 @@ Le istruzioni a Gemini chiedono anche che quello che si vede dai finestrini e da
 
 ## Calendario
 
-1. Su Google Calendar crea il calendario **"Mistralia – occupato"** e segna come eventi i giorni già venduti, **anche quelli presi da Yescapa o Indie**.
-2. In *Impostazioni del calendario → Autorizzazioni di accesso* attiva **Rendi disponibile pubblicamente** con *Mostra solo disponibilità (nascondi dettagli)*.
-3. In *Integra calendario* copia l'**URL dell'incorporamento** e incollalo nel pannello → *Contatti* → *Link "incorpora" del Google Calendar* (`info.json` → `calendarioEmbedUrl`).
+**Cosa vede il cliente** (in cima al calcolatore, sempre aperto; la voce *Disponibilità* del menu porta qui):
+- **1 mese su telefono, 2 mesi affiancati su computer** (da 520 px di larghezza del riquadro), con le frecce ‹ › fino a 12 mesi avanti. Settimana da lunedì, nomi di mesi e giorni nella lingua della pagina. Il primo mese mostrato è quello in corso, o il prossimo se al mese in corso restano meno di 10 giorni.
+- Ogni giorno libero ha il **colore della sua stagione** (verde acqua bassa, giallo media, arancio alta) e il **prezzo al giorno** di `prezzi.json`; sotto, la legenda con i tre prezzi. Lo sconto della promo **non** compare nel calendario: vale secondo la data di ritiro e lo calcola il calcolatore.
+- I giorni **non disponibili** sono grigi a righe e barrati; i giorni passati sbiaditi; oggi ha il bordo arancio.
+- **Scelta delle date:** primo tocco = ritiro, secondo tocco su un giorno successivo = riconsegna (le date compaiono nei campi e il prezzo si aggiorna); un altro tocco ricomincia. I giorni scelti sono verde scuro, quelli in mezzo verde acqua; se in mezzo c'è un giorno non disponibile diventa arancio a righe, compare l'avviso *"Alcune date scelte non sono disponibili"* e il pulsante WhatsApp si spegne.
 
-Finché `calendarioEmbedUrl` è vuoto, sul sito **non compare niente** sulla disponibilità: né la voce *Disponibilità* nel menu, né il riquadro nel calcolatore. Quando incolli il link (anche dal pannello: *Contatti… → Link "incorpora" del Google Calendar*), compaiono tutti e due da soli. Il calendario **non** si sincronizza con Yescapa e Indie: va aggiornato a mano, è una scelta voluta per tenere bassi costi e complessità.
+**Da dove vengono le date occupate:**
+
+```mermaid
+flowchart LR
+    A["Google Calendar<br>Mistralia – occupato"] --> D
+    B["Yescapa (iCal)"] -.-> D
+    C["Indie Campers (iCal)"] -.-> D
+    D["Bot, a ogni giro<br>automazione/calendario.mjs"] --> E["src/data/occupato.json<br>solo date, niente nomi"]
+    E -->|"se cambia"| F["Pubblica sito<br>(circa 5 minuti in tutto)"]
+    F --> G["Calendario del sito<br>+ giorni di stacco"]
+```
+
+1. Le prenotazioni dirette si segnano su Google Calendar, nel calendario **"Mistralia – occupato"** dell'account Google di Mistralia: un evento **dal giorno di ritiro al giorno di riconsegna**, di solito "tutto il giorno". Titolo e note possono contenere il nome del cliente: sul sito non arrivano mai. Conta ogni evento del calendario, anche se è impostato come *Disponibile*; gli eventi cancellati no.
+2. Il bot scarica il calendario con il suo **indirizzo segreto in formato iCal** (Impostazioni del calendario → *Integra calendario* → *Indirizzo segreto in formato iCal*), salvato nel GitHub Secret **`CALENDARIO_ICS`**. Nello stesso secret, **una per riga**, vanno anche i link iCal di esportazione del calendario di **Yescapa** e di **Indie Campers**: così le loro prenotazioni compaiono da sole sul sito. Con l'indirizzo segreto il calendario Google **non** deve essere pubblico.
+3. In `src/data/occupato.json` il bot salva solo i periodi occupati (dal, al), uniti quando si toccano, da 14 giorni fa a 24 mesi avanti. Il file cambia solo quando cambiano le date: allora il sito si ripubblica. **Non modificarlo a mano**: al giro dopo il bot lo riscrive.
+4. Il sito aggiunge **prima e dopo** ogni periodo i **giorni di stacco** (pannello → *Prezzi e stagioni* → *Giorni liberi tra un noleggio e l'altro*, `prezzi.json` → `giorniStacco`; vuoto = 2). Esempio con 2: occupato dal 10 al 14 → non disponibili dall'8 al 16, il noleggio dopo può partire dal 17 e quello prima deve rientrare entro il 7.
+
+Se un calendario non si legge (link sbagliato, sito irraggiungibile), il bot **non tocca** le date già salvate e, dopo un'ora, avvisa nel gruppo Telegram; avvisa anche quando torna a posto. Vedi [Automazione](04-automazione.md#date-occupate-dai-calendari).
+
+**Percorso inverso (facoltativo, senza codice):** l'indirizzo segreto iCal del calendario Google si può importare in Yescapa e Indie Campers (nelle loro impostazioni del calendario, voce tipo *importa/sincronizza un calendario esterno*): così una prenotazione diretta blocca le date anche sulle piattaforme.
 
 ## Come calcola il prezzo il calcolatore
 
@@ -218,7 +239,6 @@ Il totale è una **stima**: il prezzo definitivo lo conferma il team su WhatsApp
 Cerca `DA_CONFERMARE` nei file di `src/data/`. L'elenco aggiornato di correzioni e dati da confermare è nel log del progetto su Claude (*log-modifiche-sito*). I punti principali:
 - supplementi e cauzioni dei piani Plus e Premium, km inclusi, franchigie;
 - età minima e anni di patente, condizioni di cancellazione (FAQ);
-- l'indirizzo della sezione calendario (`calendarioEmbedUrl`);
 - facoltativo: statistiche anonime con GoatCounter (`info.json` → `goatcounter`).
 
 ## Dominio e pubblicazione

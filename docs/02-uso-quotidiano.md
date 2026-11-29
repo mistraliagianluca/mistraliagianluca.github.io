@@ -172,9 +172,9 @@ Il link al sito va **nella bio** dei profili: i post dicono *"prenota dal link i
 
 Dal sito il cliente preme il pulsante WhatsApp e arriva un messaggio già compilato con date, piano, persone, extra, prezzo stimato, nome e note, in italiano o in inglese.
 
-1. Controlla la **disponibilità** sul calendario interno (Yescapa, Indie e prenotazioni dirette).
+1. Controlla la **disponibilità**: il calendario del sito mostra le date occupate del Google Calendar "Mistralia – occupato" (e di Yescapa e Indie, se i loro link sono nel secret `CALENDARIO_ICS`), con i giorni di stacco. Nel dubbio guarda anche le piattaforme.
 2. Il prezzo è **stimato**: confermalo, o correggilo se ci sono promo particolari o eccezioni.
-3. Quando la prenotazione è confermata, **segna le date** nel Google Calendar "Mistralia – occupato", così il sito le mostra come occupate.
+3. Quando la prenotazione è confermata, **segna le date** nel Google Calendar "Mistralia – occupato": un evento dal giorno di ritiro al giorno di riconsegna (il titolo può essere il nome del cliente, sul sito non compare). Dopo circa 5 minuti il sito le mostra come non disponibili, con i giorni di stacco prima e dopo. Le prenotazioni di Yescapa e Indie non vanno segnate se i loro link iCal sono nel secret `CALENDARIO_ICS`.
 
 ## Cosa fare se…
 

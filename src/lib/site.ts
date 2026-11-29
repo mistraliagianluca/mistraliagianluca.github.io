@@ -10,6 +10,7 @@ import * as promoFile from '../data/promo.md';
  *   prezzi.json (prezzi, stagioni, minimi, km) + coperture.json (piani, quota, extra) → `prezzi`
  *   info.json (contatti, ritiro, calendario, azienda) + foto.json + bordo.json (kit, preparazione, riconsegna, regole)
  *   + faq.json → `info`
+ *   occupato.json (scritto dal bot dai calendari iCal, non dal pannello) → `occupato`
  * Un file mancante vale come vuoto: così il sito funziona anche con i dati di prima della divisione (tutto in info.json e prezzi.json).
  */
 const dati = import.meta.glob('../data/*.json', { eager: true, import: 'default' }) as Record<string, any>;
@@ -110,6 +111,12 @@ export function versionata(src: string) {
 export const fotoGalleria = (v: string | number) => (typeof v === 'number' || /^\d+$/.test(String(v)) ? `/assets/gallery/${v}.jpg` : String(v));
 
 export { prezzi, info };
+
+/** Periodi occupati (dal ritiro alla riconsegna, compresi) letti dal bot dai calendari: vedi automazione/calendario.mjs. */
+export const occupato: { dal: string; al: string }[] = (file('occupato').periodi ?? [])
+  .filter((p: any) => /^\d{4}-\d{2}-\d{2}$/.test(p?.dal) && /^\d{4}-\d{2}-\d{2}$/.test(p?.al));
+/** Giorni liberi da lasciare tra un noleggio e l'altro (pannello → Prezzi e stagioni). Vuoto = 2. */
+export const giorniStacco: number = typeof prezzi.giorniStacco === 'number' && prezzi.giorniStacco >= 0 ? Math.round(prezzi.giorniStacco) : 2;
 
 /** Prezzo minimo al giorno, per il "da €X". */
 export const prezzoMinimo = Math.min(...(Object.values(prezzi.prezzoGiorno) as number[]));

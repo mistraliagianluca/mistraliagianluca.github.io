@@ -4,7 +4,7 @@
 //   risposta alla bozza o al messaggio 💬 -> nuova versione con la correzione richiesta
 //   pulsanti e risposte del radar eventi (radar.mjs), voti del sondaggio del lunedì (sondaggio.mjs)
 //   /nuovo [indicazioni]  /sondaggio  /radar  /aiuto  /id
-// Poi fa i lavori a orario: sondaggio del lunedì, radar eventi, traduzioni, promemoria.
+// Poi fa i lavori a orario: sondaggio del lunedì, radar eventi, traduzioni, date occupate dai calendari, promemoria.
 // Lo lancia GitHub Actions, svegliato ogni minuto da cron-job.org: nessun server da tenere acceso.
 
 import fs from 'node:fs';
@@ -14,6 +14,7 @@ import { creaBozza } from './genera.mjs';
 import { radarDaFare, lanciaRadar, tapRadar, rispostaRadar } from './radar.mjs';
 import { sondaggioAttivo, avviaSondaggio, aggiornaSondaggio, chiudiSondaggioSeServe } from './sondaggio.mjs';
 import { allineaTraduzioni, impronta, leggiArticolo } from './traduzioni.mjs';
+import { aggiornaCalendario } from './calendario.mjs';
 
 const AIUTO = [
   'Comandi del bot Mistralia:',
@@ -216,6 +217,9 @@ async function main() {
     try { await allineaTraduzioni(stato); } catch (e) { console.error(e); }
     registraSpesa(stato, prima);
   }
+
+  // Date occupate dai calendari iCal (Google Calendar, Yescapa, Indie) → src/data/occupato.json; sito ripubblicato se cambiano
+  try { await aggiornaCalendario(stato); } catch (e) { console.error('Calendario:', e.message); }
 
   // Promemoria se la bozza aspetta da troppo
   if (nostra && stato.bozza && !stato.bozza.promemoria) {

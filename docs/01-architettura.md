@@ -112,7 +112,7 @@ flowchart LR
     E --> F["Prenotazione diretta<br>(niente commissioni Yescapa/Indie)"]
 ```
 
-Il sito **non** prende pagamenti e **non** blocca date in automatico. La disponibilità la conferma una persona su WhatsApp, e il calendario delle date occupate sul sito si aggiorna a mano: vedi [Il sito](03-sito.md#calendario).
+Il sito **non** prende pagamenti e **non** blocca prenotazioni: la disponibilità la conferma una persona su WhatsApp. Il calendario del sito mostra i giorni non disponibili letti dal bot dal Google Calendar "Mistralia – occupato" (e da Yescapa e Indie, se i loro link sono nel secret `CALENDARIO_ICS`), e il calcolatore non fa mandare richieste per quei giorni: vedi [Il sito](03-sito.md#calendario).
 
 ## Flusso 3: una modifica al sito
 
@@ -136,7 +136,8 @@ Le modifiche alla sola cartella `automazione/`, a `docs/` e ai file README non a
 | Kit, preparazione, riconsegna, regole | `src/data/bordo.json` | Gianluca, dal pannello |
 | Domande frequenti | `src/data/faq.json` | Gianluca, dal pannello |
 | Foto di apertura e galleria | `src/data/foto.json` | Gianluca, dal pannello |
-| Contatti, ritiro, calendario, azienda | `src/data/info.json` | Gianluca, dal pannello |
+| Contatti, ritiro, azienda | `src/data/info.json` | Gianluca, dal pannello |
+| Date occupate (solo dal–al, niente nomi) | `src/data/occupato.json` | il bot, dai calendari iCal (**non modificare a mano**); le prenotazioni si segnano su Google Calendar |
 | Promo del momento | `src/data/promo.md` | Gianluca, dal pannello `/admin`; oppure il bot, dopo la conferma nel gruppo (radar → Post + offerta) |
 | Testi fissi del sito | `src/i18n/it.json`, `src/i18n/en.json` | il team (a mano) |
 | Articoli del Diario (con il tipo: offerta, evento, idea) | `src/content/diario/*.it.md` / `*.en.md` | il bot, con ✅ Pubblica; correzioni dal pannello |

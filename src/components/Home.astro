@@ -1,7 +1,7 @@
 ---
 import fs from 'node:fs';
 import { getCollection } from 'astro:content';
-import { t, paths, prezzi, info, getPromo, prezzoMinimo, fmtDate, u, fotoGalleria, isoData, versionata, articoloPromo, type Lang } from '../lib/site';
+import { t, paths, prezzi, info, getPromo, prezzoMinimo, fmtDate, u, fotoGalleria, isoData, versionata, articoloPromo, occupato, giorniStacco, type Lang } from '../lib/site';
 import PostCard from './PostCard.astro';
 
 interface Props { lang: Lang }
@@ -63,10 +63,14 @@ const calcData = {
   servizio: { importo: prezzi.servizio.importo, nome: prezzi.servizio[lang] },
   extra: prezzi.extra.map((e: any) => ({ id: e.id, importo: e.importo, nome: e[lang], unita: e.unita ?? 'noleggio' })),
   promo,
+  // Calendario: periodi occupati (dai calendari iCal, vedi automazione/calendario.mjs) e giorni liberi tra un noleggio e l'altro
+  occupato,
+  stacco: giorniStacco,
   txt: Object.fromEntries(
     ['season_B', 'season_M', 'season_A', 'calc_days', 'calc_season_line', 'calc_plan_line', 'calc_promo_line',
      'calc_err_dates', 'calc_err_order', 'calc_err_min', 'wa_hello', 'wa_dates', 'wa_plan', 'wa_people',
-     'wa_total', 'wa_promo', 'wa_name', 'wa_notes', 'calc_service_line', 'wa_extras', 'qty_persona', 'qty_letto', 'qty_tratta', 'qty_persona_one', 'qty_letto_one', 'qty_tratta_one'].map((k) => [k, t(lang, k)]),
+     'wa_total', 'wa_promo', 'wa_name', 'wa_notes', 'calc_service_line', 'wa_extras', 'qty_persona', 'qty_letto', 'qty_tratta', 'qty_persona_one', 'qty_letto_one', 'qty_tratta_one',
+     'cal_hint', 'cal_hint_end', 'cal_unavailable', 'calc_err_busy'].map((k) => [k, t(lang, k)]),
   ),
 };
 
@@ -238,6 +242,25 @@ const icona = (k: string) => ICONE[k] ?? ICONE.incluso;
     )}
     <form class="calc" id="calc" novalidate>
       <div class="calc-fields">
+        <!-- Calendario: giorni liberi con stagione e prezzo, giorni non disponibili, scelta delle date (disegnato dallo script) -->
+        <div id="disponibilita" class="cal wide">
+          <div class="cal-top">
+            <div>
+              <strong class="cal-title">{t(lang, 'cal_title')}</strong>
+              <p class="cal-hint" id="cal-hint">{t(lang, 'cal_hint')}</p>
+            </div>
+            <div class="cal-nav">
+              <button type="button" class="cal-prev" aria-label={t(lang, 'cal_prev')}>‹</button>
+              <button type="button" class="cal-next" aria-label={t(lang, 'cal_next')}>›</button>
+            </div>
+          </div>
+          <div class="cal-months" id="cal-months"></div>
+          <ul class="cal-legend">
+            <li class="lg-title">{t(lang, 'cal_legend')}:</li>
+            {seasons.map((s) => <li><i class={`dot s-${s}`}></i>{t(lang, `season_${s}`)} €{prezzi.prezzoGiorno[s]}</li>)}
+            <li><i class="dot busy"></i>{t(lang, 'cal_unavailable')}</li>
+          </ul>
+        </div>
         <label>{t(lang, 'calc_pickup')}<input type="date" name="a" required /></label>
         <label>{t(lang, 'calc_return')}<input type="date" name="b" required /></label>
         <fieldset class="plan-pick">
@@ -278,14 +301,6 @@ const icona = (k: string) => ICONE[k] ?? ICONE.incluso;
         <p class="calc-hint">{t(lang, 'calc_hint')}</p>
       </div>
     </form>
-
-    {info.calendarioEmbedUrl && (
-      <details id="disponibilita" class="avail">
-        <summary>{t(lang, 'avail_show')}</summary>
-        <p class="note">{t(lang, 'avail_sub')}</p>
-        <iframe class="calendar" src={info.calendarioEmbedUrl} title={t(lang, 'avail_title')} loading="lazy"></iframe>
-      </details>
-    )}
   </div>
 </section>
 
@@ -435,24 +450,44 @@ const icona = (k: string) => ICONE[k] ?? ICONE.incluso;
     const c = table?.[m]?.[Number(d) - 1];
     return c === 'B' || c === 'A' ? c : 'M';
   }
-  function addDay(iso: string) {
+  function addDay(iso: string, n = 1) {
     const dt = new Date(iso + 'T12:00:00Z');
-    dt.setUTCDate(dt.getUTCDate() + 1);
+    dt.setUTCDate(dt.getUTCDate() + n);
     return dt.toISOString().slice(0, 10);
   }
   const fmt = (iso: string) => iso.split('-').reverse().join('/');
+
+  // Giorni non disponibili: periodi occupati più i giorni di stacco prima e dopo
+  const nonDisp = new Set<string>();
+  for (const p of D.occupato || []) {
+    let d = p.dal;
+    for (let i = 0; i < D.stacco; i++) d = addDay(d, -1);
+    let fine = p.al;
+    for (let i = 0; i < D.stacco; i++) fine = addDay(fine);
+    for (; d <= fine; d = addDay(d)) nonDisp.add(d);
+  }
+  /** Tutti i giorni dal ritiro alla riconsegna (compresi) sono disponibili? */
+  function libero(a: string, b: string) {
+    for (let d = a; d <= b; d = addDay(d)) if (nonDisp.has(d)) return false;
+    return true;
+  }
 
   function update() {
     const f = new FormData(form);
     const a = String(f.get('a') || ''), b = String(f.get('b') || '');
     const plan = D.piani.find((p: any) => p.id === f.get('piano')) ?? D.piani[0];
     out.deposit.textContent = eur(plan.cauzione);
-    const fail = (msg: string) => {
+    // blocca = date non disponibili: il pulsante WhatsApp si spegne
+    const fail = (msg: string, blocca = false) => {
       out.error.textContent = msg; out.error.hidden = !msg;
       out.lines.innerHTML = ''; out.total.textContent = '—'; out.send.href = genericWa;
+      out.send.classList.toggle('off', blocca);
+      if (blocca) out.send.setAttribute('aria-disabled', 'true'); else out.send.removeAttribute('aria-disabled');
     };
+    if (a && nonDisp.has(a)) return fail(D.txt.calc_err_busy, true);
     if (!a || !b) return fail('');
     if (b <= a) return fail(D.txt.calc_err_order);
+    if (!libero(a, b)) return fail(D.txt.calc_err_busy, true);
 
     const count: Record<Season, number> = { B: 0, M: 0, A: 0 };
     let n = 0;
@@ -462,6 +497,8 @@ const icona = (k: string) => ICONE[k] ?? ICONE.incluso;
     const minDays = exc ? exc.giorni : D.minimoGiorni[seasonOf(a)];
     if (n < minDays) return fail(fill(D.txt.calc_err_min, { n: minDays }));
     out.error.hidden = true;
+    out.send.classList.remove('off');
+    out.send.removeAttribute('aria-disabled');
 
     const lines: [string, number][] = [];
     let total = 0;
@@ -522,6 +559,84 @@ const icona = (k: string) => ICONE[k] ?? ICONE.incluso;
   form.addEventListener('input', update);
   form.addEventListener('change', update);
   form.addEventListener('submit', (e) => e.preventDefault());
+  out.send.addEventListener('click', (e) => { if (out.send.classList.contains('off')) e.preventDefault(); });
+
+  // ---------- Calendario: stagioni e prezzi, giorni non disponibili, scelta delle date ----------
+  // Un periodo occupato va dal ritiro alla riconsegna (compresi); attorno restano D.stacco giorni liberi per la preparazione.
+  // Esempio con 2 giorni: occupato 10–14 → non disponibili 8–16, il noleggio dopo può partire dal 17.
+  const calEl = document.getElementById('cal-months')!;
+  const hintEl = document.getElementById('cal-hint')!;
+  const btnPrev = document.querySelector<HTMLButtonElement>('.cal-prev')!;
+  const btnNext = document.querySelector<HTMLButtonElement>('.cal-next')!;
+  const loc = D.lang === 'it' ? 'it-IT' : 'en-GB';
+  const fmtMese = new Intl.DateTimeFormat(loc, { month: 'long', year: 'numeric', timeZone: 'UTC' });
+  const fmtGiorno = new Intl.DateTimeFormat(loc, { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
+  const fmtWd = new Intl.DateTimeFormat(loc, { weekday: 'short', timeZone: 'UTC' });
+  const settimana = Array.from({ length: 7 }, (_, i) => fmtWd.format(new Date(Date.UTC(2024, 0, 1 + i)))); // 1/1/2024 era lunedì
+  const meseDopo = (ym: string, n: number) => {
+    const [y, m] = ym.split('-').map(Number);
+    return new Date(Date.UTC(y, m - 1 + n, 1)).toISOString().slice(0, 7);
+  };
+  const meseOggi = today.slice(0, 7);
+  const meseMax = meseDopo(meseOggi, 12);
+  // Primo mese mostrato: quello del ritiro già scelto; altrimenti questo mese, o il prossimo se ne restano pochi giorni
+  let vista = inA.value && inA.value >= today ? inA.value.slice(0, 7) : addDay(today, 10).slice(0, 7);
+
+  function render() {
+    const a = inA.value, b = inB.value > a ? inB.value : '';
+    calEl.innerHTML = [vista, meseDopo(vista, 1)].map((ym) => mese(ym, a, b)).join('');
+    btnPrev.disabled = vista <= meseOggi;
+    btnNext.disabled = vista >= meseMax;
+    hintEl.textContent = a && !b ? D.txt.cal_hint_end : D.txt.cal_hint;
+  }
+  function mese(ym: string, a: string, b: string) {
+    const [y, m] = ym.split('-').map(Number);
+    const primo = new Date(Date.UTC(y, m - 1, 1));
+    const giorni = new Date(Date.UTC(y, m, 0)).getUTCDate();
+    let h = `<div class="cal-month"><p class="cal-mname">${fmtMese.format(primo)}</p><div class="cal-grid">`;
+    h += settimana.map((w) => `<span class="cal-wd">${w}</span>`).join('') + '<span></span>'.repeat((primo.getUTCDay() + 6) % 7);
+    for (let g = 1; g <= giorni; g++) {
+      const iso = `${ym}-${String(g).padStart(2, '0')}`;
+      const s = seasonOf(iso);
+      const passato = iso < today;
+      const occ = !passato && nonDisp.has(iso);
+      const cls = ['cal-day', `s-${s}`];
+      if (passato) cls.push('past');
+      if (occ) cls.push('busy');
+      if (iso === today) cls.push('today');
+      if (iso === a || iso === b) cls.push('sel');
+      if (a && b && iso > a && iso < b) cls.push('in');
+      const prezzo = `€${D.prezzoGiorno[s]}`;
+      const etichetta = fmtGiorno.format(new Date(iso + 'T12:00:00Z')) + (occ ? ` · ${D.txt.cal_unavailable}` : passato ? '' : ` · ${prezzo}`);
+      h += `<button type="button" class="${cls.join(' ')}" data-d="${iso}"${passato || occ ? ' disabled' : ''} aria-label="${etichetta}"${iso === a || iso === b ? ' aria-pressed="true"' : ''}><b>${g}</b>${passato || occ ? '' : `<small>${prezzo}</small>`}</button>`;
+    }
+    return h + '</div></div>';
+  }
+  // Primo tocco = ritiro, secondo tocco (un giorno dopo) = riconsegna; un nuovo tocco ricomincia
+  calEl.addEventListener('click', (e) => {
+    const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-d]');
+    if (!btn || btn.disabled) return;
+    const d = btn.dataset.d!;
+    if (!inA.value || inB.value || d <= inA.value) {
+      inA.value = d;
+      inB.value = '';
+      inB.min = addDay(d);
+    } else inB.value = d;
+    update();
+    render();
+  });
+  btnPrev.addEventListener('click', () => { vista = meseDopo(vista, -1); render(); });
+  btnNext.addEventListener('click', () => { vista = meseDopo(vista, 1); render(); });
+  // Date scritte a mano nei campi: il calendario si aggiorna e mostra il mese del ritiro
+  form.addEventListener('change', (e) => {
+    if (e.target === inA && inA.value) {
+      const visibili = calEl.querySelectorAll('.cal-month')[1]?.getBoundingClientRect().width ? 2 : 1;
+      const ym = inA.value.slice(0, 7);
+      if (ym < vista || ym > meseDopo(vista, visibili - 1)) vista = ym < meseOggi ? meseOggi : ym > meseMax ? meseMax : ym;
+    }
+    render();
+  });
+  render();
   update();
 </script>
 
@@ -714,9 +829,49 @@ const icona = (k: string) => ICONE[k] ?? ICONE.incluso;
   .calc-error { color: var(--terra); font-weight: 600; }
   .calc-send { width: 100%; justify-content: center; margin-top: 12px; }
   .calc-hint { font-size: 0.82rem; color: var(--muted); margin-bottom: 0; }
-  .avail { margin-top: 14px; }
-  .avail summary { cursor: pointer; font-weight: 700; color: var(--green); }
-  .calendar { width: 100%; height: 460px; border: 0; border-radius: 14px; background: var(--sand); margin-top: 10px; }
+  .calc-send.off { opacity: 0.45; filter: grayscale(0.5); cursor: not-allowed; }
+
+  /* Calendario delle date: 1 mese se lo spazio è stretto (telefono), 2 mesi affiancati da 520 px in su */
+  .cal { container-type: inline-size; background: var(--white); border: 1.5px solid var(--line); border-radius: 14px; padding: 12px 12px 10px; scroll-margin-top: 90px; }
+  .cal-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 8px; }
+  .cal-title { display: block; font-weight: 800; color: var(--green); font-size: 1rem; }
+  .cal-hint { margin: 2px 0 0; font-size: 0.84rem; color: var(--muted); font-weight: 400; }
+  .cal-nav { display: flex; gap: 6px; flex: none; }
+  .cal-nav button { width: 36px; height: 36px; border-radius: 50%; border: 1.5px solid var(--line); background: var(--white); color: var(--green); font-size: 1.4rem; line-height: 1; cursor: pointer; display: grid; place-items: center; padding: 0 0 3px; }
+  .cal-nav button:hover:not(:disabled) { border-color: var(--teal); }
+  .cal-nav button:disabled { opacity: 0.3; cursor: default; }
+  .cal-months { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .cal-months :global(.cal-month + .cal-month) { display: none; }
+  @container (min-width: 520px) {
+    .cal-months { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .cal-months :global(.cal-month + .cal-month) { display: block; }
+  }
+  .cal-months :global(.cal-mname) { margin: 0 0 6px; text-align: center; font-weight: 800; color: var(--green); font-size: 0.92rem; text-transform: capitalize; }
+  .cal-months :global(.cal-grid) { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; }
+  .cal-months :global(.cal-wd) { text-align: center; font-size: 0.68rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.02em; padding-bottom: 2px; }
+  .cal-months :global(.cal-day) { min-height: 42px; border: 0; border-radius: 8px; padding: 3px 0; margin: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; font: inherit; color: var(--ink); line-height: 1.05; cursor: pointer; transition: background 0.12s ease; }
+  .cal-months :global(.cal-day b) { font-size: 0.9rem; font-weight: 700; }
+  .cal-months :global(.cal-day small) { font-size: 0.62rem; color: var(--muted); white-space: nowrap; }
+  .cal-months :global(.cal-day.s-B) { background: var(--teal-soft); }
+  .cal-months :global(.cal-day.s-M) { background: var(--yellow-soft); }
+  .cal-months :global(.cal-day.s-A) { background: var(--orange-soft); }
+  .cal-months :global(.cal-day:hover:not(:disabled)) { box-shadow: inset 0 0 0 2px var(--teal); }
+  .cal-months :global(.cal-day.today) { box-shadow: inset 0 0 0 2px var(--orange); }
+  .cal-months :global(.cal-day.past) { background: transparent; color: #b9c3c0; cursor: default; }
+  .cal-months :global(.cal-day.busy) { background: repeating-linear-gradient(135deg, #f1f2ec 0 4px, #e3e6dd 4px 8px); color: #a3aeab; cursor: not-allowed; }
+  .cal-months :global(.cal-day.busy b) { text-decoration: line-through; font-weight: 600; }
+  .cal-months :global(.cal-day.in) { background: var(--teal); color: #fff; }
+  .cal-months :global(.cal-day.sel) { background: var(--green); color: #fff; }
+  .cal-months :global(.cal-day.in small), .cal-months :global(.cal-day.sel small) { color: #d6ebe6; }
+  .cal-months :global(.cal-day.in.busy) { background: repeating-linear-gradient(135deg, #fde3d6 0 4px, #f8c9b2 4px 8px); color: var(--orange); } /* date scelte che toccano giorni non disponibili */
+  .cal-legend { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 0.8rem; color: var(--muted); }
+  .cal-legend li { display: flex; align-items: center; gap: 5px; }
+  .cal-legend .lg-title { font-weight: 700; color: var(--green); }
+  .cal-legend .dot { width: 12px; height: 12px; border-radius: 3px; flex: none; }
+  .cal-legend .dot.s-B { background: var(--teal-soft); box-shadow: inset 0 0 0 1.5px var(--teal); }
+  .cal-legend .dot.s-M { background: var(--yellow-soft); box-shadow: inset 0 0 0 1.5px var(--yellow); }
+  .cal-legend .dot.s-A { background: var(--orange-soft); box-shadow: inset 0 0 0 1.5px var(--orange); }
+  .cal-legend .dot.busy { background: repeating-linear-gradient(135deg, #f1f2ec 0 3px, #d5dad0 3px 6px); }
 
   /* Galleria */
   .gallery-section { background: var(--white); }

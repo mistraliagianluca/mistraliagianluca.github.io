@@ -3,7 +3,7 @@
 > ⚙️ **Non modificare questo file a mano.** Lo rigenera il workflow *Documentazione* a ogni push, leggendo i file veri del progetto.
 > Se qualcosa qui è sbagliato, è sbagliato il file da cui viene: correggi quello.
 
-Ultimo aggiornamento: 2026-11-29 14:56 UTC
+Ultimo aggiornamento: 2026-11-29 15:23 UTC
 
 ## Workflow di GitHub Actions
 
@@ -12,7 +12,7 @@ Ultimo aggiornamento: 2026-11-29 14:56 UTC
 | **Pubblica sito** | `deploy.yml` | a ogni push su `main` (tranne i file esclusi)<br>ogni giorno alle 3:17 (`17 2 * * *` UTC)<br>a mano: Actions → Run workflow | — | no |
 | **Documentazione** | `documentazione.yml` | a ogni push su `main`<br>ogni giorno alle 4:41 (`41 3 * * *` UTC)<br>a mano: Actions → Run workflow | — | sì |
 | **Post settimanale** | `post-settimanale.yml` | a mano: Actions → Run workflow | `ANTHROPIC_API_KEY`, `GEMINI_API_KEY`, `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` | sì |
-| **Bot Telegram** | `telegram.yml` | ogni giorno ai minuti 7, 22, 37, 52, dalle 7 alle 22:59 (`7,22,37,52 6-21 * * *` UTC)<br>a mano (Actions → Run workflow) o dalla sveglia esterna | `ANTHROPIC_API_KEY`, `GEMINI_API_KEY`, `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` | sì |
+| **Bot Telegram** | `telegram.yml` | ogni giorno ai minuti 7, 22, 37, 52, dalle 7 alle 22:59 (`7,22,37,52 6-21 * * *` UTC)<br>a mano (Actions → Run workflow) o dalla sveglia esterna | `ANTHROPIC_API_KEY`, `GEMINI_API_KEY`, `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`, `CALENDARIO_ICS` | sì |
 
 Gli orari "ora italiana" sono quelli invernali; con l'ora legale tutto parte un'ora più tardi. GitHub può ritardare o saltare i giri programmati: vedi [Sveglia del bot](04-automazione.md#la-sveglia-del-bot).
 
@@ -23,6 +23,7 @@ Si impostano in GitHub → Settings → Secrets and variables → Actions. Detta
 | Nome | Tipo |
 | --- | --- |
 | `ANTHROPIC_API_KEY` | Secret (riservato) |
+| `CALENDARIO_ICS` | Secret (riservato) |
 | `GEMINI_API_KEY` | Secret (riservato) |
 | `TELEGRAM_BOT_TOKEN` | Secret (riservato) |
 | `TELEGRAM_CHAT_ID` | Secret (riservato) |
@@ -109,6 +110,7 @@ Si impostano in GitHub → Settings → Secrets and variables → Actions. Detta
 │   ├── riferimento/
 │   │   ├── kentucky-1.jpg
 │   │   └── kentucky-2.jpg
+│   ├── calendario.mjs
 │   ├── config.json
 │   ├── documentazione.mjs
 │   ├── foto-galleria.mjs
@@ -164,6 +166,7 @@ Si impostano in GitHub → Settings → Secrets and variables → Actions. Detta
 │   │   ├── faq.json
 │   │   ├── foto.json
 │   │   ├── info.json
+│   │   ├── occupato.json
 │   │   ├── prezzi.json
 │   │   └── promo.md
 │   ├── i18n/

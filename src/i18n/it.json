@@ -164,5 +164,13 @@
   "promo_read": "Leggi l'idea di viaggio →",
   "post_expired_offer": "Questa offerta è terminata il {d}.",
   "journal_filter_label": "Mostra",
-  "journal_empty": "Al momento non ce ne sono."
+  "journal_empty": "Al momento non ce ne sono.",
+  "cal_title": "Scegli le date",
+  "cal_hint": "Tocca il giorno di ritiro, poi quello di riconsegna.",
+  "cal_hint_end": "Ora tocca il giorno di riconsegna.",
+  "cal_unavailable": "Non disponibile",
+  "cal_prev": "Mese precedente",
+  "cal_next": "Mese successivo",
+  "cal_legend": "Prezzo al giorno",
+  "calc_err_busy": "Alcune date scelte non sono disponibili: scegline altre nel calendario."
 }

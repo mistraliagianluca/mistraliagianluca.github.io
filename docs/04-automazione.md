@@ -174,9 +174,10 @@ flowchart TD
     D -->|"altro testo"| X
     F & G & H & I & R & SV --> OR["Lavori a orario:<br>chiude il sondaggio se è ora,<br>sondaggio del lunedì,<br>radar eventi"]
     OR --> T["Allinea le versioni inglesi<br>degli articoli (traduzioni.mjs)"]
-    T --> J["Promemoria se la bozza<br>aspetta da 48 ore"]
+    T --> CAL["Date occupate dai calendari iCal<br>(calendario.mjs)"]
+    CAL --> J["Promemoria se la bozza<br>aspetta da 48 ore"]
     J --> K["Commit di stato,<br>bozze e articoli"]
-    K --> L{"Articolo, traduzione<br>o offerta da pubblicare?"}
+    K --> L{"Articolo, traduzione, offerta<br>o date occupate da pubblicare?"}
     L -->|Sì| M["Avvia Pubblica sito"]
 ```
 
@@ -251,6 +252,31 @@ Per questo la bozza del lunedì la prepara il bot e non un workflow separato: un
 
 Il timer di GitHub resta attivo come riserva: se partono entrambi, il gruppo di concurrency e il checkout di `main` evitano messaggi letti due volte, e il controllo settimanale (`settimanale` in `stato.json`) evita bozze doppie.
 
+<a id="date-occupate-dai-calendari"></a>
+## Date occupate dai calendari
+
+A ogni giro, dopo le traduzioni, `automazione/calendario.mjs`:
+
+1. legge il GitHub Secret **`CALENDARIO_ICS`**: un link iCal per riga (indirizzo segreto del Google Calendar "Mistralia – occupato", più eventuali link di Yescapa e Indie Campers). Secret vuoto o assente = non fa niente;
+2. scarica ogni calendario (20 secondi al massimo ciascuno) e legge gli eventi: ogni evento non cancellato occupa i giorni **dal ritiro alla riconsegna, compresi** (per gli eventi "tutto il giorno" la fine iCal è il giorno dopo l'ultimo; per quelli con l'ora conta la data italiana). Titoli, note e partecipanti **non** vengono letti;
+3. unisce i periodi che si toccano, tiene quelli da 14 giorni fa a 24 mesi avanti e, **solo se sono cambiati**, riscrive `src/data/occupato.json` e segna il sito da ripubblicare (`.da-pubblicare`). Il workflow *Bot Telegram* fa il commit di quel file insieme allo stato.
+
+I giorni di stacco tra un noleggio e l'altro **non** sono in questo file: li aggiunge il sito (`prezzi.json` → `giorniStacco`), così si cambiano dal pannello senza aspettare il bot. Vedi [Il sito → Calendario](03-sito.md#calendario).
+
+**Errori.** Se anche un solo calendario non si legge, il file **non** viene toccato (meglio date vecchie che date mancanti) e in `stato.json` compare `calendario.erroreDal`. Se l'errore dura più di un'ora il bot scrive una volta nel gruppo quale calendario non legge (*"⚠️ Calendario delle date occupate: non riesco a leggere Yescapa…"*); quando torna a posto scrive *"✅ Calendario … di nuovo leggibile"* e toglie la voce dallo stato.
+
+**Riservatezza.** I link sono segreti (chi li ha legge le prenotazioni) e il repository è pubblico, quindi anche i log di Actions lo sono: il programma non scrive mai i link, né nei log né su Telegram; i calendari sono nominati solo come *Google Calendar*, *Yescapa*, *Indie Campers* o *calendario N*.
+
+**Costi:** nessuno (solo download di pochi kB a ogni giro, nessuna chiamata a Claude o Gemini).
+
+**Prova senza scaricare niente:** con `PROVA=1` le righe di `CALENDARIO_ICS` possono essere file `.ics` locali (i link vengono ignorati):
+
+```bash
+PROVA=1 TELEGRAM_CHAT_ID=1 CALENDARIO_ICS=/percorso/prova.ics node -e "import('./automazione/calendario.mjs').then((m) => m.aggiornaCalendario({}))"
+cat src/data/occupato.json
+git restore src/data/occupato.json && rm -f automazione/.da-pubblicare   # rimetti com'era prima del commit
+```
+
 ## Lo stato del bot (`stato.json`)
 
 ```jsonc
@@ -276,7 +302,8 @@ Il timer di GitHub resta attivo come riserva: se partono entrambi, il gruppo di 
   },
   "radar": { "ultimo": "2026-11-24" },   // ultimo giorno in cui il radar è partito
   "spunti": [ { "codice": "…", "evento": "…", "luogo": "…", "inizio": "…", "offerta": { … }, "messageId": 60, "esito": "bozza | offerta | no | null" } ],
-  "offerta": { "codice": "…", "messageId": 61, "proposta": { … } }   // proposta di offerta in attesa di conferma
+  "offerta": { "codice": "…", "messageId": 61, "proposta": { … } },  // proposta di offerta in attesa di conferma
+  "calendario": { "erroreDal": "2026-11-29T15:00:00Z", "avvisato": true }   // solo mentre un calendario iCal non si legge
 }
 ```
 

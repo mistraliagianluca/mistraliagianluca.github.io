@@ -13,6 +13,18 @@
 
 ---
 
+## 2026-11-29 · Calendario delle date nel calcolatore, letto dai calendari iCal, con giorni di stacco
+- Cosa:
+  - via il Google Calendar incorporato (viola, "busy", non personalizzabile): nuovo **calendario del sito** in cima al calcolatore, sempre aperto, 1 mese su telefono e 2 su computer, nei colori del sito, con stagione e **prezzo al giorno** di ogni giorno, giorni non disponibili barrati, oggi in arancio; si scelgono le date toccando ritiro e riconsegna, che compilano il calcolatore (`Home.astro`, testi `cal_*` e `calc_err_busy` in `src/i18n/`);
+  - nel calcolatore, se le date toccano giorni non disponibili: avviso e pulsante WhatsApp spento;
+  - nuovo `automazione/calendario.mjs`, chiamato dal bot a ogni giro: scarica i calendari iCal del nuovo secret **`CALENDARIO_ICS`** (uno per riga: Google Calendar "Mistralia – occupato", Yescapa, Indie Campers) e salva solo i periodi occupati in `src/data/occupato.json`; se cambiano, il sito si ripubblica. Se un calendario non si legge non tocca le date e dopo un'ora avvisa nel gruppo. I link non finiscono mai nei log;
+  - workflow *Bot Telegram*: passa `CALENDARIO_ICS` e fa il commit di `src/data/occupato.json`;
+  - **giorni di stacco** tra un noleggio e l'altro: nuovo campo nel pannello → *Prezzi e stagioni* (`prezzi.json` → `giorniStacco`, vuoto = 2), applicati dal sito prima e dopo ogni periodo occupato; letti in `src/lib/site.ts` (`occupato`, `giorniStacco`);
+  - la voce *Disponibilità* del menu c'è sempre (`Base.astro`); tolto dal pannello il campo *Link "incorpora" del Google Calendar* (`calendarioEmbedUrl` non è più usato).
+- Perché: richiesta di Gianluca del 29/11 (calendario di Google brutto e poco chiaro; 2 giorni liberi tra i noleggi; prenotazioni delle piattaforme visibili senza segnarle a mano).
+- Costi: nessuno.
+- Da fare per chi usa il sistema: secret `CALENDARIO_ICS` già creato con l'indirizzo segreto iCal di Google; aggiungere sotto, una per riga, i link iCal di Yescapa e Indie Campers. Le prenotazioni dirette si segnano su Google Calendar dal giorno di ritiro al giorno di riconsegna. Facoltativo: il calendario Google può tornare privato. Vedi [Il sito → Calendario](03-sito.md#calendario).
+
 ## 2026-11-28 · Logo come nella foto di apertura, sempre in basso a destra; bollino al 18%; immagini dei 4 articoli rifatte
 - Cosa:
   - `grafica.mjs`: il logo non ha più il vetro: è il logo completo con un **alone chiaro sfumato** e un'ombra morbida, come nella foto di apertura del sito, **sempre in basso a destra** (in basso a sinistra solo se coprirebbe il muso o troppo camper); bollino a stella di **misura fissa al 18%** della larghezza, senza più rimpicciolirsi: se non c'è spazio libero può coprire un po' il camper, mai il muso;

@@ -116,7 +116,7 @@ Per leggere i prompt che arriverebbero a Claude aggiungi `PROVA_PROMPT=/tmp/prom
 ⚠️ I test **modificano davvero** `automazione/stato.json`, `automazione/bozze/`, con Pubblica `src/content/diario/` e con la conferma dell'offerta `src/data/promo.md`. Alla fine rimetti tutto com'era **prima** di fare commit:
 
 ```bash
-git restore automazione/stato.json src/content/diario public/assets/diario src/data/promo.md
+git restore automazione/stato.json src/content/diario public/assets/diario src/data/promo.md src/data/occupato.json
 git clean -fd automazione/bozze src/content/diario public/assets/diario
 ```
 

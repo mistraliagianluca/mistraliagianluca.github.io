@@ -164,5 +164,13 @@
   "promo_read": "Read the trip idea →",
   "post_expired_offer": "This offer ended on {d}.",
   "journal_filter_label": "Show",
-  "journal_empty": "None right now."
+  "journal_empty": "None right now.",
+  "cal_title": "Pick your dates",
+  "cal_hint": "Tap your pick-up day, then your drop-off day.",
+  "cal_hint_end": "Now tap your drop-off day.",
+  "cal_unavailable": "Not available",
+  "cal_prev": "Previous month",
+  "cal_next": "Next month",
+  "cal_legend": "Price per day",
+  "calc_err_busy": "Some of the chosen dates are not available: please pick others in the calendar."
 }

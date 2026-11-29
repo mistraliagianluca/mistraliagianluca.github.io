@@ -135,6 +135,14 @@ singletons:
           - { name: dal, label: Ritiri dal, widget: datetime, type: date, picker_utc: true }
           - { name: al, label: Ritiri al, widget: datetime, type: date, picker_utc: true }
           - { name: giorni, label: Giorni minimi, widget: number, value_type: int, min: 1 }
+      - name: giorniStacco
+        label: Giorni liberi tra un noleggio e l'altro
+        hint: "Giorni lasciati liberi prima e dopo ogni noleggio segnato sul calendario (preparazione e pulizia). Esempio con 2: occupato dal 10 al 14, il noleggio dopo può partire dal 17. Vuoto = 2."
+        widget: number
+        value_type: int
+        min: 0
+        max: 14
+        required: false
       - name: kmInclusiGiorno
         label: Km inclusi al giorno
         hint: "Vuoto = il sito mostra solo il prezzo del km extra."
@@ -336,11 +344,6 @@ singletons:
           - { name: indirizzo, label: "Indirizzo (quello per i clienti, non la sede legale)", widget: string }
           - { name: mappaUrl, label: Link Google Maps, widget: string }
           - { name: orari, label: Orari, widget: string }
-      - name: calendarioEmbedUrl
-        label: Link "incorpora" del Google Calendar delle date occupate
-        hint: "Vuoto = niente calendario sul sito: si chiede la disponibilità su WhatsApp."
-        widget: string
-        required: false
       - { name: ragioneSociale, label: Ragione sociale (piè di pagina), widget: string }
       - { name: sedeLegale, label: Sede legale (solo piè di pagina), widget: string }
       - { name: piva, label: Partita IVA, widget: string }

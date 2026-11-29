@@ -1,6 +1,7 @@
 # Legge i pulsanti, le risposte e i voti nel gruppo Telegram e fa i lavori a orario (sondaggio del lunedì, radar eventi).
 # Lo sveglia cron-job.org ogni minuto; il cron qui sotto è solo una riserva.
-# Se è cambiato qualcosa del sito (articolo pubblicato, traduzione, offerta attivata dal radar) ripubblica il sito.
+# Legge anche i calendari delle date occupate (secret CALENDARIO_ICS) e salva le date in src/data/occupato.json.
+# Se è cambiato qualcosa del sito (articolo pubblicato, traduzione, offerta attivata dal radar, date occupate) ripubblica il sito.
 name: Bot Telegram
 
 on:
@@ -34,14 +35,15 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           ANTHROPIC_MODEL: ${{ vars.ANTHROPIC_MODEL }}
           GEMINI_IMAGE_MODEL: ${{ vars.GEMINI_IMAGE_MODEL }}
+          CALENDARIO_ICS: ${{ secrets.CALENDARIO_ICS }}
       - name: Salva modifiche
         if: always()
         run: |
           git config user.name "Mistralia bot"
           git config user.email "bot@mistralia.co"
-          git add automazione src/content/diario public/assets/diario src/data/promo.md
+          git add automazione src/content/diario public/assets/diario src/data/promo.md src/data/occupato.json
           git diff --cached --quiet || git commit -m "Bot Telegram: aggiornamento" && git pull --rebase --autostash && git push
-      - name: Ripubblica il sito se è cambiato qualcosa (articolo, traduzione, offerta)
+      - name: Ripubblica il sito se è cambiato qualcosa (articolo, traduzione, offerta, date occupate)
         run: if [ -f automazione/.da-pubblicare ]; then gh workflow run deploy.yml --ref main; fi
         env:
           GH_TOKEN: ${{ github.token }}
