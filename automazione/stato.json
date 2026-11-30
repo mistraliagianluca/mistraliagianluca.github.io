@@ -165,48 +165,11 @@
   ],
   "spesa": {
     "mese": "2026-11",
-    "dollari": 10.494708000000005
+    "dollari": 11.188100000000004
   },
   "settimanale": "2026-11-30",
   "traduzioniFallite": {},
-  "sondaggio": {
-    "pollId": "5794185880470030555",
-    "messageId": 128,
-    "opzioni": [
-      {
-        "etichetta": "🔥 'Ndocciata di Agnone, 12 e 24 dicembre: la sfilata di torce in Molise",
-        "titolo": "'Ndocciata di Agnone: il Natale di fuoco dell'Alto Molise",
-        "luogo": "Agnone (Isernia, Molise)",
-        "date": "Sabato 12 dicembre 2026 (ore 18, Grande 'Ndocciata) e giovedì 24 dicembre 2026 (ore 18, 'Ndocciata della Tradizione). Sabato 5 dicembre c'è anche la Festa dei Fuochi Rituali.",
-        "dettagli": "Centinaia di portatori sfilano per il corso con grandi torce di abete, e la sera si chiude con il falò della fratellanza. Si può aggiungere un giro tra i borghi dell'Alto Molise e Campobasso, per 4–5 giorni. Da Bari servono circa 3 ore. Essendo in quota, conviene controllare meteo e strade e rinviare se sono previsti neve o ghiaccio.",
-        "fonte": "https://www.isnews.it/2026/10/31/riti-e-tradizioni-ad-agnone-di-accende-il-dicembre-del-fuoco/"
-      },
-      {
-        "etichetta": "⛴️ Albania in traghetto da Bari: Durazzo, Kruja, Berat e Gjirokastra, 8–10 giorni",
-        "titolo": "Albania in camper: viaggio di 8–10 giorni con il traghetto da Bari",
-        "luogo": "Albania (Durazzo, Tirana, Berat, Gjirokastra)",
-        "date": "",
-        "dettagli": "Il traghetto Bari–Durazzo parte tutto l'anno e accetta i camper. La traversata dura circa 8–10 ore, e in inverno le corse sono 1–2 al giorno. Da Durazzo si può fare un giro di 8–10 giorni su strade asfaltate tra Kruja, Tirana, Berat (UNESCO) e Gjirokastra (UNESCO), con cucina locale e bazar. Prima di prenotare conviene verificare gli orari invernali sui siti delle compagnie.",
-        "fonte": ""
-      },
-      {
-        "etichetta": "🏰 Monte Sant'Angelo, borgo UNESCO sul Gargano: weekend lungo d'inverno",
-        "titolo": "Monte Sant'Angelo e il Gargano fuori stagione",
-        "luogo": "Monte Sant'Angelo (Foggia, Puglia), Gargano",
-        "date": "",
-        "dettagli": "Il Santuario di San Michele Arcangelo è patrimonio UNESCO. Il borgo ha il quartiere Junno con i vicoli bianchi, il Castello e la Tomba di Rotari. Si può proseguire verso i centri storici di Vieste e Peschici, in un weekend lungo senza folla. Da Bari servono circa 2 ore.",
-        "fonte": ""
-      }
-    ],
-    "creato": "2026-11-30T08:01:45.829Z",
-    "votanti": 1,
-    "conteggi": [
-      0,
-      0,
-      1
-    ],
-    "membri": 3
-  },
+  "sondaggio": null,
   "radar": {
     "ultimo": "2026-11-27"
   },
