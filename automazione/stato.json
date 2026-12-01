@@ -164,14 +164,14 @@
     }
   ],
   "spesa": {
-    "mese": "2026-11",
-    "dollari": 11.188100000000004
+    "mese": "2026-12",
+    "dollari": 0.29726400000000003
   },
   "settimanale": "2026-11-30",
   "traduzioniFallite": {},
   "sondaggio": null,
   "radar": {
-    "ultimo": "2026-11-27"
+    "ultimo": "2026-12-01"
   },
   "spunti": [
     {
@@ -271,6 +271,60 @@
       "messageId": 96,
       "data": "2026-11-27",
       "esito": "bozza"
+    },
+    {
+      "codice": "2476be5d60",
+      "evento": "'Ndocciata della Tradizione di Agnone (Vigilia di Natale)",
+      "tipo": "altro",
+      "luogo": "Agnone (Isernia), Molise",
+      "date": "giovedì 24 dicembre 2026, ore 18",
+      "inizio": "2026-12-24",
+      "fine": "2026-12-24",
+      "distanza": "circa 3 ore di guida da Bari",
+      "perche": "Centinaia di portatori sfilano per il corso con grandi torce di abete accese, un rito del fuoco che accompagna il Natale in Alto Molise. L'ingresso è libero. Il Comune organizza anche un cartellone di dicembre con musica e teatro.",
+      "fonte": "https://www.pressmoliselazio.it/2026/11/01/svelate-le-date-della-ndocciata-e-della-festa-dei-fuochi-rituali-2026-di-agnone/",
+      "offerta": {
+        "motivo": "Il 24 dicembre 2026 è in bassa stagione (3 nov 2026 – 24 mar 2027), quindi uno sconto può portare nuovi noleggi.",
+        "sconto": 10,
+        "noleggi_dal": "2026-12-21",
+        "noleggi_al": "2026-12-24",
+        "mostra_dal": "2026-12-01",
+        "mostra_al": "2026-12-20",
+        "nome": "Ndocciata Agnone",
+        "titolo_it": "Alla 'Ndocciata di Agnone: −10% sul Kentucky",
+        "titolo_en": "Agnone 'Ndocciata: 10% off the Kentucky"
+      },
+      "testo": "✨ Spunto 1/2\n«'Ndocciata della Tradizione di Agnone (Vigilia di Natale)» · Agnone (Isernia), Molise\n🗓 giovedì 24 dicembre 2026, ore 18 · 🚐 circa 3 ore di guida da Bari\nCentinaia di portatori sfilano per il corso con grandi torce di abete accese, un rito del fuoco che accompagna il Natale in Alto Molise. L'ingresso è libero. Il Comune organizza anche un cartellone di dicembre con musica e teatro.\n🔗 https://www.pressmoliselazio.it/2026/11/01/svelate-le-date-della-ndocciata-e-della-festa-dei-fuochi-rituali-2026-di-agnone/\n🏷 Idea offerta: −10% sui noleggi dal 21 dicembre al 24 dicembre\n\nFacciamo un post?",
+      "messageId": 134,
+      "data": "2026-12-01",
+      "esito": null
+    },
+    {
+      "codice": "4c5dec0b70",
+      "evento": "Carnevale di Tricarico – Antico rito di Sant'Antonio Abate",
+      "tipo": "festival",
+      "luogo": "Tricarico (Matera), Basilicata",
+      "date": "16–17 gennaio 2027",
+      "inizio": "2027-01-16",
+      "fine": "2027-01-17",
+      "distanza": "circa 1 ora e 30 di guida da Bari",
+      "perche": "Il 16 gennaio si accende il fuoco sacro. Il 17 le maschere di vacche e tori attraversano il centro storico, con la benedizione della mandria. È uno dei carnevali rituali più antichi d'Italia e si può abbinare a un weekend in Basilicata.",
+      "fonte": "https://www.carnevaleitaliano.it/basilicata/matera/carnevale-di-tricarico",
+      "offerta": {
+        "motivo": "Metà gennaio è in bassa stagione, quando il camper si noleggia meno.",
+        "sconto": 10,
+        "noleggi_dal": "2027-01-14",
+        "noleggi_al": "2027-01-17",
+        "mostra_dal": "2026-12-01",
+        "mostra_al": "2027-01-13",
+        "nome": "Tricarico Sant'Antonio",
+        "titolo_it": "Maschere a Tricarico: −10% sul Kentucky",
+        "titolo_en": "Tricarico masks: 10% off the Kentucky"
+      },
+      "testo": "🎪 Spunto 2/2\n«Carnevale di Tricarico – Antico rito di Sant'Antonio Abate» · Tricarico (Matera), Basilicata\n🗓 16–17 gennaio 2027 · 🚐 circa 1 ora e 30 di guida da Bari\nIl 16 gennaio si accende il fuoco sacro. Il 17 le maschere di vacche e tori attraversano il centro storico, con la benedizione della mandria. È uno dei carnevali rituali più antichi d'Italia e si può abbinare a un weekend in Basilicata.\n🔗 https://www.carnevaleitaliano.it/basilicata/matera/carnevale-di-tricarico\n🏷 Idea offerta: −10% sui noleggi dal 14 gennaio al 17 gennaio\n\nFacciamo un post?",
+      "messageId": 135,
+      "data": "2026-12-01",
+      "esito": null
     }
   ]
 }
