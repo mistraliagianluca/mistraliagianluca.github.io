@@ -165,13 +165,13 @@
   ],
   "spesa": {
     "mese": "2026-12",
-    "dollari": 0.29726400000000003
+    "dollari": 0.602908
   },
   "settimanale": "2026-11-30",
   "traduzioniFallite": {},
   "sondaggio": null,
   "radar": {
-    "ultimo": "2026-12-01"
+    "ultimo": "2026-12-04"
   },
   "spunti": [
     {
@@ -325,6 +325,87 @@
       "messageId": 135,
       "data": "2026-12-01",
       "esito": "no"
+    },
+    {
+      "codice": "631968d52f",
+      "evento": "Concertone di Capodanno in Piazza del Plebiscito con Marco Mengoni, Angelina Mango e Sayf",
+      "tipo": "concerto",
+      "luogo": "Napoli, Campania",
+      "date": "31 dicembre 2026",
+      "inizio": "2026-12-31",
+      "fine": "2026-12-31",
+      "distanza": "circa 3 ore di guida da Bari",
+      "perche": "Il Comune ha annunciato i primi nomi del concertone di Capodanno, presentato da Peppe Iodice. Chi arriva qualche giorno prima può abbinare anche la mostra «Napoli tra i Borbone e la Belle Époque» a Capodimonte, aperta fino al 28 febbraio 2027.",
+      "fonte": "https://grandenapoli.it/napoli-big-concertone-capodanno-marco-mengoni-angelina-mango-sayf/",
+      "offerta": {
+        "motivo": "Il Capodanno cade in bassa stagione ed è un grande evento che richiama molti visitatori da fuori.",
+        "sconto": 10,
+        "noleggi_dal": "2026-12-29",
+        "noleggi_al": "2026-12-31",
+        "mostra_dal": "2026-12-04",
+        "mostra_al": "2026-12-28",
+        "nome": "Capodanno Napoli",
+        "titolo_it": "Capodanno a Napoli: −10% sul Kentucky",
+        "titolo_en": "New Year in Naples: 10% off the Kentucky"
+      },
+      "testo": "🎵 Spunto 1/3\n«Concertone di Capodanno in Piazza del Plebiscito con Marco Mengoni, Angelina Mango e Sayf» · Napoli, Campania\n🗓 31 dicembre 2026 · 🚐 circa 3 ore di guida da Bari\nIl Comune ha annunciato i primi nomi del concertone di Capodanno, presentato da Peppe Iodice. Chi arriva qualche giorno prima può abbinare anche la mostra «Napoli tra i Borbone e la Belle Époque» a Capodimonte, aperta fino al 28 febbraio 2027.\n🔗 https://grandenapoli.it/napoli-big-concertone-capodanno-marco-mengoni-angelina-mango-sayf/\n🏷 Idea offerta: −10% sui noleggi dal 29 dicembre al 31 dicembre\n\nFacciamo un post?",
+      "messageId": 137,
+      "data": "2026-12-04",
+      "esito": null
+    },
+    {
+      "codice": "055058caf1",
+      "evento": "La Notte dei Falò di Sant'Antonio Abate a Nusco",
+      "tipo": "sagra",
+      "luogo": "Nusco (Avellino), Irpinia, Campania",
+      "date": "16–18 gennaio 2027",
+      "inizio": "2027-01-16",
+      "fine": "2027-01-18",
+      "distanza": "circa 2 ore e 30 di guida da Bari",
+      "perche": "Al calar della sera i falò si accendono nelle piazze e nei vicoli del borgo irpino, con mercatini e musica folk. È una festa popolare di fuoco e tradizione, adatta a un weekend invernale lontano dalle mete più battute.",
+      "fonte": "https://sagr.it/campania/irpinia/eventi/la-notte-dei-falo",
+      "offerta": {
+        "motivo": "A metà gennaio siamo in bassa stagione, e un'offerta può invogliare a partire per un weekend di festa di paese.",
+        "sconto": 10,
+        "noleggi_dal": "2027-01-13",
+        "noleggi_al": "2027-01-18",
+        "mostra_dal": "2026-12-04",
+        "mostra_al": "2027-01-12",
+        "nome": "Falò Nusco",
+        "titolo_it": "Notte dei falò a Nusco: −10% sul noleggio",
+        "titolo_en": "Nusco bonfire night: 10% off your rental"
+      },
+      "testo": "🍝 Spunto 2/3\n«La Notte dei Falò di Sant'Antonio Abate a Nusco» · Nusco (Avellino), Irpinia, Campania\n🗓 16–18 gennaio 2027 · 🚐 circa 2 ore e 30 di guida da Bari\nAl calar della sera i falò si accendono nelle piazze e nei vicoli del borgo irpino, con mercatini e musica folk. È una festa popolare di fuoco e tradizione, adatta a un weekend invernale lontano dalle mete più battute.\n🔗 https://sagr.it/campania/irpinia/eventi/la-notte-dei-falo\n🏷 Idea offerta: −10% sui noleggi dal 13 gennaio al 18 gennaio\n\nFacciamo un post?",
+      "messageId": 138,
+      "data": "2026-12-04",
+      "esito": null
+    },
+    {
+      "codice": "c3cfef6608",
+      "evento": "47ª Mostra del Presepe a Taranto",
+      "tipo": "arte",
+      "luogo": "Taranto, Puglia",
+      "date": "5 dicembre 2026 – 10 gennaio 2027",
+      "inizio": "2026-12-05",
+      "fine": "2027-01-10",
+      "distanza": "circa 1 ora e 15 di guida da Bari",
+      "perche": "La storica rassegna di arte presepiale riunisce 55 opere da tutta Italia. Resta aperta per tutte le feste, quindi si può scegliere il giorno più comodo per una gita di fine anno in città.",
+      "fonte": "https://www.lagazzettadelmezzogiorno.it/news/gazzetta-weekend/2235728/ecco-cosa-fare-in-puglia-e-basilicata-nel-weekend-dal-4-al-6-dicembre.html",
+      "offerta": {
+        "motivo": "Le festività cadono in bassa stagione, quindi un piccolo sconto può incoraggiare una gita lunga di fine anno.",
+        "sconto": 5,
+        "noleggi_dal": "2026-12-18",
+        "noleggi_al": "2027-01-10",
+        "mostra_dal": "2026-12-04",
+        "mostra_al": "2026-12-17",
+        "nome": "Presepi Taranto",
+        "titolo_it": "Presepi a Taranto: −5% sul noleggio del Kentucky",
+        "titolo_en": "Taranto nativity scenes: 5% off the Kentucky"
+      },
+      "testo": "🎨 Spunto 3/3\n«47ª Mostra del Presepe a Taranto» · Taranto, Puglia\n🗓 5 dicembre 2026 – 10 gennaio 2027 · 🚐 circa 1 ora e 15 di guida da Bari\nLa storica rassegna di arte presepiale riunisce 55 opere da tutta Italia. Resta aperta per tutte le feste, quindi si può scegliere il giorno più comodo per una gita di fine anno in città.\n🔗 https://www.lagazzettadelmezzogiorno.it/news/gazzetta-weekend/2235728/ecco-cosa-fare-in-puglia-e-basilicata-nel-weekend-dal-4-al-6-dicembre.html\n🏷 Idea offerta: −5% sui noleggi dal 18 dicembre al 10 gennaio\n\nFacciamo un post?",
+      "messageId": 139,
+      "data": "2026-12-04",
+      "esito": null
     }
   ]
 }
