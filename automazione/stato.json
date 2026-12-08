@@ -165,13 +165,13 @@
   ],
   "spesa": {
     "mese": "2026-12",
-    "dollari": 0.743704
+    "dollari": 1.040208
   },
   "settimanale": "2026-12-07",
   "traduzioniFallite": {},
   "sondaggio": null,
   "radar": {
-    "ultimo": "2026-12-04"
+    "ultimo": "2026-12-08"
   },
   "spunti": [
     {
@@ -405,6 +405,77 @@
       "testo": "🎨 Spunto 3/3\n«47ª Mostra del Presepe a Taranto» · Taranto, Puglia\n🗓 5 dicembre 2026 – 10 gennaio 2027 · 🚐 circa 1 ora e 15 di guida da Bari\nLa storica rassegna di arte presepiale riunisce 55 opere da tutta Italia. Resta aperta per tutte le feste, quindi si può scegliere il giorno più comodo per una gita di fine anno in città.\n🔗 https://www.lagazzettadelmezzogiorno.it/news/gazzetta-weekend/2235728/ecco-cosa-fare-in-puglia-e-basilicata-nel-weekend-dal-4-al-6-dicembre.html\n🏷 Idea offerta: −5% sui noleggi dal 18 dicembre al 10 gennaio\n\nFacciamo un post?",
       "messageId": 139,
       "data": "2026-12-04",
+      "esito": null
+    },
+    {
+      "codice": "d6dfbf7b20",
+      "evento": "Carnevale di Patrasso 2027: cerimonia di apertura con l'arrivo di Re Carnevale",
+      "tipo": "festival",
+      "luogo": "Patrasso, Grecia",
+      "date": "16–17 gennaio 2027 (apertura; il carnevale prosegue fino al 14 marzo 2027). Le fonti indicano il 16 o il 17 gennaio per la cerimonia, da verificare con il Comune",
+      "inizio": "2027-01-16",
+      "fine": "2027-01-17",
+      "distanza": "traghetto Bari–Patrasso circa 17 ore (Anek Superfast, camper ammessi a bordo)",
+      "perche": "È il carnevale più grande della Grecia, e quest'anno dura quasi due mesi. Si può abbinare al traghetto per un viaggio in Grecia fuori stagione.",
+      "fonte": "https://greekconcierge.com/calendar/patras-towards-the-carnival-2027/",
+      "offerta": {
+        "motivo": "Gennaio è bassa stagione e il viaggio in traghetto richiede più giorni di noleggio.",
+        "sconto": 10,
+        "noleggi_dal": "2027-01-13",
+        "noleggi_al": "2027-01-17",
+        "mostra_dal": "2026-12-08",
+        "mostra_al": "2027-01-12",
+        "nome": "Carnevale Patrasso 2027",
+        "titolo_it": "Carnevale di Patrasso: −10% se ritiri il camper dal 13 al 17 gennaio",
+        "titolo_en": "Patras Carnival: 10% off pickups from 13 to 17 January"
+      },
+      "testo": "🎪 Spunto 1/3\n«Carnevale di Patrasso 2027: cerimonia di apertura con l'arrivo di Re Carnevale» · Patrasso, Grecia\n🗓 16–17 gennaio 2027 (apertura; il carnevale prosegue fino al 14 marzo 2027). Le fonti indicano il 16 o il 17 gennaio per la cerimonia, da verificare con il Comune · 🚐 traghetto Bari–Patrasso circa 17 ore (Anek Superfast, camper ammessi a bordo)\nÈ il carnevale più grande della Grecia, e quest'anno dura quasi due mesi. Si può abbinare al traghetto per un viaggio in Grecia fuori stagione.\n🔗 https://greekconcierge.com/calendar/patras-towards-the-carnival-2027/\n🏷 Idea offerta: −10% sui noleggi dal 13 gennaio al 17 gennaio\n\nFacciamo un post?",
+      "messageId": 142,
+      "data": "2026-12-08",
+      "esito": null
+    },
+    {
+      "codice": "c219a76e0c",
+      "evento": "Il fuoco e la luce. Bronzi dal Museo Nazionale della Cina, al MANN",
+      "tipo": "arte",
+      "luogo": "Napoli, Campania",
+      "date": "dal 9 dicembre 2026 all'8 marzo 2027",
+      "inizio": "2026-12-09",
+      "fine": "2027-03-08",
+      "distanza": "circa 3 ore di guida",
+      "perche": "Una grande mostra di bronzi antichi cinesi al Museo Archeologico Nazionale. Nella stessa visita a Napoli si possono vedere altre mostre in corso, come quella su Boetti alle Gallerie d'Italia (dal 16 dicembre) e quelle di Capodimonte.",
+      "fonte": "https://www.arte.it/calendario-arte",
+      "offerta": null,
+      "testo": "🎨 Spunto 2/3\n«Il fuoco e la luce. Bronzi dal Museo Nazionale della Cina, al MANN» · Napoli, Campania\n🗓 dal 9 dicembre 2026 all'8 marzo 2027 · 🚐 circa 3 ore di guida\nUna grande mostra di bronzi antichi cinesi al Museo Archeologico Nazionale. Nella stessa visita a Napoli si possono vedere altre mostre in corso, come quella su Boetti alle Gallerie d'Italia (dal 16 dicembre) e quelle di Capodimonte.\n🔗 https://www.arte.it/calendario-arte\n\nFacciamo un post?",
+      "messageId": 143,
+      "data": "2026-12-08",
+      "esito": null
+    },
+    {
+      "codice": "c0cc5afb50",
+      "evento": "Capodanno in piazza a Pescara: Frah Quintale il 31 dicembre e Tiromancino il 1° gennaio",
+      "tipo": "concerto",
+      "luogo": "Pescara, Abruzzo",
+      "date": "31 dicembre 2026 – 1° gennaio 2027",
+      "inizio": "2026-12-31",
+      "fine": "2027-01-01",
+      "distanza": "circa 3 ore di guida",
+      "perche": "Due serate di musica dal vivo in città per iniziare il 2027 sul mare adriatico, raggiungibili in giornata da Bari. Il programma è riportato da un sito aggregatore (non ufficiale), quindi conviene controllare il cartellone del Comune prima di pubblicare.",
+      "fonte": "https://www.capodanno2026.com/pescara/",
+      "offerta": {
+        "motivo": "Il periodo di Capodanno cade in bassa stagione e il concerto attira molti visitatori da fuori.",
+        "sconto": 10,
+        "noleggi_dal": "2026-12-29",
+        "noleggi_al": "2027-01-01",
+        "mostra_dal": "2026-12-08",
+        "mostra_al": "2026-12-28",
+        "nome": "Capodanno Pescara 2027",
+        "titolo_it": "Capodanno a Pescara: −10% se ritiri il camper dal 29 dicembre",
+        "titolo_en": "New Year in Pescara: 10% off pickups from 29 December"
+      },
+      "testo": "🎵 Spunto 3/3\n«Capodanno in piazza a Pescara: Frah Quintale il 31 dicembre e Tiromancino il 1° gennaio» · Pescara, Abruzzo\n🗓 31 dicembre 2026 – 1° gennaio 2027 · 🚐 circa 3 ore di guida\nDue serate di musica dal vivo in città per iniziare il 2027 sul mare adriatico, raggiungibili in giornata da Bari. Il programma è riportato da un sito aggregatore (non ufficiale), quindi conviene controllare il cartellone del Comune prima di pubblicare.\n🔗 https://www.capodanno2026.com/pescara/\n🏷 Idea offerta: −10% sui noleggi dal 29 dicembre al 1 gennaio\n\nFacciamo un post?",
+      "messageId": 144,
+      "data": "2026-12-08",
       "esito": null
     }
   ]
