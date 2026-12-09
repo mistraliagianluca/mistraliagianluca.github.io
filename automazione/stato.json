@@ -1,6 +1,14 @@
 {
-  "offset": 926428086,
-  "bozza": null,
+  "offset": 926428087,
+  "bozza": {
+    "id": "2026-12-09-capodanno-pescara-frah-quintale-tiromancino-2027",
+    "codice": "cacdfc57f5",
+    "messageId": 145,
+    "testoId": 146,
+    "domandaId": 147,
+    "creata": "2026-12-09T06:48:36.499Z",
+    "promemoria": false
+  },
   "storico": [
     {
       "id": "2026-11-21-selva-di-fasano-camper-apulia-for-christmas-2026",
@@ -123,6 +131,12 @@
       "tema": "Luci di Natale a Locorotondo, «Le avventure di Pinocchio»: il borgo bianco della Valle d'Itria illuminato fino al 6 gennaio 2027, con Casa di Geppetto, Santa Lucia e presepe vivente. Proposto come weekend lungo del ponte dell'Immacolata. Nei weekend e festivi parcheggio con navetta obbligatorio da prenotare.",
       "luogo": "Locorotondo (Bari, Puglia), Valle d'Itria, a circa 1 ora di guida da Bari",
       "data": "2026-11-28"
+    },
+    {
+      "id": "2026-12-09-capodanno-pescara-frah-quintale-tiromancino-2027",
+      "tema": "Capodanno in piazza a Pescara: concerto di Frah Quintale il 31 dicembre e dei Tiromancino il 1° gennaio, con la città in cammino verso il centenario (2 gennaio 2027)",
+      "luogo": "Pescara (Abruzzo), a circa 3 ore di guida da Bari",
+      "data": "2026-12-09"
     }
   ],
   "pubblicati": [
@@ -165,7 +179,7 @@
   ],
   "spesa": {
     "mese": "2026-12",
-    "dollari": 1.040208
+    "dollari": 1.682572
   },
   "settimanale": "2026-12-07",
   "traduzioniFallite": {},
@@ -476,7 +490,7 @@
       "testo": "🎵 Spunto 3/3\n«Capodanno in piazza a Pescara: Frah Quintale il 31 dicembre e Tiromancino il 1° gennaio» · Pescara, Abruzzo\n🗓 31 dicembre 2026 – 1° gennaio 2027 · 🚐 circa 3 ore di guida\nDue serate di musica dal vivo in città per iniziare il 2027 sul mare adriatico, raggiungibili in giornata da Bari. Il programma è riportato da un sito aggregatore (non ufficiale), quindi conviene controllare il cartellone del Comune prima di pubblicare.\n🔗 https://www.capodanno2026.com/pescara/\n🏷 Idea offerta: −10% sui noleggi dal 29 dicembre al 1 gennaio\n\nFacciamo un post?",
       "messageId": 144,
       "data": "2026-12-08",
-      "esito": null
+      "esito": "bozza"
     }
   ]
 }
