@@ -1,14 +1,6 @@
 {
-  "offset": 926428087,
-  "bozza": {
-    "id": "2026-12-09-capodanno-pescara-frah-quintale-tiromancino-2027",
-    "codice": "cacdfc57f5",
-    "messageId": 145,
-    "testoId": 146,
-    "domandaId": 147,
-    "creata": "2026-12-09T06:48:36.499Z",
-    "promemoria": false
-  },
+  "offset": 926428088,
+  "bozza": null,
   "storico": [
     {
       "id": "2026-11-21-selva-di-fasano-camper-apulia-for-christmas-2026",
@@ -174,6 +166,12 @@
       "id": "2026-11-28-locorotondo-luci-natale-pinocchio-2026",
       "chiave": "locorotondo-luci-natale-pinocchio-2026",
       "data": "2026-11-28",
+      "da": "Gianluca"
+    },
+    {
+      "id": "2026-12-09-capodanno-pescara-frah-quintale-tiromancino-2027",
+      "chiave": "capodanno-pescara-frah-quintale-tiromancino-2027",
+      "data": "2026-12-09",
       "da": "Gianluca"
     }
   ],
