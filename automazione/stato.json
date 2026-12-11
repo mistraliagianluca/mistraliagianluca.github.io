@@ -177,13 +177,13 @@
   ],
   "spesa": {
     "mese": "2026-12",
-    "dollari": 1.682572
+    "dollari": 2.0248559999999998
   },
   "settimanale": "2026-12-07",
   "traduzioniFallite": {},
   "sondaggio": null,
   "radar": {
-    "ultimo": "2026-12-08"
+    "ultimo": "2026-12-11"
   },
   "spunti": [
     {
@@ -489,6 +489,60 @@
       "messageId": 144,
       "data": "2026-12-08",
       "esito": "bozza"
+    },
+    {
+      "codice": "c1a36321b4",
+      "evento": "Concerto di Capodanno dell'Orchestra ICO della Magna Grecia",
+      "tipo": "concerto",
+      "luogo": "Taranto, Puglia",
+      "date": "1 gennaio 2027",
+      "inizio": "2027-01-01",
+      "fine": "2027-01-01",
+      "distanza": "circa 1 ora e mezza di guida da Bari",
+      "perche": "Il tradizionale concerto di Capodanno di un'orchestra storica, per iniziare il 2027 con la musica. Permette un weekend lungo di inizio anno nella città dei due mari, con il lungomare e il museo archeologico MArTA.",
+      "fonte": "https://iltaccodibacco.it/puglia/eventi/2027-01-01/capodanno/",
+      "offerta": {
+        "motivo": "L'evento cade in bassa stagione, quindi uno sconto può incentivare una partenza a cavallo del Capodanno.",
+        "sconto": 5,
+        "noleggi_dal": "2026-12-30",
+        "noleggi_al": "2027-01-01",
+        "mostra_dal": "2026-12-11",
+        "mostra_al": "2026-12-29",
+        "nome": "Capodanno Taranto",
+        "titolo_it": "Capodanno a Taranto: −5% sui noleggi dal 30 dicembre",
+        "titolo_en": "New Year in Taranto: 5% off rentals from 30 December"
+      },
+      "testo": "🎵 Spunto 1/2\n«Concerto di Capodanno dell'Orchestra ICO della Magna Grecia» · Taranto, Puglia\n🗓 1 gennaio 2027 · 🚐 circa 1 ora e mezza di guida da Bari\nIl tradizionale concerto di Capodanno di un'orchestra storica, per iniziare il 2027 con la musica. Permette un weekend lungo di inizio anno nella città dei due mari, con il lungomare e il museo archeologico MArTA.\n🔗 https://iltaccodibacco.it/puglia/eventi/2027-01-01/capodanno/\n🏷 Idea offerta: −5% sui noleggi dal 30 dicembre al 1 gennaio\n\nFacciamo un post?",
+      "messageId": 152,
+      "data": "2026-12-11",
+      "esito": null
+    },
+    {
+      "codice": "9c22902d92",
+      "evento": "Fanove di Castellana Grotte: i grandi fuochi della Madonna della Vetrana",
+      "tipo": "altro",
+      "luogo": "Castellana Grotte (Bari), Puglia",
+      "date": "notte dell'11 gennaio 2027",
+      "inizio": "2027-01-11",
+      "fine": "2027-01-11",
+      "distanza": "circa 45 minuti di guida da Bari",
+      "perche": "Una delle grandi feste del fuoco pugliesi di metà gennaio, che apre la stagione dei falò prima della Fòcara di Novoli del 16 gennaio. Si può unire alle Grotte di Castellana e a un giro nel sud-est barese.",
+      "fonte": "https://www.bestofpuglia.it/capodanno-2027-puglia-cosa-fare/",
+      "offerta": {
+        "motivo": "L'evento cade in bassa stagione e richiama molti visitatori da fuori provincia.",
+        "sconto": 10,
+        "noleggi_dal": "2027-01-08",
+        "noleggi_al": "2027-01-11",
+        "mostra_dal": "2026-12-11",
+        "mostra_al": "2027-01-07",
+        "nome": "Fanove Castellana",
+        "titolo_it": "Fanove di Castellana Grotte: −10% sui noleggi dall'8 all'11 gennaio",
+        "titolo_en": "Fanove in Castellana Grotte: 10% off rentals 8–11 January"
+      },
+      "testo": "✨ Spunto 2/2\n«Fanove di Castellana Grotte: i grandi fuochi della Madonna della Vetrana» · Castellana Grotte (Bari), Puglia\n🗓 notte dell'11 gennaio 2027 · 🚐 circa 45 minuti di guida da Bari\nUna delle grandi feste del fuoco pugliesi di metà gennaio, che apre la stagione dei falò prima della Fòcara di Novoli del 16 gennaio. Si può unire alle Grotte di Castellana e a un giro nel sud-est barese.\n🔗 https://www.bestofpuglia.it/capodanno-2027-puglia-cosa-fare/\n🏷 Idea offerta: −10% sui noleggi dal 8 gennaio al 11 gennaio\n\nFacciamo un post?",
+      "messageId": 153,
+      "data": "2026-12-11",
+      "esito": null
     }
   ]
 }
