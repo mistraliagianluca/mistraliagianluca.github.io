@@ -1,14 +1,14 @@
 ---
 titolo: "'Ndocciata di Agnone in camper: il fuoco del 12 dicembre"
 lingua: it
-chiave: ndocciata-agnone-camper-dicembre-2026
-stato: 🟢 in vetrina
-ordine: 1-2026-11-21
+chiave: "ndocciata-agnone-camper-dicembre-2026"
+stato: "⚪ evento concluso"
+ordine: "0-2026-11-21"
 data: 2026-11-21
 scadenza: 2026-12-12
 nascosto: false
 estratto: "Sabato 12 dicembre Agnone si accende con la Grande 'Ndocciata. Da Bari sono circa 3 ore e mezza-4 ore: ecco come viverla in 4-5 giorni con il Kentucky, tra fuochi, campane e borghi di montagna."
-immagine: /assets/diario/ndocciata-agnone-camper-dicembre-2026.jpg
+immagine: "/assets/diario/ndocciata-agnone-camper-dicembre-2026.jpg"
 immagineAI: true
 ---
 
