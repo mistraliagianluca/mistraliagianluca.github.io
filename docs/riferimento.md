@@ -3,7 +3,7 @@
 > ⚙️ **Non modificare questo file a mano.** Lo rigenera il workflow *Documentazione* a ogni push, leggendo i file veri del progetto.
 > Se qualcosa qui è sbagliato, è sbagliato il file da cui viene: correggi quello.
 
-Ultimo aggiornamento: 2026-12-12 18:56 UTC
+Ultimo aggiornamento: 2026-12-13 18:28 UTC
 
 ## Workflow di GitHub Actions
 
@@ -87,7 +87,7 @@ Si impostano in GitHub → Settings → Secrets and variables → Actions. Detta
 | `locorotondo-luci-natale-pinocchio-2026` | evento | 2026-11-28 | 2027-01-06 | in vetrina |
 | `matera-natale-sassi-presepe-vivente-camper` | evento | 2026-11-21 | 2026-12-21 | in vetrina |
 | `napoli-san-gregorio-armeno-presepi-camper` | evento | 2026-11-23 | 2027-01-10 | in vetrina |
-| `ndocciata-agnone-camper-dicembre-2026` | evento | 2026-11-21 | 2026-12-12 | in vetrina |
+| `ndocciata-agnone-camper-dicembre-2026` | evento | 2026-11-21 | 2026-12-12 | evento concluso |
 
 ## Struttura del repository
 
