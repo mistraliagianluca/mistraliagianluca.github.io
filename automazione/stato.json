@@ -1,14 +1,6 @@
 {
-  "offset": 926428090,
-  "bozza": {
-    "id": "2026-12-14-focara-novoli-2027-falo-sant-antonio-salento",
-    "codice": "4d1616af68",
-    "messageId": 157,
-    "testoId": 158,
-    "domandaId": 159,
-    "creata": "2026-12-14T12:04:53.736Z",
-    "promemoria": false
-  },
+  "offset": 926428091,
+  "bozza": null,
   "storico": [
     {
       "id": "2026-11-21-selva-di-fasano-camper-apulia-for-christmas-2026",
@@ -186,6 +178,12 @@
       "id": "2026-12-09-capodanno-pescara-frah-quintale-tiromancino-2027",
       "chiave": "capodanno-pescara-frah-quintale-tiromancino-2027",
       "data": "2026-12-09",
+      "da": "Gianluca"
+    },
+    {
+      "id": "2026-12-14-focara-novoli-2027-falo-sant-antonio-salento",
+      "chiave": "focara-novoli-2027-falo-sant-antonio-salento",
+      "data": "2026-12-14",
       "da": "Gianluca"
     }
   ],
