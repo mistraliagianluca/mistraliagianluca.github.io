@@ -581,5 +581,8 @@
       "data": "2026-12-11",
       "esito": null
     }
-  ]
+  ],
+  "calendario": {
+    "erroreDal": "2026-12-14T11:11:23.553Z"
+  }
 }
