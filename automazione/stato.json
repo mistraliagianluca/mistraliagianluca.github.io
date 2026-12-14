@@ -177,11 +177,47 @@
   ],
   "spesa": {
     "mese": "2026-12",
-    "dollari": 2.0248559999999998
+    "dollari": 2.2139559999999996
   },
-  "settimanale": "2026-12-07",
+  "settimanale": "2026-12-14",
   "traduzioniFallite": {},
-  "sondaggio": null,
+  "sondaggio": {
+    "pollId": "5834703382169782056",
+    "messageId": 154,
+    "opzioni": [
+      {
+        "etichetta": "🔥 Fòcara di Novoli, 16–18 gennaio: il falò di Sant'Antonio",
+        "titolo": "Fòcara di Novoli 2027: il grande falò di Sant'Antonio Abate nel Salento",
+        "luogo": "Novoli (Lecce, Puglia)",
+        "date": "16–18 gennaio 2027 (accensione della Fòcara sabato 16 gennaio in serata)",
+        "dettagli": "Una pira di tralci di vite alta circa 25 metri viene accesa con i fuochi d'artificio, e la festa continua con la musica popolare salentina. La costruzione è già iniziata con la Festa della Vite del 13 dicembre. Weekend lungo, a circa 2 ore di guida da Bari. Dettagli dell'edizione 2027 da riconfermare con il Comune prima del post.",
+        "fonte": "https://www.italia.it/en/puglia/lecce/things-to-do/focara-novoli-event"
+      },
+      {
+        "etichetta": "🪔 'Ndocciata della Vigilia ad Agnone, 24 dicembre: Natale di fuoco",
+        "titolo": "'Ndocciata della Tradizione ad Agnone: il Natale di fuoco dell'Alto Molise",
+        "luogo": "Agnone (Isernia, Molise)",
+        "date": "24 dicembre 2026, ore 18",
+        "dettagli": "Le grandi torce a raggera di abete bianco sfilano a spalla lungo il corso fino al falò della Fratellanza. Il 12 dicembre la Grande 'Ndocciata ha richiamato oltre 20.000 persone. Agnone è in montagna, quindi serve controllare meteo e strade per evitare neve e ghiaccio. Per il tempo di guida (circa 3 ore da Bari) consigliati 4–5 giorni tra Natale e Santo Stefano.",
+        "fonte": "https://www.ansa.it/molise/notizie/2026/12/13/oltre-20.000-persone-alla-ndocciata-di-agnone-sfila-anche-il-regista-milani_15efade1-6a77-468a-ad33-e2adb1018be4.html"
+      },
+      {
+        "etichetta": "🌊 Gargano d'inverno: Vieste, Peschici e Monte Sant'Angelo, 4–5 giorni",
+        "titolo": "Gargano fuori stagione: borghi bianchi, mare d'inverno e Santuario UNESCO",
+        "luogo": "Gargano (Foggia, Puglia)",
+        "date": "",
+        "dettagli": "Itinerario di 4–5 giorni tra le passeggiate nei centri storici di Vieste e Peschici, la strada panoramica sul mare, Vico del Gargano e il Santuario di San Michele a Monte Sant'Angelo (UNESCO). Il comune di Monte Sant'Angelo ha in calendario il Christmas Festival dall'8 dicembre al 6 gennaio. Da Bari servono circa 2–3 ore di guida. Nell'entroterra possono esserci gelate e neve occasionale, quindi conviene controllare il meteo.",
+        "fonte": ""
+      }
+    ],
+    "creato": "2026-12-14T08:01:38.679Z",
+    "votanti": 0,
+    "conteggi": [
+      0,
+      0,
+      0
+    ]
+  },
   "radar": {
     "ultimo": "2026-12-11"
   },
