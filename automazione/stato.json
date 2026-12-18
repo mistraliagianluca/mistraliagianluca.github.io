@@ -189,13 +189,13 @@
   ],
   "spesa": {
     "mese": "2026-12",
-    "dollari": 3.3536639999999998
+    "dollari": 3.6811299999999996
   },
   "settimanale": "2026-12-14",
   "traduzioniFallite": {},
   "sondaggio": null,
   "radar": {
-    "ultimo": "2026-12-15"
+    "ultimo": "2026-12-18"
   },
   "spunti": [
     {
@@ -626,6 +626,33 @@
       "messageId": 166,
       "data": "2026-12-15",
       "esito": "no"
+    },
+    {
+      "codice": "d818b40e33",
+      "evento": "Carnevale di Larino 2027 (52ª edizione): i giganti di cartapesta",
+      "tipo": "festival",
+      "luogo": "Larino (Campobasso), Molise",
+      "date": "6, 7, 13 e 14 febbraio 2027 (quattro giornate di sfilate)",
+      "inizio": "2027-02-06",
+      "fine": "2027-02-14",
+      "distanza": "circa 2 ore di auto",
+      "perche": "È uno dei Carnevali storici riconosciuti dal Ministero della Cultura, con grandi carri e maschere in cartapesta. È un'idea per un weekend lungo in Molise, una regione poco battuta, in un periodo in cui le strade sono libere. Il giorno clou delle sfilate è la domenica 7 febbraio.",
+      "fonte": "https://www.carnevaliditalia.it/le-date-dei-principali-carnevali-italiani-2027/",
+      "offerta": {
+        "motivo": "Il Carnevale cade in bassa stagione per il noleggio, quindi uno sconto può convincere chi sta ancora decidendo.",
+        "sconto": 10,
+        "noleggi_dal": "2027-02-03",
+        "noleggi_al": "2027-02-14",
+        "mostra_dal": "2026-12-18",
+        "mostra_al": "2027-02-02",
+        "nome": "Carnevale Larino 2027",
+        "titolo_it": "Carnevale di Larino: −10% sui noleggi dal 3 al 14 febbraio",
+        "titolo_en": "Larino Carnival: 10% off rentals starting 3–14 February"
+      },
+      "testo": "🎪 Spunto 1/1\n«Carnevale di Larino 2027 (52ª edizione): i giganti di cartapesta» · Larino (Campobasso), Molise\n🗓 6, 7, 13 e 14 febbraio 2027 (quattro giornate di sfilate) · 🚐 circa 2 ore di auto\nÈ uno dei Carnevali storici riconosciuti dal Ministero della Cultura, con grandi carri e maschere in cartapesta. È un'idea per un weekend lungo in Molise, una regione poco battuta, in un periodo in cui le strade sono libere. Il giorno clou delle sfilate è la domenica 7 febbraio.\n🔗 https://www.carnevaliditalia.it/le-date-dei-principali-carnevali-italiani-2027/\n🏷 Idea offerta: −10% sui noleggi dal 3 febbraio al 14 febbraio\n\nFacciamo un post?",
+      "messageId": 168,
+      "data": "2026-12-18",
+      "esito": null
     }
   ]
 }
