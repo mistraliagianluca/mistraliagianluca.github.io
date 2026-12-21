@@ -1,5 +1,5 @@
 {
-  "offset": 926428095,
+  "offset": 926428096,
   "bozza": null,
   "storico": [
     {
@@ -223,12 +223,13 @@
       }
     ],
     "creato": "2026-12-21T08:01:51.214Z",
-    "votanti": 0,
+    "votanti": 1,
     "conteggi": [
-      0,
+      1,
       0,
       0
-    ]
+    ],
+    "membri": 4
   },
   "radar": {
     "ultimo": "2026-12-18"
