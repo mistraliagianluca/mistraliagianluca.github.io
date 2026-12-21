@@ -189,11 +189,47 @@
   ],
   "spesa": {
     "mese": "2026-12",
-    "dollari": 3.6811299999999996
+    "dollari": 3.8226279999999995
   },
-  "settimanale": "2026-12-14",
+  "settimanale": "2026-12-21",
   "traduzioniFallite": {},
-  "sondaggio": null,
+  "sondaggio": {
+    "pollId": "5857465948629370119",
+    "messageId": 170,
+    "opzioni": [
+      {
+        "etichetta": "🎄 Presepe Vivente di Tricase a Monte Orco, 25 dic–6 gen (45ª ed.)",
+        "titolo": "Presepe Vivente di Tricase in camper",
+        "luogo": "Tricase, Monte Orco (Lecce, Puglia)",
+        "date": "25, 26, 27 e 29 dicembre 2026 e 1, 2, 3 e 6 gennaio 2027, dalle 17 alle 20:30",
+        "dettagli": "Per la 45ª edizione (e i 50 anni dall'idea originaria) la collina di Monte Orco diventa un villaggio della Natività. Il percorso è di circa 2 km, con oltre 100 figuranti, 50 ambientazioni e ingresso gratuito. Dista circa 3 ore da Bari (a seconda del traffico), quindi consigliamo 4–5 giorni, magari con una tappa a Santa Maria di Leuca.",
+        "fonte": "https://www.giornaledipuglia.com/2026/12/tricase-torna-il-presepe-vivente-monte.html"
+      },
+      {
+        "etichetta": "🏛️ Matera d'inverno: i Sassi senza folla, weekend lungo da Bari",
+        "titolo": "Matera e i Sassi in versione invernale",
+        "luogo": "Matera (Basilicata)",
+        "date": "",
+        "dettagli": "Il Sasso Barisano e il Sasso Caveoso, le chiese rupestri, il Duomo e le case-grotta, con meno turisti e luce invernale. Matera è a circa 1 ora da Bari, quindi basta un weekend lungo di 2–3 giorni.",
+        "fonte": ""
+      },
+      {
+        "etichetta": "⛴️ Albania in camper: traghetto Bari–Durazzo, Tirana e Berat (7–10 giorni)",
+        "titolo": "Albania on the road, partendo in traghetto da Bari",
+        "luogo": "Durazzo, Tirana e Berat (Albania)",
+        "date": "",
+        "dettagli": "Si parte di sera da Bari con una traversata notturna di circa 10 ore per Durazzo. I traghetti con camper a bordo (GNV, Adria Ferries, Ventouris) operano tutto l'anno. L'itinerario tocca Tirana e la «città dalle mille finestre» Berat, e richiede 7–10 giorni. Il programma resta su strade asfaltate.",
+        "fonte": ""
+      }
+    ],
+    "creato": "2026-12-21T08:01:51.214Z",
+    "votanti": 0,
+    "conteggi": [
+      0,
+      0,
+      0
+    ]
+  },
   "radar": {
     "ultimo": "2026-12-18"
   },
