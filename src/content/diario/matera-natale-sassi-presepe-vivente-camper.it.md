@@ -2,8 +2,8 @@
 titolo: "Natale a Matera in camper: Sassi, presepe vivente e mercatini"
 lingua: it
 chiave: "matera-natale-sassi-presepe-vivente-camper"
-stato: "🟢 in vetrina"
-ordine: "1-2026-11-21"
+stato: "⚪ evento concluso"
+ordine: "0-2026-11-21"
 data: 2026-11-21
 scadenza: 2026-12-21
 nascosto: false
