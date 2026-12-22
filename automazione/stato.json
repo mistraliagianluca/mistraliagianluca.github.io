@@ -1,12 +1,12 @@
 {
-  "offset": 926428097,
+  "offset": 926428098,
   "bozza": {
-    "id": "2026-12-21-presepe-vivente-tricase-monte-orco-2026",
-    "codice": "d6009f97c6",
-    "messageId": 173,
-    "testoId": 174,
-    "domandaId": 175,
-    "creata": "2026-12-21T12:03:52.084Z",
+    "id": "2026-12-22-luci-d-artista-salerno-2026-2027-camper-da-bari",
+    "codice": "90a5eebf8c",
+    "messageId": 180,
+    "testoId": 181,
+    "domandaId": 182,
+    "creata": "2026-12-22T11:24:41.844Z",
     "promemoria": false
   },
   "storico": [
@@ -149,6 +149,12 @@
       "tema": "Presepe Vivente di Tricase (45ª edizione, 50 anni dall'idea originaria) sulla collina di Monte Orco, con una tappa a Santa Maria di Leuca, in camper da Bari",
       "luogo": "Tricase, Monte Orco (Lecce, Puglia)",
       "data": "2026-12-21"
+    },
+    {
+      "id": "2026-12-22-luci-d-artista-salerno-2026-2027-camper-da-bari",
+      "tema": "Luci d'Artista Salerno, XXI edizione «Stelle, fiabe e giardino incantato»: percorso gratuito a piedi tra 31 opere luminose e videomapping sulle facciate dei palazzi storici",
+      "luogo": "Salerno (Campania), a circa 3 ore e 15 di guida da Bari",
+      "data": "2026-12-22"
     }
   ],
   "pubblicati": [
@@ -203,7 +209,7 @@
   ],
   "spesa": {
     "mese": "2026-12",
-    "dollari": 4.45941
+    "dollari": 5.225554
   },
   "settimanale": "2026-12-21",
   "traduzioniFallite": {},
@@ -747,7 +753,7 @@
       "testo": "🎨 Spunto 3/3\n«Luci d'Artista Salerno – XXI edizione «Stelle, fiabe e giardino incantato»» · Salerno, Campania\n🗓 fino al 24 gennaio 2027 (edizione iniziata il 7 novembre 2026) · 🚐 circa 3 ore e 15 di auto\nUn percorso gratuito a piedi tra 31 opere luminose e 4 videomapping, tra centro storico, Villa Comunale e lungomare. Dopo l'Epifania è meno affollato e si visita con più calma. Attenzione: alcuni siti indicano altre date di chiusura (6 o 31 gennaio), ma il calendario ufficiale del Comune, riportato dalle testate, dice 24 gennaio.\n🔗 https://www.idealista.it/news/vacanze/mete-turistiche/2026/11/24/517755-si-accendono-le-luci-d-artista-salerno-2026-date-tema-e-novita-della-xxi-edizione\n🏷 Idea offerta: −10% sui noleggi dal 4 gennaio al 24 gennaio\n\nFacciamo un post?",
       "messageId": 179,
       "data": "2026-12-22",
-      "esito": null
+      "esito": "bozza"
     }
   ]
 }
