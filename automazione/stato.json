@@ -203,13 +203,13 @@
   ],
   "spesa": {
     "mese": "2026-12",
-    "dollari": 4.150746
+    "dollari": 4.45941
   },
   "settimanale": "2026-12-21",
   "traduzioniFallite": {},
   "sondaggio": null,
   "radar": {
-    "ultimo": "2026-12-18"
+    "ultimo": "2026-12-22"
   },
   "spunti": [
     {
@@ -666,6 +666,87 @@
       "testo": "🎪 Spunto 1/1\n«Carnevale di Larino 2027 (52ª edizione): i giganti di cartapesta» · Larino (Campobasso), Molise\n🗓 6, 7, 13 e 14 febbraio 2027 (quattro giornate di sfilate) · 🚐 circa 2 ore di auto\nÈ uno dei Carnevali storici riconosciuti dal Ministero della Cultura, con grandi carri e maschere in cartapesta. È un'idea per un weekend lungo in Molise, una regione poco battuta, in un periodo in cui le strade sono libere. Il giorno clou delle sfilate è la domenica 7 febbraio.\n🔗 https://www.carnevaliditalia.it/le-date-dei-principali-carnevali-italiani-2027/\n🏷 Idea offerta: −10% sui noleggi dal 3 febbraio al 14 febbraio\n\nFacciamo un post?",
       "messageId": 168,
       "data": "2026-12-18",
+      "esito": null
+    },
+    {
+      "codice": "61461575d9",
+      "evento": "Carnevale di Satriano di Lucania – la Foresta che cammina (Rumita)",
+      "tipo": "festival",
+      "luogo": "Satriano di Lucania (Potenza), Basilicata",
+      "date": "domenica 7 febbraio 2027",
+      "inizio": "2027-02-07",
+      "fine": "2027-02-07",
+      "distanza": "circa 2 ore e 30 di auto",
+      "perche": "Uno dei carnevali più antichi e particolari d'Italia: uomini e donne coperti d'edera scendono dal bosco e sfilano per il paese. Il calendario 2027 dei Carnevali Lucani e l'associazione Al Parco indicano il 7 febbraio. È un buon pretesto per un weekend lungo tra i borghi lucani.",
+      "fonte": "https://www.carnevalilucani.it/",
+      "offerta": {
+        "motivo": "Cade in bassa stagione ed è un rito folkloristico molto atteso che richiama visitatori da fuori regione.",
+        "sconto": 10,
+        "noleggi_dal": "2027-02-04",
+        "noleggi_al": "2027-02-07",
+        "mostra_dal": "2026-12-22",
+        "mostra_al": "2027-02-03",
+        "nome": "Carnevale Satriano 2027",
+        "titolo_it": "Foresta che cammina: −10% sul camper dal 4 al 7 febbraio",
+        "titolo_en": "Walking Forest carnival: 10% off camper rentals, 4–7 Feb"
+      },
+      "testo": "🎪 Spunto 1/3\n«Carnevale di Satriano di Lucania – la Foresta che cammina (Rumita)» · Satriano di Lucania (Potenza), Basilicata\n🗓 domenica 7 febbraio 2027 · 🚐 circa 2 ore e 30 di auto\nUno dei carnevali più antichi e particolari d'Italia: uomini e donne coperti d'edera scendono dal bosco e sfilano per il paese. Il calendario 2027 dei Carnevali Lucani e l'associazione Al Parco indicano il 7 febbraio. È un buon pretesto per un weekend lungo tra i borghi lucani.\n🔗 https://www.carnevalilucani.it/\n🏷 Idea offerta: −10% sui noleggi dal 4 febbraio al 7 febbraio\n\nFacciamo un post?",
+      "messageId": 177,
+      "data": "2026-12-22",
+      "esito": null
+    },
+    {
+      "codice": "1f560c344a",
+      "evento": "Aida di Verdi al Teatro di San Carlo (nuova produzione, regia di Serena Sinigaglia)",
+      "tipo": "teatro",
+      "luogo": "Napoli, Campania",
+      "date": "dal 10 al 18 febbraio 2027 (otto recite)",
+      "inizio": "2027-02-10",
+      "fine": "2027-02-18",
+      "distanza": "circa 2 ore e 45 di auto",
+      "perche": "Una nuova Aida nel teatro lirico più antico d'Europa, con direzione di Renato Palumbo e due cast. Si presta a un weekend lungo a Napoli tra opera, musei e vicoli.",
+      "fonte": "https://www.operapertutti.it/2026/11/27/aida-san-carlo-napoli-2027-date-cast-biglietti-prezzi/",
+      "offerta": {
+        "motivo": "Cade in bassa stagione e l'opera al San Carlo attira un pubblico che viaggia apposta.",
+        "sconto": 10,
+        "noleggi_dal": "2027-02-08",
+        "noleggi_al": "2027-02-18",
+        "mostra_dal": "2026-12-22",
+        "mostra_al": "2027-02-07",
+        "nome": "Aida San Carlo 2027",
+        "titolo_it": "Aida al San Carlo: −10% sul camper dall'8 al 18 febbraio",
+        "titolo_en": "Aida at San Carlo: 10% off camper rentals, 8–18 Feb"
+      },
+      "testo": "🎭 Spunto 2/3\n«Aida di Verdi al Teatro di San Carlo (nuova produzione, regia di Serena Sinigaglia)» · Napoli, Campania\n🗓 dal 10 al 18 febbraio 2027 (otto recite) · 🚐 circa 2 ore e 45 di auto\nUna nuova Aida nel teatro lirico più antico d'Europa, con direzione di Renato Palumbo e due cast. Si presta a un weekend lungo a Napoli tra opera, musei e vicoli.\n🔗 https://www.operapertutti.it/2026/11/27/aida-san-carlo-napoli-2027-date-cast-biglietti-prezzi/\n🏷 Idea offerta: −10% sui noleggi dal 8 febbraio al 18 febbraio\n\nFacciamo un post?",
+      "messageId": 178,
+      "data": "2026-12-22",
+      "esito": null
+    },
+    {
+      "codice": "9b048d35b3",
+      "evento": "Luci d'Artista Salerno – XXI edizione «Stelle, fiabe e giardino incantato»",
+      "tipo": "arte",
+      "luogo": "Salerno, Campania",
+      "date": "fino al 24 gennaio 2027 (edizione iniziata il 7 novembre 2026)",
+      "inizio": "2027-01-05",
+      "fine": "2027-01-24",
+      "distanza": "circa 3 ore e 15 di auto",
+      "perche": "Un percorso gratuito a piedi tra 31 opere luminose e 4 videomapping, tra centro storico, Villa Comunale e lungomare. Dopo l'Epifania è meno affollato e si visita con più calma. Attenzione: alcuni siti indicano altre date di chiusura (6 o 31 gennaio), ma il calendario ufficiale del Comune, riportato dalle testate, dice 24 gennaio.",
+      "fonte": "https://www.idealista.it/news/vacanze/mete-turistiche/2026/11/24/517755-si-accendono-le-luci-d-artista-salerno-2026-date-tema-e-novita-della-xxi-edizione",
+      "offerta": {
+        "motivo": "Cade in bassa stagione ed è una delle attrazioni invernali che richiamano più visitatori in Campania.",
+        "sconto": 10,
+        "noleggi_dal": "2027-01-04",
+        "noleggi_al": "2027-01-24",
+        "mostra_dal": "2026-12-22",
+        "mostra_al": "2027-01-03",
+        "nome": "Luci d'Artista Salerno",
+        "titolo_it": "Luci d'Artista a Salerno: −10% sul camper dal 4 al 24 gennaio",
+        "titolo_en": "Salerno Luci d'Artista: 10% off camper rentals, 4–24 Jan"
+      },
+      "testo": "🎨 Spunto 3/3\n«Luci d'Artista Salerno – XXI edizione «Stelle, fiabe e giardino incantato»» · Salerno, Campania\n🗓 fino al 24 gennaio 2027 (edizione iniziata il 7 novembre 2026) · 🚐 circa 3 ore e 15 di auto\nUn percorso gratuito a piedi tra 31 opere luminose e 4 videomapping, tra centro storico, Villa Comunale e lungomare. Dopo l'Epifania è meno affollato e si visita con più calma. Attenzione: alcuni siti indicano altre date di chiusura (6 o 31 gennaio), ma il calendario ufficiale del Comune, riportato dalle testate, dice 24 gennaio.\n🔗 https://www.idealista.it/news/vacanze/mete-turistiche/2026/11/24/517755-si-accendono-le-luci-d-artista-salerno-2026-date-tema-e-novita-della-xxi-edizione\n🏷 Idea offerta: −10% sui noleggi dal 4 gennaio al 24 gennaio\n\nFacciamo un post?",
+      "messageId": 179,
+      "data": "2026-12-22",
       "esito": null
     }
   ]
