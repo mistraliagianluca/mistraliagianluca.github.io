@@ -3,7 +3,7 @@
 > ⚙️ **Non modificare questo file a mano.** Lo rigenera il workflow *Documentazione* a ogni push, leggendo i file veri del progetto.
 > Se qualcosa qui è sbagliato, è sbagliato il file da cui viene: correggi quello.
 
-Ultimo aggiornamento: 2026-12-22 10:48 UTC
+Ultimo aggiornamento: 2026-12-23 10:55 UTC
 
 ## Workflow di GitHub Actions
 
@@ -86,6 +86,7 @@ Si impostano in GitHub → Settings → Secrets and variables → Actions. Detta
 | `focara-novoli-2027-falo-sant-antonio-salento` | evento | 2026-12-14 | 2027-01-16 | in vetrina |
 | `lecce-black-friday-camper-primavera-pupi` | offerta | 2026-11-22 | 2026-11-29 | evento concluso |
 | `locorotondo-luci-natale-pinocchio-2026` | evento | 2026-11-28 | 2027-01-06 | in vetrina |
+| `luci-d-artista-salerno-2026-2027-camper-da-bari` | evento | 2026-12-22 | 2027-01-24 | in vetrina |
 | `matera-natale-sassi-presepe-vivente-camper` | evento | 2026-11-21 | 2026-12-21 | evento concluso |
 | `napoli-san-gregorio-armeno-presepi-camper` | evento | 2026-11-23 | 2027-01-10 | in vetrina |
 | `ndocciata-agnone-camper-dicembre-2026` | evento | 2026-11-21 | 2026-12-12 | evento concluso |
