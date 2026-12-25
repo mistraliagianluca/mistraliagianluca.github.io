@@ -3,7 +3,7 @@
 > ⚙️ **Non modificare questo file a mano.** Lo rigenera il workflow *Documentazione* a ogni push, leggendo i file veri del progetto.
 > Se qualcosa qui è sbagliato, è sbagliato il file da cui viene: correggi quello.
 
-Ultimo aggiornamento: 2026-12-24 10:55 UTC
+Ultimo aggiornamento: 2026-12-25 11:06 UTC
 
 ## Workflow di GitHub Actions
 
