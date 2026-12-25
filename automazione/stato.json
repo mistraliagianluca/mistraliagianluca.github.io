@@ -207,13 +207,13 @@
   ],
   "spesa": {
     "mese": "2026-12",
-    "dollari": 5.225554
+    "dollari": 5.553934
   },
   "settimanale": "2026-12-21",
   "traduzioniFallite": {},
   "sondaggio": null,
   "radar": {
-    "ultimo": "2026-12-22"
+    "ultimo": "2026-12-25"
   },
   "spunti": [
     {
@@ -752,6 +752,77 @@
       "messageId": 179,
       "data": "2026-12-22",
       "esito": "bozza"
+    },
+    {
+      "codice": "0142fa9d02",
+      "evento": "Carnevale di Montemarano 2027: tarantella montemaranese e cortei mascherati",
+      "tipo": "festival",
+      "luogo": "Montemarano (Avellino), Irpinia, Campania",
+      "date": "dal 5 al 14 febbraio 2027, con il culmine tra domenica 7 e martedì grasso 9 febbraio",
+      "inizio": "2027-02-05",
+      "fine": "2027-02-14",
+      "distanza": "circa 2 ore e 30 di auto da Bari (a seconda del traffico)",
+      "perche": "Non è un carnevale di carri: è un rito popolare di maschere e balli, con la tarantella montemaranese suonata con clarinetti, organetti e tamburelli per le strade del borgo. È una tappa insolita e autentica per un weekend lungo in Irpinia a febbraio.",
+      "fonte": "https://www.quiirpinia.it/2026/10/02/carnevale-montemarano-2027-programma-tradizioni-in-movimento/",
+      "offerta": {
+        "motivo": "Il Carnevale cade in bassa stagione, quando il camper è meno richiesto, ed è una festa che richiama visitatori da fuori regione.",
+        "sconto": 10,
+        "noleggi_dal": "2027-02-03",
+        "noleggi_al": "2027-02-14",
+        "mostra_dal": "2026-12-25",
+        "mostra_al": "2027-02-02",
+        "nome": "Carnevale Montemarano 2027",
+        "titolo_it": "Carnevale di Montemarano: −10% sul Kentucky",
+        "titolo_en": "Montemarano Carnival: 10% off the Kentucky camper"
+      },
+      "testo": "🎪 Spunto 1/3\n«Carnevale di Montemarano 2027: tarantella montemaranese e cortei mascherati» · Montemarano (Avellino), Irpinia, Campania\n🗓 dal 5 al 14 febbraio 2027, con il culmine tra domenica 7 e martedì grasso 9 febbraio · 🚐 circa 2 ore e 30 di auto da Bari (a seconda del traffico)\nNon è un carnevale di carri: è un rito popolare di maschere e balli, con la tarantella montemaranese suonata con clarinetti, organetti e tamburelli per le strade del borgo. È una tappa insolita e autentica per un weekend lungo in Irpinia a febbraio.\n🔗 https://www.quiirpinia.it/2026/10/02/carnevale-montemarano-2027-programma-tradizioni-in-movimento/\n🏷 Idea offerta: −10% sui noleggi dal 3 febbraio al 14 febbraio\n\nFacciamo un post?",
+      "messageId": 187,
+      "data": "2026-12-25",
+      "esito": null
+    },
+    {
+      "codice": "771a0b9f74",
+      "evento": "Guinness Sei Nazioni 2027: Italia–Irlanda",
+      "tipo": "sport",
+      "luogo": "Stadio Olimpico, Roma, Lazio",
+      "date": "sabato 13 febbraio 2027, ore 15.10",
+      "inizio": "2027-02-13",
+      "fine": "2027-02-13",
+      "distanza": "circa 4 ore e 30 di auto da Bari (a seconda del traffico)",
+      "perche": "È la prima partita casalinga dell'Italia nel Sei Nazioni 2027, in una Roma piena di tifosi irlandesi e azzurri. Si può abbinare a un weekend in città, tra una mostra e una passeggiata nel centro.",
+      "fonte": "https://www.federugby.it/guinness-sei-nazioni-2027-via-alla-prevendita-per-le-gare-dellolimpico/",
+      "offerta": {
+        "motivo": "Il match è un grande evento che attira molti visitatori da fuori e cade in bassa stagione.",
+        "sconto": 10,
+        "noleggi_dal": "2027-02-11",
+        "noleggi_al": "2027-02-13",
+        "mostra_dal": "2026-12-25",
+        "mostra_al": "2027-02-10",
+        "nome": "Sei Nazioni Roma 2027",
+        "titolo_it": "Italia–Irlanda a Roma: −10% sul Kentucky",
+        "titolo_en": "Italy–Ireland in Rome: 10% off the Kentucky camper"
+      },
+      "testo": "🏅 Spunto 2/3\n«Guinness Sei Nazioni 2027: Italia–Irlanda» · Stadio Olimpico, Roma, Lazio\n🗓 sabato 13 febbraio 2027, ore 15.10 · 🚐 circa 4 ore e 30 di auto da Bari (a seconda del traffico)\nÈ la prima partita casalinga dell'Italia nel Sei Nazioni 2027, in una Roma piena di tifosi irlandesi e azzurri. Si può abbinare a un weekend in città, tra una mostra e una passeggiata nel centro.\n🔗 https://www.federugby.it/guinness-sei-nazioni-2027-via-alla-prevendita-per-le-gare-dellolimpico/\n🏷 Idea offerta: −10% sui noleggi dal 11 febbraio al 13 febbraio\n\nFacciamo un post?",
+      "messageId": 188,
+      "data": "2026-12-25",
+      "esito": null
+    },
+    {
+      "codice": "aa13149475",
+      "evento": "Lecce Contemporanea Mediterranea: opere della collezione di Ernesto Esposito",
+      "tipo": "arte",
+      "luogo": "MUST, Lecce, Puglia",
+      "date": "mostra in corso, visitabile fino al 14 febbraio 2027",
+      "inizio": "2027-01-08",
+      "fine": "2027-02-14",
+      "distanza": "circa 2 ore di auto da Bari (a seconda del traffico)",
+      "perche": "Una selezione di arte contemporanea dalla collezione di Ernesto Esposito, curata da Marco Petroni e Maria Savarese, nel cuore del barocco leccese. Il Salento d'inverno è tranquillo, e la mostra si abbina bene a una gita fuori stagione.",
+      "fonte": "https://www.leccenews24.it/attualita/cosa-fare-lecce-gennaio-2027-eventi-mostre-concerti.htm",
+      "offerta": null,
+      "testo": "🎨 Spunto 3/3\n«Lecce Contemporanea Mediterranea: opere della collezione di Ernesto Esposito» · MUST, Lecce, Puglia\n🗓 mostra in corso, visitabile fino al 14 febbraio 2027 · 🚐 circa 2 ore di auto da Bari (a seconda del traffico)\nUna selezione di arte contemporanea dalla collezione di Ernesto Esposito, curata da Marco Petroni e Maria Savarese, nel cuore del barocco leccese. Il Salento d'inverno è tranquillo, e la mostra si abbina bene a una gita fuori stagione.\n🔗 https://www.leccenews24.it/attualita/cosa-fare-lecce-gennaio-2027-eventi-mostre-concerti.htm\n\nFacciamo un post?",
+      "messageId": 189,
+      "data": "2026-12-25",
+      "esito": null
     }
   ]
 }
