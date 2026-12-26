@@ -8,8 +8,8 @@ estratto: "Il 26 dicembre a Putignano la Festa delle Propaggini apre il Carneval
 immagineAI: true
 categoria: "evento"
 scadenza: 2026-12-26
-stato: "🟢 in vetrina"
-ordine: "1-2026-11-24"
+stato: "⚪ evento concluso"
+ordine: "0-2026-11-24"
 ---
 
 ## Il Carnevale più antico d'Europa parte a Santo Stefano
