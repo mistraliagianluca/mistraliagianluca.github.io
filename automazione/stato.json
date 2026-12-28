@@ -207,11 +207,47 @@
   ],
   "spesa": {
     "mese": "2026-12",
-    "dollari": 5.553934
+    "dollari": 5.735972
   },
-  "settimanale": "2026-12-21",
+  "settimanale": "2026-12-28",
   "traduzioniFallite": {},
-  "sondaggio": null,
+  "sondaggio": {
+    "pollId": "5877351329382270572",
+    "messageId": 190,
+    "opzioni": [
+      {
+        "etichetta": "🌳 Carnevale di Satriano: la Foresta che cammina, 6–7 febbraio",
+        "titolo": "Carnevale di Satriano di Lucania: la Foresta che cammina",
+        "luogo": "Satriano di Lucania (Potenza, Basilicata)",
+        "date": "6–7 febbraio 2027",
+        "dettagli": "Un carnevale rituale tra i più antichi: 131 Rumita (uomini-albero), uno per ogni paese lucano, sfilano insieme all'Orso. Con la Quaresima e gli altri personaggi della tradizione. Il paese sta in Appennino, quindi conviene controllare meteo e strade: niente neve, per contratto. Da Bari servono circa 3 ore e un quarto di guida, quindi consigliamo 4–5 giorni, magari con una sosta a Matera.",
+        "fonte": "https://www.carnevaledisatriano.it/programma-carnevale-di-satriano/"
+      },
+      {
+        "etichetta": "🏰 Weekend tra Trani, Barletta e Castel del Monte",
+        "titolo": "Cattedrali, castelli e mare d'inverno nella Puglia federiciana",
+        "luogo": "Trani, Barletta e Castel del Monte (BAT, Puglia)",
+        "date": "",
+        "dettagli": "La cattedrale sul mare di Trani, il porto, il Castello Svevo, il Colosso di Barletta e Castel del Monte (UNESCO): un weekend lungo fuori stagione, senza folla. Si passeggia sul lungomare, si mangia pesce fresco e si visitano i monumenti. Le distanze da Bari vanno da 45 minuti a circa 1 ora.",
+        "fonte": ""
+      },
+      {
+        "etichetta": "🎣 4–5 giorni sulla Costa dei Trabocchi, in Abruzzo",
+        "titolo": "Costa dei Trabocchi d'inverno: itinerario di più giorni",
+        "luogo": "Costa dei Trabocchi: Vasto, San Vito Chietino, Ortona (Abruzzo)",
+        "date": "",
+        "dettagli": "Itinerario lento lungo l'Adriatico abruzzese, tra le antiche palafitte da pesca dei trabocchi, i borghi sul mare e la Via Verde per passeggiate a piedi o in bici. Si può aggiungere una tappa nell'entroterra, a Lanciano o a Guardiagrele. Da Bari servono circa 2 ore e 45 di guida: consigliamo 4–5 giorni.",
+        "fonte": ""
+      }
+    ],
+    "creato": "2026-12-28T08:01:52.083Z",
+    "votanti": 0,
+    "conteggi": [
+      0,
+      0,
+      0
+    ]
+  },
   "radar": {
     "ultimo": "2026-12-25"
   },
