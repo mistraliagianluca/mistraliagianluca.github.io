@@ -207,13 +207,13 @@
   ],
   "spesa": {
     "mese": "2026-12",
-    "dollari": 6.320212000000001
+    "dollari": 6.680366
   },
   "settimanale": "2026-12-28",
   "traduzioniFallite": {},
   "sondaggio": null,
   "radar": {
-    "ultimo": "2026-12-25"
+    "ultimo": "2026-12-29"
   },
   "spunti": [
     {
@@ -822,6 +822,87 @@
       "testo": "🎨 Spunto 3/3\n«Lecce Contemporanea Mediterranea: opere della collezione di Ernesto Esposito» · MUST, Lecce, Puglia\n🗓 mostra in corso, visitabile fino al 14 febbraio 2027 · 🚐 circa 2 ore di auto da Bari (a seconda del traffico)\nUna selezione di arte contemporanea dalla collezione di Ernesto Esposito, curata da Marco Petroni e Maria Savarese, nel cuore del barocco leccese. Il Salento d'inverno è tranquillo, e la mostra si abbina bene a una gita fuori stagione.\n🔗 https://www.leccenews24.it/attualita/cosa-fare-lecce-gennaio-2027-eventi-mostre-concerti.htm\n\nFacciamo un post?",
       "messageId": 189,
       "data": "2026-12-25",
+      "esito": null
+    },
+    {
+      "codice": "3d505cb31a",
+      "evento": "Kandinsky a Palazzo Bonaparte: ultimi giorni della grande mostra (con il Centre Pompidou)",
+      "tipo": "arte",
+      "luogo": "Roma, Lazio",
+      "date": "Mostra aperta fino al 14 febbraio 2027; negli ultimi tre giorni (12–14 febbraio) orario prolungato dalle 9 alle 23",
+      "inizio": "2027-02-12",
+      "fine": "2027-02-14",
+      "distanza": "circa 4 ore e mezza di auto (a seconda del traffico)",
+      "perche": "Oltre settanta opere di Kandinsky, in gran parte dal Centre Pompidou, tra cui il «Giallo-rosso-blu» del 1925. Gli ultimi giorni, con orari lunghi, sono un buon motivo per un weekend lungo a Roma in camper, in bassa stagione.",
+      "fonte": "https://romacomunica.com/mostre-roma/",
+      "offerta": {
+        "motivo": "Febbraio è bassa stagione per il noleggio e l'evento è una mostra importante che richiama visitatori da fuori.",
+        "sconto": 10,
+        "noleggi_dal": "2027-02-09",
+        "noleggi_al": "2027-02-14",
+        "mostra_dal": "2026-12-29",
+        "mostra_al": "2027-02-08",
+        "nome": "Kandinsky Roma febbraio",
+        "titolo_it": "−10% sul Kentucky per Roma e Kandinsky, 9–14 febbraio",
+        "titolo_en": "10% off the Kentucky for Rome and Kandinsky, 9–14 Feb"
+      },
+      "testo": "🎨 Spunto 1/3\n«Kandinsky a Palazzo Bonaparte: ultimi giorni della grande mostra (con il Centre Pompidou)» · Roma, Lazio\n🗓 Mostra aperta fino al 14 febbraio 2027; negli ultimi tre giorni (12–14 febbraio) orario prolungato dalle 9 alle 23 · 🚐 circa 4 ore e mezza di auto (a seconda del traffico)\nOltre settanta opere di Kandinsky, in gran parte dal Centre Pompidou, tra cui il «Giallo-rosso-blu» del 1925. Gli ultimi giorni, con orari lunghi, sono un buon motivo per un weekend lungo a Roma in camper, in bassa stagione.\n🔗 https://romacomunica.com/mostre-roma/\n🏷 Idea offerta: −10% sui noleggi dal 9 febbraio al 14 febbraio\n\nFacciamo un post?",
+      "messageId": 196,
+      "data": "2026-12-29",
+      "esito": null
+    },
+    {
+      "codice": "be41532991",
+      "evento": "Calibro 35 – omaggio a Ennio Morricone, stagione «Eventi Musicali 2026–2027»",
+      "tipo": "concerto",
+      "luogo": "Matera, Basilicata (Auditorium Gervasio)",
+      "date": "19 gennaio 2027",
+      "inizio": "2027-01-19",
+      "fine": "2027-01-19",
+      "distanza": "circa 1 ora e mezza di auto (a seconda del traffico)",
+      "perche": "Una serata dedicata alle musiche di Morricone nella città dei Sassi, dentro una stagione che prosegue fino a fine febbraio con concerti sinfonici e di canzone d'autore. Il concerto può essere il pretesto per scoprire Matera fuori stagione.",
+      "fonte": "https://www.vivaticket.com/it/tour/stagione-eventi-musicali-matera/3981?culture=it-it",
+      "offerta": {
+        "motivo": "Gennaio è bassa stagione per il noleggio, quindi uno sconto leggero può convincere chi cerca una breve fuga.",
+        "sconto": 5,
+        "noleggi_dal": "2027-01-16",
+        "noleggi_al": "2027-01-19",
+        "mostra_dal": "2026-12-29",
+        "mostra_al": "2027-01-15",
+        "nome": "Matera Morricone gennaio",
+        "titolo_it": "−5% sul Kentucky per Matera, partenze 16–19 gennaio",
+        "titolo_en": "5% off the Kentucky for Matera, pickups 16–19 Jan"
+      },
+      "testo": "🎵 Spunto 2/3\n«Calibro 35 – omaggio a Ennio Morricone, stagione «Eventi Musicali 2026–2027»» · Matera, Basilicata (Auditorium Gervasio)\n🗓 19 gennaio 2027 · 🚐 circa 1 ora e mezza di auto (a seconda del traffico)\nUna serata dedicata alle musiche di Morricone nella città dei Sassi, dentro una stagione che prosegue fino a fine febbraio con concerti sinfonici e di canzone d'autore. Il concerto può essere il pretesto per scoprire Matera fuori stagione.\n🔗 https://www.vivaticket.com/it/tour/stagione-eventi-musicali-matera/3981?culture=it-it\n🏷 Idea offerta: −5% sui noleggi dal 16 gennaio al 19 gennaio\n\nFacciamo un post?",
+      "messageId": 197,
+      "data": "2026-12-29",
+      "esito": null
+    },
+    {
+      "codice": "5b07e59826",
+      "evento": "Carnevale di Putignano 2027: sfilate dei carri allegorici",
+      "tipo": "festival",
+      "luogo": "Putignano (Bari), Puglia",
+      "date": "Prima sfilata domenica 31 gennaio 2027, poi 7 e 9 febbraio (martedì grasso)",
+      "inizio": "2027-01-31",
+      "fine": "2027-02-09",
+      "distanza": "circa 40 minuti di auto (a seconda del traffico)",
+      "perche": "Il Carnevale più antico d'Europa porta in strada i carri di cartapesta, tra maschere e satira. Si può unire alla Valle d'Itria e alla costa in un viaggio di più giorni.",
+      "fonte": "https://esitur.eu/blog/carnevale-in-italia/",
+      "offerta": {
+        "motivo": "Gennaio e febbraio sono bassa stagione per il noleggio, e il Carnevale richiama molti visitatori da fuori regione.",
+        "sconto": 10,
+        "noleggi_dal": "2027-01-28",
+        "noleggi_al": "2027-02-09",
+        "mostra_dal": "2026-12-29",
+        "mostra_al": "2027-01-27",
+        "nome": "Carnevale Putignano 2027",
+        "titolo_it": "−10% sul Kentucky per il Carnevale di Putignano",
+        "titolo_en": "10% off the Kentucky for the Putignano Carnival"
+      },
+      "testo": "🎪 Spunto 3/3\n«Carnevale di Putignano 2027: sfilate dei carri allegorici» · Putignano (Bari), Puglia\n🗓 Prima sfilata domenica 31 gennaio 2027, poi 7 e 9 febbraio (martedì grasso) · 🚐 circa 40 minuti di auto (a seconda del traffico)\nIl Carnevale più antico d'Europa porta in strada i carri di cartapesta, tra maschere e satira. Si può unire alla Valle d'Itria e alla costa in un viaggio di più giorni.\n🔗 https://esitur.eu/blog/carnevale-in-italia/\n🏷 Idea offerta: −10% sui noleggi dal 28 gennaio al 9 febbraio\n\nFacciamo un post?",
+      "messageId": 198,
+      "data": "2026-12-29",
       "esito": null
     }
   ]
