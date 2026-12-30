@@ -905,5 +905,8 @@
       "data": "2026-12-29",
       "esito": null
     }
-  ]
+  ],
+  "calendario": {
+    "erroreDal": "2026-12-30T06:18:50.794Z"
+  }
 }
