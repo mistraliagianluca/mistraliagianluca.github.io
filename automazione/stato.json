@@ -986,5 +986,8 @@
       "data": "2027-01-01",
       "esito": null
     }
-  ]
+  ],
+  "calendario": {
+    "erroreDal": "2027-01-01T18:06:47.303Z"
+  }
 }
