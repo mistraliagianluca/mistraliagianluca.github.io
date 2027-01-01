@@ -8,8 +8,8 @@ estratto: "Due serate di musica dal vivo a Pescara, sul mare Adriatico: Frah Qui
 immagineAI: true
 categoria: "evento"
 scadenza: 2027-01-01
-stato: "🟢 in vetrina"
-ordine: "1-2026-12-09"
+stato: "⚪ evento concluso"
+ordine: "0-2026-12-09"
 ---
 
 Da Bari a Pescara si guida per circa tre ore, da Bari lungo la costa adriatica fino in Abruzzo. Pescara non è un borgo da cartolina. È una città di mare vivace, e il 2 gennaio 2027 compie cento anni, insieme alla sua Provincia. I concerti di Capodanno accompagnano la città verso il centenario.
