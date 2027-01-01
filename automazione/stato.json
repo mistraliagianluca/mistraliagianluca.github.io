@@ -206,14 +206,14 @@
     }
   ],
   "spesa": {
-    "mese": "2026-12",
-    "dollari": 6.680366
+    "mese": "2027-01",
+    "dollari": 0.326156
   },
   "settimanale": "2026-12-28",
   "traduzioniFallite": {},
   "sondaggio": null,
   "radar": {
-    "ultimo": "2026-12-29"
+    "ultimo": "2027-01-01"
   },
   "spunti": [
     {
@@ -903,6 +903,87 @@
       "testo": "🎪 Spunto 3/3\n«Carnevale di Putignano 2027: sfilate dei carri allegorici» · Putignano (Bari), Puglia\n🗓 Prima sfilata domenica 31 gennaio 2027, poi 7 e 9 febbraio (martedì grasso) · 🚐 circa 40 minuti di auto (a seconda del traffico)\nIl Carnevale più antico d'Europa porta in strada i carri di cartapesta, tra maschere e satira. Si può unire alla Valle d'Itria e alla costa in un viaggio di più giorni.\n🔗 https://esitur.eu/blog/carnevale-in-italia/\n🏷 Idea offerta: −10% sui noleggi dal 28 gennaio al 9 febbraio\n\nFacciamo un post?",
       "messageId": 198,
       "data": "2026-12-29",
+      "esito": null
+    },
+    {
+      "codice": "af434c5611",
+      "evento": "Madama Butterfly di Puccini al Teatro di San Carlo (regia di Ferzan Özpetek)",
+      "tipo": "teatro",
+      "luogo": "Napoli, Campania",
+      "date": "17–24 gennaio 2027 (recite il 17, 19, 20, 21, 22, 23 e 24 gennaio)",
+      "inizio": "2027-01-17",
+      "fine": "2027-01-24",
+      "distanza": "circa 3 ore di auto",
+      "perche": "Un'opera nel teatro lirico più antico d'Europa ancora in attività, con la regia di Özpetek. Si può abbinare a un weekend napoletano tra musei e vicoli, con la mostra \"Il Miracoloso\" a Capodimonte come extra.",
+      "fonte": "https://www.teatrosancarlo.it/wp-content/uploads/2026/12/TSC2627_stagione_UPD1124_web.pdf",
+      "offerta": {
+        "motivo": "L'evento cade in bassa stagione e richiama molti spettatori da fuori regione.",
+        "sconto": 10,
+        "noleggi_dal": "2027-01-14",
+        "noleggi_al": "2027-01-24",
+        "mostra_dal": "2027-01-01",
+        "mostra_al": "2027-01-13",
+        "nome": "Napoli a teatro",
+        "titolo_it": "Napoli, Madama Butterfly: −10% sul noleggio del Kentucky",
+        "titolo_en": "Naples, Madama Butterfly: 10% off the Kentucky motorhome"
+      },
+      "testo": "🎭 Spunto 1/3\n«Madama Butterfly di Puccini al Teatro di San Carlo (regia di Ferzan Özpetek)» · Napoli, Campania\n🗓 17–24 gennaio 2027 (recite il 17, 19, 20, 21, 22, 23 e 24 gennaio) · 🚐 circa 3 ore di auto\nUn'opera nel teatro lirico più antico d'Europa ancora in attività, con la regia di Özpetek. Si può abbinare a un weekend napoletano tra musei e vicoli, con la mostra \"Il Miracoloso\" a Capodimonte come extra.\n🔗 https://www.teatrosancarlo.it/wp-content/uploads/2026/12/TSC2627_stagione_UPD1124_web.pdf\n🏷 Idea offerta: −10% sui noleggi dal 14 gennaio al 24 gennaio\n\nFacciamo un post?",
+      "messageId": 200,
+      "data": "2027-01-01",
+      "esito": null
+    },
+    {
+      "codice": "d2ab70b701",
+      "evento": "Carnevale Storico di Manfredonia (73ª edizione): Gran Parata, Golden Night e Notte Colorata",
+      "tipo": "festival",
+      "luogo": "Manfredonia (Foggia), Puglia, Gargano",
+      "date": "7, 9 e 13 febbraio 2027 (Gran Parata domenica 7 alle 10, Golden Night martedì 9 alle 18, Notte Colorata sabato 13 alle 18)",
+      "inizio": "2027-02-07",
+      "fine": "2027-02-13",
+      "distanza": "circa 1 ora e 45 di auto",
+      "perche": "Tre sfilate di carri in cartapesta, gruppi mascherati e le \"Meraviglie\", in uno dei carnevali storici più importanti della Puglia. Il Carnevale è l'occasione per un giro fuori stagione sul Gargano.",
+      "fonte": "https://www.manfredonianews.it/2026/12/28/aperte-le-preiscrizioni-per-la-73a-edizione-del-carnevale-storico-di-manfredonia/",
+      "offerta": {
+        "motivo": "Il Carnevale cade in bassa stagione e attira visitatori da tutta la Puglia e da fuori regione.",
+        "sconto": 10,
+        "noleggi_dal": "2027-02-04",
+        "noleggi_al": "2027-02-13",
+        "mostra_dal": "2027-01-01",
+        "mostra_al": "2027-02-03",
+        "nome": "Carnevale Manfredonia",
+        "titolo_it": "Carnevale di Manfredonia: −10% sul noleggio camper",
+        "titolo_en": "Manfredonia Carnival: 10% off your motorhome rental"
+      },
+      "testo": "🎪 Spunto 2/3\n«Carnevale Storico di Manfredonia (73ª edizione): Gran Parata, Golden Night e Notte Colorata» · Manfredonia (Foggia), Puglia, Gargano\n🗓 7, 9 e 13 febbraio 2027 (Gran Parata domenica 7 alle 10, Golden Night martedì 9 alle 18, Notte Colorata sabato 13 alle 18) · 🚐 circa 1 ora e 45 di auto\nTre sfilate di carri in cartapesta, gruppi mascherati e le \"Meraviglie\", in uno dei carnevali storici più importanti della Puglia. Il Carnevale è l'occasione per un giro fuori stagione sul Gargano.\n🔗 https://www.manfredonianews.it/2026/12/28/aperte-le-preiscrizioni-per-la-73a-edizione-del-carnevale-storico-di-manfredonia/\n🏷 Idea offerta: −10% sui noleggi dal 4 febbraio al 13 febbraio\n\nFacciamo un post?",
+      "messageId": 201,
+      "data": "2027-01-01",
+      "esito": null
+    },
+    {
+      "codice": "a13bdad6ea",
+      "evento": "Sagra del Campanaccio di San Mauro Forte",
+      "tipo": "altro",
+      "luogo": "San Mauro Forte (Matera), Basilicata",
+      "date": "15–17 gennaio 2027",
+      "inizio": "2027-01-15",
+      "fine": "2027-01-17",
+      "distanza": "circa 2 ore e 15 di auto",
+      "perche": "Un rito popolare lucano di metà gennaio, legato a Sant'Antonio Abate e ai campanacci, molto diverso dai grandi eventi. Si può unire a una visita a Matera e ai paesaggi invernali della Basilicata. La fonte è un calendario di sagre che segna le date come confermate per il 2027: conviene ricontrollare con il Comune prima di pubblicare.",
+      "fonte": "https://www.itinerarinelgusto.it/sagre-e-feste",
+      "offerta": {
+        "motivo": "L'evento cade in bassa stagione, quindi un piccolo sconto può incentivare il noleggio per il weekend.",
+        "sconto": 5,
+        "noleggi_dal": "2027-01-12",
+        "noleggi_al": "2027-01-17",
+        "mostra_dal": "2027-01-01",
+        "mostra_al": "2027-01-11",
+        "nome": "Campanaccio Basilicata",
+        "titolo_it": "Campanaccio a San Mauro Forte: −5% sul noleggio camper",
+        "titolo_en": "San Mauro Forte Campanaccio: 5% off motorhome rental"
+      },
+      "testo": "✨ Spunto 3/3\n«Sagra del Campanaccio di San Mauro Forte» · San Mauro Forte (Matera), Basilicata\n🗓 15–17 gennaio 2027 · 🚐 circa 2 ore e 15 di auto\nUn rito popolare lucano di metà gennaio, legato a Sant'Antonio Abate e ai campanacci, molto diverso dai grandi eventi. Si può unire a una visita a Matera e ai paesaggi invernali della Basilicata. La fonte è un calendario di sagre che segna le date come confermate per il 2027: conviene ricontrollare con il Comune prima di pubblicare.\n🔗 https://www.itinerarinelgusto.it/sagre-e-feste\n🏷 Idea offerta: −5% sui noleggi dal 12 gennaio al 17 gennaio\n\nFacciamo un post?",
+      "messageId": 202,
+      "data": "2027-01-01",
       "esito": null
     }
   ]
