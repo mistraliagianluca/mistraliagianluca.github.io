@@ -3,7 +3,7 @@
 > ⚙️ **Non modificare questo file a mano.** Lo rigenera il workflow *Documentazione* a ogni push, leggendo i file veri del progetto.
 > Se qualcosa qui è sbagliato, è sbagliato il file da cui viene: correggi quello.
 
-Ultimo aggiornamento: 2027-01-01 11:51 UTC
+Ultimo aggiornamento: 2027-01-02 10:49 UTC
 
 ## Workflow di GitHub Actions
 
@@ -81,7 +81,7 @@ Si impostano in GitHub → Settings → Secrets and variables → Actions. Detta
 
 | Articolo | Tipo | Pubblicato | Fine evento/offerta | Stato |
 | --- | --- | --- | --- | --- |
-| `capodanno-pescara-frah-quintale-tiromancino-2027` | evento | 2026-12-09 | 2027-01-01 | in vetrina |
+| `capodanno-pescara-frah-quintale-tiromancino-2027` | evento | 2026-12-09 | 2027-01-01 | evento concluso |
 | `festa-propaggini-putignano-carnevale-2027` | evento | 2026-11-24 | 2026-12-26 | evento concluso |
 | `focara-novoli-2027-falo-sant-antonio-salento` | evento | 2026-12-14 | 2027-01-16 | in vetrina |
 | `lecce-black-friday-camper-primavera-pupi` | offerta | 2026-11-22 | 2026-11-29 | evento concluso |
